@@ -10,12 +10,12 @@ use Tests\TestCase;
 
 /**
  * "Reset ke Awal" pada menu Bagian Dashboard harus mengembalikan SELURUH bagian
- * ke tata letak awal (persis sebelum fitur ada) — sumbernya
+ * ke tata letak awal (persis sebelum fitur ada) - sumbernya
  * SeksiDashboardRegistry::BAWAAN.
  */
 class SeksiDashboardResetTest extends TestCase
 {
-    // Test ini mengacak-acak & mereset tabel seksi_dashboard — bungkus transaksi
+    // Test ini mengacak-acak & mereset tabel seksi_dashboard - bungkus transaksi
     // supaya konfigurasi "Bagian Dashboard" milik Petugas TIDAK ikut ter-reset
     // setiap kali suite dijalankan (test ini kena DB asli).
     use DatabaseTransactions;
@@ -35,7 +35,7 @@ class SeksiDashboardResetTest extends TestCase
         $this->assertSame(
             $bawaan,
             $terdaftar,
-            'Daftar <x-seksi kunci="..."> di Blade tidak sama dengan SeksiDashboardRegistry::BAWAAN — samakan keduanya.'
+            'Daftar <x-seksi kunci="..."> di Blade tidak sama dengan SeksiDashboardRegistry::BAWAAN - samakan keduanya.'
         );
     }
 

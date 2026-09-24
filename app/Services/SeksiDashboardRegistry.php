@@ -11,9 +11,9 @@ use Illuminate\Support\Collection;
  *
  * `BAWAAN` = keadaan AWAL (persis tata letak sebelum fitur "Bagian Dashboard"
  * ada). Dipakai dua tempat:
- *   1. `daftar()` — bagian yang belum tercatat dibuat dari sini saat halaman
+ *   1. `daftar()` - bagian yang belum tercatat dibuat dari sini saat halaman
  *      publik pertama kali dirender.
- *   2. `SeksiDashboardController::reset()` — kosongkan tabel lalu isi ulang dari
+ *   2. `SeksiDashboardController::reset()` - kosongkan tabel lalu isi ulang dari
  *      sini, sehingga "Reset ke Awal" benar-benar mengembalikan tata letak awal.
  *
  * Registry ini singleton (AppServiceProvider) → tabel dibaca sekali per request.
@@ -29,7 +29,7 @@ class SeksiDashboardRegistry
      * @var array<string, array{halaman:string, judul:string, urutan:int, lebar:string}>
      */
     public const BAWAAN = [
-        // ── Dashboard Publik (blok bawaan — hanya bisa disembunyikan/ditampilkan,
+        // ── Dashboard Publik (blok bawaan - hanya bisa disembunyikan/ditampilkan,
         //    TIDAK bisa dipindah/diurut/diperkecil; digerakkan Alpine sendiri) ──
         'kpi_kota_ktp'            => ['halaman' => 'dashboard', 'judul' => 'KPI Kota: Jumlah Wajib KTP',        'urutan' => 0, 'lebar' => 'sepertiga'],
         'kpi_kota_penduduk'      => ['halaman' => 'dashboard', 'judul' => 'KPI Kota: Jumlah Penduduk',          'urutan' => 1, 'lebar' => 'sepertiga'],
@@ -92,7 +92,7 @@ class SeksiDashboardRegistry
     public const HALAMAN_MODUL = ['dashboard', 'demografi', 'sosial', 'mobilitas'];
 
     /**
-     * Bagian yang TERKUNCI (hanya tampil/sembunyi). Saat ini KOSONG — semua
+     * Bagian yang TERKUNCI (hanya tampil/sembunyi). Saat ini KOSONG - semua
      * bagian, termasuk Perbandingan & KPI Kota, sudah jadi bagian grid biasa
      * yang bisa dipindah/diurut/diperkecil.
      */
@@ -103,7 +103,7 @@ class SeksiDashboardRegistry
 
     private bool $dimuat = false;
 
-    /** Halaman publik yang sedang dirender — dipakai <x-seksi> untuk memutuskan render/tidak. */
+    /** Halaman publik yang sedang dirender - dipakai <x-seksi> untuk memutuskan render/tidak. */
     private ?string $halamanAktif = null;
 
     public function setHalamanAktif(?string $halaman): void
@@ -128,7 +128,7 @@ class SeksiDashboardRegistry
 
     /**
      * Dipanggil komponen <x-seksi>. Mengembalikan baris SeksiDashboard untuk
-     * `kunci` — dibuat sekali kalau belum ada, memakai BAWAAN sebagai default
+     * `kunci` - dibuat sekali kalau belum ada, memakai BAWAAN sebagai default
      * (bila kunci tak dikenal, pakai argumen dari Blade sebagai cadangan).
      */
     public function daftar(string $kunci, string $halamanCadangan, string $judulCadangan, int $urutanCadangan = 0, string $lebarCadangan = 'sepertiga'): SeksiDashboard
@@ -152,7 +152,7 @@ class SeksiDashboardRegistry
                 'urutan'  => $awal['urutan'],
             ]);
         } elseif ($this->map[$kunci]->judul !== $awal['judul']) {
-            // Judul berubah di kode — samakan tanpa menyentuh pengaturan Petugas lain.
+            // Judul berubah di kode - samakan tanpa menyentuh pengaturan Petugas lain.
             $this->map[$kunci]->forceFill(['judul' => $awal['judul']])->save();
         }
 
@@ -186,7 +186,7 @@ class SeksiDashboardRegistry
             ->values();
     }
 
-    /** Semua bagian, dikelompokkan per halaman & diurutkan — untuk UI kelola. */
+    /** Semua bagian, dikelompokkan per halaman & diurutkan - untuk UI kelola. */
     public function semua(): Collection
     {
         return SeksiDashboard::orderBy('halaman')->orderBy('urutan')->orderBy('id')->get()

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
- * Menyimpan HasilPratinjau ke data_agregat — satu-satunya kelas di alur import
+ * Menyimpan HasilPratinjau ke data_agregat - satu-satunya kelas di alur import
  * yang boleh menulis ke database (Prinsip 6).
  *
  * Semua penulisan dibungkus satu transaction. Kalau ada apa pun yang gagal di
@@ -41,7 +41,7 @@ class PenyimpanDataAgregat
      * Tandai kombinasi yang sudah punya angka di database.
      *
      * Dipanggil SEBELUM halaman pratinjau dirender, dan sengaja tidak membuat
-     * baris dimensi apa pun — kalau periode atau kategorinya memang belum ada,
+     * baris dimensi apa pun - kalau periode atau kategorinya memang belum ada,
      * berarti mustahil ada duplikat, jadi tidak ada yang perlu dibuat.
      */
     public function deteksiDuplikat(HasilPratinjau $hasil): void
@@ -122,7 +122,7 @@ class PenyimpanDataAgregat
             // Periode dibuat di sini, bukan lewat migrasi: menambah semester baru
             // cukup dengan mengimpor berkasnya (Skalabilitas, bagian 6).
             //
-            // `label` wajib diisi — kolomnya NOT NULL dan dipakai apa adanya
+            // `label` wajib diisi - kolomnya NOT NULL dan dipakai apa adanya
             // sebagai teks di dropdown filter. Formatnya mengikuti DimWaktuSeeder
             // ("S2 2025") supaya periode hasil import tidak tampil beda sendiri.
             $waktu = DimWaktu::firstOrCreate(
@@ -167,7 +167,7 @@ class PenyimpanDataAgregat
                     continue;
                 }
 
-                // Nilai yang tidak berubah tidak perlu ditulis ulang — menghemat
+                // Nilai yang tidak berubah tidak perlu ditulis ulang - menghemat
                 // query sekaligus menjaga audit log tetap bermakna.
                 if ((int) $lama->jumlah === $b['jumlah']) {
                     $dilewati++;
@@ -228,7 +228,7 @@ class PenyimpanDataAgregat
             return ['baru' => $baru, 'diperbarui' => $diperbarui, 'dilewati' => $dilewati];
         });
 
-        // Di LUAR transaction — hanya jalan kalau transaksinya benar-benar commit
+        // Di LUAR transaction - hanya jalan kalau transaksinya benar-benar commit
         // (kalau ada exception di atas, baris ini tidak pernah tercapai, cache
         // lama tetap valid). Lihat DashboardCacheService untuk skema versinya.
         $this->cache->flush();
@@ -259,7 +259,7 @@ class PenyimpanDataAgregat
     }
 
     /**
-     * Kategori yang SUDAH ada saja — dipakai saat deteksi duplikat (read-only).
+     * Kategori yang SUDAH ada saja - dipakai saat deteksi duplikat (read-only).
      *
      * @return array<string, int>
      */
@@ -275,7 +275,7 @@ class PenyimpanDataAgregat
     }
 
     /**
-     * Kategori untuk penyimpanan — yang belum ada dibuatkan.
+     * Kategori untuk penyimpanan - yang belum ada dibuatkan.
      *
      * Kategori sengaja dibuat otomatis dari konfigurasi import, karena
      * konfigurasi itu sendiri sudah dikendalikan Petugas. Memaksa Petugas

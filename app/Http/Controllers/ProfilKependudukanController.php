@@ -12,11 +12,11 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 
 /**
- * Ekspor "Buku Profil Kependudukan" — laporan PDF meniru struktur buku resmi
+ * Ekspor "Buku Profil Kependudukan" - laporan PDF meniru struktur buku resmi
  * (docs/Profil_Kependudukan) yang disusun Disdukcapil setiap tahun dari data
  * Semester II. Publik & Petugas sama-sama bisa mengunduhnya (mirip Ekspor
  * data mentah yang sudah ada), memakai PERIODE TERBARU yang tersedia di
- * sistem — bukan berarti selalu Semester II, karena kita cuma punya periode
+ * sistem - bukan berarti selalu Semester II, karena kita cuma punya periode
  * yang benar-benar sudah diimpor.
  *
  * KEJUJURAN DATA: buku resminya memuat tren multi-tahun (2022-2025), SMAM,
@@ -116,7 +116,7 @@ class ProfilKependudukanController extends Controller
         ))->setPaper('a4', 'portrait');
 
         $this->audit->record(AuditLogService::AKSI_EKSPOR, 'laporans', null, [
-            'judul' => "Buku Profil Kependudukan — {$waktu->label}",
+            'judul' => "Buku Profil Kependudukan - {$waktu->label}",
             'jenis' => 'pdf-profil',
         ]);
 
@@ -127,7 +127,7 @@ class ProfilKependudukanController extends Controller
      * Nilai per kelurahan untuk satu jenis_indikator, dikelompokkan
      * wilayah_id => [label => jumlah]. Kelurahan tanpa data untuk label
      * tertentu tidak muncul sama sekali di array labelnya (view yang
-     * menampilkan "—" untuk yang tidak ada).
+     * menampilkan "-" untuk yang tidak ada).
      *
      * @return Collection<int, array<string, int>>
      */
@@ -152,7 +152,7 @@ class ProfilKependudukanController extends Controller
     /**
      * Piramida penduduk se-kota: kelompok umur × jenis kelamin.
      *
-     * KelompokUmur hanya menyimpan TOTAL (L+P), bukan per jenis kelamin —
+     * KelompokUmur hanya menyimpan TOTAL (L+P), bukan per jenis kelamin -
      * jadi piramida di sini memakai rasio jenis kelamin KOTA (bukan per
      * kelompok umur) untuk memecah TOTAL setiap kelompok jadi estimasi L/P.
      * Ini SENGAJA dinyatakan di tabel sebagai "estimasi", bukan data mentah,

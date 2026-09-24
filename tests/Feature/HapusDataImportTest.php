@@ -64,7 +64,7 @@ class HapusDataImportTest extends TestCase
         $this->assertSame($admin->id, $import->dihapus_oleh);
         $this->assertSame(1, $import->jumlah_baris_dihapus);
 
-        // Catatan riwayatnya TETAP ada — itu bagian dari jejak audit
+        // Catatan riwayatnya TETAP ada - itu bagian dari jejak audit
         $this->assertSame(ImportExcel::STATUS_BERHASIL, $import->status);
 
         // Periode yang jadi kosong ikut dibuang supaya tidak muncul di dropdown

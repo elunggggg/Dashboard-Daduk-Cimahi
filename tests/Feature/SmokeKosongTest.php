@@ -6,7 +6,7 @@ use App\Models\User;
 use Tests\TestCase;
 
 /**
- * Semua halaman harus tetap tampil saat data_agregat & dim_waktu masih kosong —
+ * Semua halaman harus tetap tampil saat data_agregat & dim_waktu masih kosong -
  * kondisi nyata tepat setelah reset, sebelum berkas DKB pertama diimpor.
  */
 class SmokeKosongTest extends TestCase

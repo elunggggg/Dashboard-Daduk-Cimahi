@@ -1,15 +1,15 @@
 {{-- Rincian angka di luar chart + filter kategori + toggle "Lihat Tabel".
-     Filter di sini BUKAN cuma menyaring tabel — lewat `chartId` (opsional,
+     Filter di sini BUKAN cuma menyaring tabel - lewat `chartId` (opsional,
      wajib diisi kalau ada canvas Chart.js untuk indikator ini) chart-nya
      SENDIRI juga diperbarui untuk hanya menampilkan kategori yang lolos filter
      (Chart.getChart()). Tabel default TERBUKA.
 
-     `range` (opsional): tampilkan juga filter RENTANG angka — cocok untuk
+     `range` (opsional): tampilkan juga filter RENTANG angka - cocok untuk
      indikator yang labelnya memuat angka (mis. "Umur 17 Tahun"). Baris yang
      ditampilkan = yang angkanya di dalam rentang; totalnya dihitung otomatis.
 
      `laki` / `perempuan` (opsional, keduanya sekaligus): Collection/array
-     dengan KUNCI yang sama seperti `data` — menambah kolom "Laki-laki" &
+     dengan KUNCI yang sama seperti `data` - menambah kolom "Laki-laki" &
      "Perempuan" di tabel (kolom "Jumlah" tetap dari `data`). Dipakai untuk
      indikator yang punya rincian jenis kelamin (umur tunggal, status kawin,
      agama, pendidikan, dll).

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** Jejak aktivitas Petugas — login, import, perubahan data (KF-51, KNF-24/25/26). */
+/** Jejak aktivitas Petugas - login, import, perubahan data (KF-51, KNF-24/25/26). */
 return new class extends Migration
 {
     public function up(): void

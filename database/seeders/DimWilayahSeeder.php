@@ -13,7 +13,7 @@ class DimWilayahSeeder extends Seeder
         //
         // Kode Kemendagri di bawah adalah kode TERVERIFIKASI, menggantikan kode
         // placeholder berurutan yang dipakai versi sebelumnya. Urutannya memang
-        // berbeda dari dugaan awal — mis. 32.77.01.1001 milik MELONG, bukan
+        // berbeda dari dugaan awal - mis. 32.77.01.1001 milik MELONG, bukan
         // CIBEBER. Jangan "merapikan" urutannya secara alfabetis.
         //
         // luas_km2 masih angka perkiraan (total ±40,3 km²) dan menempel pada

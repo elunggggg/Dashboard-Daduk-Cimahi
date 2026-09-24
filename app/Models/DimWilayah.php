@@ -17,7 +17,7 @@ class DimWilayah extends Model
     {
         static::saving(function (self $wilayah) {
             // kode_kecamatan diturunkan otomatis dari kode_kemendagri
-            // (format xx.xx.xx.xxxx — kecamatan = 3 segmen pertama).
+            // (format xx.xx.xx.xxxx - kecamatan = 3 segmen pertama).
             $bagian = explode('.', (string) $wilayah->kode_kemendagri);
             if (count($bagian) === 4) {
                 $wilayah->kode_kecamatan = implode('.', array_slice($bagian, 0, 3));
@@ -46,7 +46,7 @@ class DimWilayah extends Model
     {
         $kamus = [];
 
-        // SENGAJA kelurahan() — baris "Kota Cimahi" dan baris kecamatan
+        // SENGAJA kelurahan() - baris "Kota Cimahi" dan baris kecamatan
         // ("Cimahi Selatan" dkk) harus TIDAK dikenali di sini. Banyak sheet
         // per-kelurahan punya baris rekap kota/kecamatan di bawah 15 baris
         // kelurahan; kalau ikut masuk kamus ini, baris rekap itu akan ikut
@@ -65,9 +65,9 @@ class DimWilayah extends Model
     }
 
     /**
-     * Id baris "Kota Cimahi" — dipakai satu-satunya oleh sheet berorientasi
+     * Id baris "Kota Cimahi" - dipakai satu-satunya oleh sheet berorientasi
      * ORIENTASI_KOTA (rekap se-kota tanpa rincian kelurahan). SENGAJA tidak
-     * lewat kamusPencocokan() — lihat catatan di migrasi is_kota.
+     * lewat kamusPencocokan() - lihat catatan di migrasi is_kota.
      */
     public static function idKota(): ?int
     {
@@ -75,10 +75,10 @@ class DimWilayah extends Model
     }
 
     /**
-     * Id baris kecamatan ("Cimahi Selatan"/"Cimahi Tengah"/"Cimahi Utara") —
+     * Id baris kecamatan ("Cimahi Selatan"/"Cimahi Tengah"/"Cimahi Utara") -
      * dipakai satu-satunya oleh sheet berorientasi ORIENTASI_KECAMATAN (rekap
      * per kecamatan tanpa rincian kelurahan). SENGAJA tidak lewat
-     * kamusPencocokan() — lihat catatan di migrasi is_kecamatan.
+     * kamusPencocokan() - lihat catatan di migrasi is_kecamatan.
      */
     public static function idKecamatan(string $namaKecamatan): ?int
     {

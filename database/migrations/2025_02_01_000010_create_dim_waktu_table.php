@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** Dimensi periode publikasi data — semester & tahun (KNF-30: menampung periode baru tanpa mengubah struktur). */
+/** Dimensi periode publikasi data - semester & tahun (KNF-30: menampung periode baru tanpa mengubah struktur). */
 return new class extends Migration
 {
     public function up(): void

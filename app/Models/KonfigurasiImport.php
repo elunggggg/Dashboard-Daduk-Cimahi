@@ -28,7 +28,7 @@ class KonfigurasiImport extends Model
      * tunggal 0-99) yang harus dicari lewat POSISI (baris_anchor + N), bukan
      * lewat cariBaris() teks biasa. Label berupa angka bulat polos ("50")
      * sangat rawan collision dengan nilai data penduduk yang kebetulan sama
-     * persis di baris lain — lihat catatan panjang di
+     * persis di baris lain - lihat catatan panjang di
      * PembacaSheetDkb::bacaSheetTerbalik().
      */
     public function kolomUrut(): bool

@@ -23,7 +23,7 @@ class PetaController extends Controller
         $kelurahanId = $validated['kelurahan'] ?? null;
         $kecamatan   = ($validated['kecamatan'] ?? null) ?: null;
 
-        // Kelurahan lebih spesifik daripada kecamatan — kecamatannya diturunkan
+        // Kelurahan lebih spesifik daripada kecamatan - kecamatannya diturunkan
         // dari kelurahan terpilih supaya kombinasi filter tidak pernah bentrok.
         $kelurahanTerpilih = $kelurahanId ? DimWilayah::find($kelurahanId) : null;
         if ($kelurahanTerpilih) {
@@ -47,7 +47,7 @@ class PetaController extends Controller
             ->orderBy('nama_kelurahan')
             ->get();
 
-        // Statistik panel — mengikuti filter aktif
+        // Statistik panel - mengikuti filter aktif
         $wilayahStats = $semuaWilayah
             ->when($kecamatan, fn ($c) => $c->where('nama_kecamatan', $kecamatan))
             ->when($kelurahanId, fn ($c) => $c->where('id', $kelurahanId))
@@ -66,7 +66,7 @@ class PetaController extends Controller
             ->map(fn ($rows) => (int) $rows->sum('total_penduduk'));
 
         // Choropleth PETA sekarang di level kelurahan (poligon RW/kelurahan/
-        // kecamatan asli sudah tersedia — lihat batas-*-cimahi.geojson).
+        // kecamatan asli sudah tersedia - lihat batas-*-cimahi.geojson).
         // Dikunci ke wilayah_id, bukan nama, supaya tidak rusak oleh ejaan.
         $pendudukPerWilayah = $semuaWilayah->pluck('total_penduduk', 'id')
             ->map(fn ($v) => (int) $v);
@@ -74,7 +74,7 @@ class PetaController extends Controller
         $totalTerpilih = (int) $wilayahStats->sum('total_penduduk');
 
         // Phase 5: filter kecamatan/kelurahan tanpa reload halaman. GeoJSON dan
-        // choropleth TIDAK ikut dikirim ulang di sini — keduanya tidak berubah
+        // choropleth TIDAK ikut dikirim ulang di sini - keduanya tidak berubah
         // oleh filter ini (peta tidak punya filter periode, selalu periode
         // terbaru), jadi klien cukup me-restyle layer yang SUDAH dimuat lewat
         // kunjungan HTML pertama. Lihat window._petaGantiFilter di Blade.

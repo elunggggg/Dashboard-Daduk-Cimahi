@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Fact table star schema — satu baris = satu angka agregat (wilayah × waktu ×
+ * Fact table star schema - satu baris = satu angka agregat (wilayah × waktu ×
  * kategori). Sengaja TIDAK menyimpan data granular per-NIK (Batasan Masalah SRG).
  */
 return new class extends Migration

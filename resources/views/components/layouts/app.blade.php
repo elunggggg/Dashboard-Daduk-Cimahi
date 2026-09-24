@@ -11,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Dashboard' }} — {{ $__namaSistem }} {{ $__namaInstansi }}</title>
+    <title>{{ $title ?? 'Dashboard' }} - {{ $__namaSistem }} {{ $__namaInstansi }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -25,7 +25,7 @@
                     document.documentElement.classList.add('is-collapsed');
                 }
             } catch (e) {
-                /* localStorage diblokir — abaikan, sidebar tampil penuh */
+                /* localStorage diblokir - abaikan, sidebar tampil penuh */
             }
         })();
     </script>
@@ -106,7 +106,7 @@
             @endif
         </nav>
 
-        {{-- Identitas pengguna. Tombol Keluar SENGAJA tidak ada di sini — satu-satunya
+        {{-- Identitas pengguna. Tombol Keluar SENGAJA tidak ada di sini - satu-satunya
              pintu keluar ada di menu profil pada top bar, supaya tidak ada dua tombol
              logout yang harus dijaga tetap sama. --}}
         <div class="flex-shrink-0 border-t border-white/10 px-3 py-4">

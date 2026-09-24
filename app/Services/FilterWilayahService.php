@@ -56,11 +56,11 @@ class FilterWilayahService
      *
      * Pembedanya `has()`, bukan nilainya. Tanpa ini pilihan "Semua Periode"
      * jatuh ke cabang yang sama dengan kunjungan pertama, lalu halaman kembali
-     * ke periode terbaru — filternya tampak tidak berfungsi.
+     * ke periode terbaru - filternya tampak tidak berfungsi.
      *
      * $bolehSemua HARUS true hanya untuk halaman yang angkanya berupa ARUS
      * (mobilitas: pindah/datang) atau yang tidak meringkas apa pun (ekspor
-     * baris mentah). Untuk angka STOK — penduduk, KK, KTP, pendidikan, agama —
+     * baris mentah). Untuk angka STOK - penduduk, KK, KTP, pendidikan, agama -
      * menjumlahkan antar semester menghitung orang yang sama berulang kali,
      * jadi bawaannya false: URL yang memaksa kosong tetap jatuh ke periode
      * terbaru, bukan menghasilkan angka yang tidak punya arti.

@@ -58,7 +58,7 @@
                             <td><code class="text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-mono">{{ $w->kode_kemendagri }}</code></td>
                             <td class="font-medium text-gray-900">{{ $w->nama_kelurahan }}</td>
                             <td>{{ $w->nama_kecamatan }}</td>
-                            <td class="text-right">{{ $w->luas_km2 !== null ? number_format($w->luas_km2, 2, ',', '.') : '—' }}</td>
+                            <td class="text-right">{{ $w->luas_km2 !== null ? number_format($w->luas_km2, 2, ',', '.') : '-' }}</td>
                             <td class="text-right">
                                 <span class="{{ $w->data_agregat_count > 0 ? 'badge-blue' : 'badge-gray' }}">
                                     {{ number_format($w->data_agregat_count, 0, ',', '.') }}

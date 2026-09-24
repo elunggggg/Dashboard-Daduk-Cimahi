@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Nama sistem & nama instansi yang bisa diubah Petugas lewat menu
- * "Tampilan Sistem" — dipakai di navbar, sidebar, judul tab, footer,
+ * "Tampilan Sistem" - dipakai di navbar, sidebar, judul tab, footer,
  * halaman login, dan masthead Dashboard Publik. Kolom nullable: kalau
  * kosong, aplikasi jatuh ke teks bawaan ("DADUK" / "Disdukcapil Kota Cimahi").
  */

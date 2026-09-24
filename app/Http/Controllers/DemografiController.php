@@ -41,7 +41,7 @@ class DemografiController extends Controller
         $disabilData  = $this->aggr('disabilitas',    $waktuId, $wilayahId, $kecamatan);
 
         /*
-         * Piramida penduduk — kelompok umur PER JENIS KELAMIN (lihat
+         * Piramida penduduk - kelompok umur PER JENIS KELAMIN (lihat
          * KonfigurasiImportSeeder untuk asal datanya: kolom L/P sheet
          * KelompokUmur, ditambahkan 2026-09-06). Diurutkan sama seperti
          * $ageData supaya piramida & KPI Anak/Lansia di bawah konsisten.
@@ -60,7 +60,7 @@ class DemografiController extends Controller
         $disabilPerempuanData = $this->aggr('disabilitas_p', $waktuId, $wilayahId, $kecamatan);
 
         // Jumlah Anak (0-14 tahun) & Jumlah Penduduk Lansia (65+ tahun), per
-        // jenis kelamin — dijumlahkan dari ageLakiData/agePerempuanData yang
+        // jenis kelamin - dijumlahkan dari ageLakiData/agePerempuanData yang
         // sama dengan piramida di atas, supaya ikut filter kelurahan/periode
         // apa pun dan selalu konsisten dengan bentuk piramidanya.
         $kelompokAnak   = array_slice(self::AGE_ORDER, 0, 3);
@@ -86,7 +86,7 @@ class DemografiController extends Controller
 
         /*
          * Usia muda (0-14) & usia tua (65+) diturunkan dari ageData yang sama
-         * dengan $produktif di atas — BUKAN dari sheet RasioKetergantungan
+         * dengan $produktif di atas - BUKAN dari sheet RasioKetergantungan
          * yang diimpor, supaya angkanya taat pada filter kelurahan/kecamatan
          * apa pun (nilai sheet itu sendiri sudah benar per baris, tapi
          * menjumlahkannya lintas kelurahan tanpa menjumlahkan ulang dari
@@ -103,7 +103,7 @@ class DemografiController extends Controller
             : 0;
 
         // Kepadatan: Luas Wilayah dijumlahkan dari sheet KepadatanPenduduk
-        // sendiri (bukan dim_wilayah.luas_km2 — dua sumber itu beda angka
+        // sendiri (bukan dim_wilayah.luas_km2 - dua sumber itu beda angka
         // untuk kelurahan yang sama; yang dipakai di sini sengaja konsisten
         // dengan angka Kepadatan resmi Disdukcapil, bukan sumber lain), lalu
         // kepadatannya dihitung ulang dari totalPenduduk filter yang aktif
@@ -113,13 +113,13 @@ class DemografiController extends Controller
         $kepadatan     = $luasWilayah > 0 ? round($totalPenduduk / $luasWilayah) : 0;
 
         /*
-         * CBR & GFR — DKB tidak punya sheet "jumlah kelahiran" tersendiri.
+         * CBR & GFR - DKB tidak punya sheet "jumlah kelahiran" tersendiri.
          * Proxy resminya (dipakai buku profil resmi juga): jumlah penduduk
          * usia 0 tahun. CBR = usia0 ÷ total penduduk × 1000. GFR = usia0 ÷
          * perempuan usia subur (15-49 tahun) × 1000.
          *
          * Angka usia 0 diketahui SELALU under-registrasi (bayi yang lahir
-         * belum sempat lapor Disdukcapil) — buku profil resmi menyebutnya
+         * belum sempat lapor Disdukcapil) - buku profil resmi menyebutnya
          * eksplisit. Sengaja tidak "dikoreksi" di sini, ditampilkan apa
          * adanya dengan catatan di layar (lihat view), sama seperti sikap
          * buku profil sendiri.
@@ -132,11 +132,11 @@ class DemografiController extends Controller
         $gfr = $perempuanSubur > 0  ? round($usia0 / $perempuanSubur * 1000, 2) : 0;
 
         /*
-         * Umur tunggal (0-99 tahun) — sudah diimpor penuh dari sheet
+         * Umur tunggal (0-99 tahun) - sudah diimpor penuh dari sheet
          * UmurTunggal tapi belum pernah ditampilkan di halaman manapun
          * sampai sekarang. Usia 0 digabung dari 'kelahiran_proxy' (dipakai
          * ganda untuk CBR di atas) supaya deretnya utuh 0-99, diurutkan
-         * SECARA NUMERIK dari teks labelnya — urutan() di dim_kategori
+         * SECARA NUMERIK dari teks labelnya - urutan() di dim_kategori
          * semuanya masih 0 (default), jadi tidak bisa diandalkan buat ini.
          */
         $urutUmur = fn ($c) => $c->sortBy(fn ($v, $k) => (int) filter_var($k, FILTER_SANITIZE_NUMBER_INT));
@@ -145,7 +145,7 @@ class DemografiController extends Controller
         $umurTunggalData->put('Umur 0 Tahun', $usia0);
         $umurTunggalData = $urutUmur($umurTunggalData);
 
-        // Rincian L/P umur tunggal (sheet UmurTunggal offset 0/1) — sudah
+        // Rincian L/P umur tunggal (sheet UmurTunggal offset 0/1) - sudah
         // mencakup "Umur 0 Tahun". Dipakai kolom L/P tabel + piramida umur
         // tunggal 0-99.
         $umurTunggalLakiData      = $urutUmur($this->aggr('umur_tunggal_l', $waktuId, $wilayahId, $kecamatan));
@@ -154,7 +154,7 @@ class DemografiController extends Controller
         /*
          * Umur median & LPP: nilai per kelurahan yang diimpor APA ADANYA
          * (dihitung Disdukcapil sendiri, LPP malah butuh data S2 tahun lalu
-         * yang tidak kita punya). Keduanya BUKAN hitungan — menjumlahkan
+         * yang tidak kita punya). Keduanya BUKAN hitungan - menjumlahkan
          * lintas kelurahan (seperti aggr() lain di file ini) tidak masuk
          * akal, jadi dipakai RATA-RATA lewat avgIndikator(), bukan aggr().
          */
@@ -165,15 +165,15 @@ class DemografiController extends Controller
         $totalWna = $wnaData->get('WNA Jumlah', 0);
 
         /*
-         * Status perkawinan menurut kelompok umur, PER KECAMATAN (Tabel 17) —
+         * Status perkawinan menurut kelompok umur, PER KECAMATAN (Tabel 17) -
          * sheet Perkawinan_KU. Datanya sendiri memang cuma 3 baris kecamatan
-         * (bukan 15 kelurahan) — lihat pseudo-wilayah is_kecamatan. Kalau
+         * (bukan 15 kelurahan) - lihat pseudo-wilayah is_kecamatan. Kalau
          * Petugas memilih kelurahan tertentu di filter, kecamatan yang
          * ditampilkan ikut mengikuti (diturunkan dari kelurahan itu);
          * kalau tidak memilih apa-apa, ketiga kecamatan ditampilkan semua.
          *
          * CATATAN JUJUR: angka pada sheet sumbernya SAMA PERSIS antara
-         * berkas Semester I dan Semester II 2025 — kemungkinan besar
+         * berkas Semester I dan Semester II 2025 - kemungkinan besar
          * Disdukcapil belum memperbarui tabel ini antar-semester. Ditampilkan
          * apa adanya, bukan importer yang keliru (sudah diverifikasi manual
          * terhadap kedua berkas sumber).
@@ -199,11 +199,11 @@ class DemografiController extends Controller
                 ->map(fn ($g) => $g->sum('jumlah')));
 
         /*
-         * ASFR (Age Specific Fertility Rate) & TFR — sheet ASFR bersifat
+         * ASFR (Age Specific Fertility Rate) & TFR - sheet ASFR bersifat
          * se-Kota (ORIENTASI_KOTA), jadi SENGAJA tidak ikut filter
          * kelurahan/kecamatan, sama seperti pola $terbitTahunan di
          * SosialController. Kolom "TFR" & "Jumlah Penduduk" bawaan sheet
-         * TIDAK diimpor (lihat catatan seeder) — TFR di sini dihitung ulang
+         * TIDAK diimpor (lihat catatan seeder) - TFR di sini dihitung ulang
          * dari dua komponen yang sudah divalidasi: ASFR = kelahiran hidup ÷
          * jumlah perempuan × 1000 per kelompok umur, TFR = 5 × Σ ASFR ÷ 1000.
          */
@@ -235,7 +235,7 @@ class DemografiController extends Controller
             : 0.0;
 
         /*
-         * Penyandang disabilitas menurut pekerjaan (Tabel 22) — se-Kota.
+         * Penyandang disabilitas menurut pekerjaan (Tabel 22) - se-Kota.
          * disabilitas_pekerjaan_l/_p disimpan terpisah (sama seperti
          * kk_pendidikan) supaya dijumlahkan L+P di sini, bukan diimpor apa
          * adanya (posisi kolomnya sendiri bergeser antar-semester).
@@ -250,7 +250,7 @@ class DemografiController extends Controller
             ->sortDesc();
 
         /*
-         * Penyandang disabilitas usia sekolah PER KECAMATAN (Tabel 15) —
+         * Penyandang disabilitas usia sekolah PER KECAMATAN (Tabel 15) -
          * ditampilkan ringkas sebagai total per kecamatan (dijumlahkan
          * lintas 6 jenis disabilitas × 4 kelompok umur sekolah); rincian
          * penuhnya ada di Ekspor PDF Buku Profil.
@@ -325,7 +325,7 @@ class DemografiController extends Controller
     /**
      * Total per kecamatan untuk sekumpulan jenis_indikator ORIENTASI_KECAMATAN
      * (Perkawinan_KU, Agama_KelUmur_Kec, GolDar_KelUmur_Kec, Disabilitas_KU,
-     * KK_Kawin_KelUmur, dst) — hasilnya kecamatan => [label kategori => total].
+     * KK_Kawin_KelUmur, dst) - hasilnya kecamatan => [label kategori => total].
      *
      * @param  array<string, string>  $jenisKeLabel  jenis_indikator => label tampilan
      */
@@ -342,7 +342,7 @@ class DemografiController extends Controller
                 ->mapWithKeys(fn ($g, $jenis) => [$jenisKeLabel[$jenis] => $g->sum('jumlah')]));
     }
 
-    /** Rata-rata satu label — dipakai untuk nilai yang BUKAN hitungan (rasio/median). */
+    /** Rata-rata satu label - dipakai untuk nilai yang BUKAN hitungan (rasio/median). */
     private function avgIndikator(string $jenis, string $label, ?int $waktuId, ?int $wilayahId, ?string $kecamatan): float
     {
         return (float) (DataAgregat::query()

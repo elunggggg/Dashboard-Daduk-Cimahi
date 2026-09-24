@@ -11,12 +11,12 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * "Bagian Dashboard" — Petugas mengatur tiap section grafik/tabel halaman
+ * "Bagian Dashboard" - Petugas mengatur tiap section grafik/tabel halaman
  * publik: tampil/sembunyi, pindah halaman (Demografi <-> Sosial), geser urutan,
  * ubah lebar. Semua aksi kecil & instan (satu klik → simpan → kembali).
  *
  * Daftar sectionnya diisi otomatis oleh komponen <x-seksi> begitu halaman
- * publik dibuka — "Reset" mengosongkan tabel supaya terbentuk ulang dari nilai
+ * publik dibuka - "Reset" mengosongkan tabel supaya terbentuk ulang dari nilai
  * bawaan yang dideklarasikan di Blade.
  */
 class SeksiDashboardController extends Controller
@@ -32,7 +32,7 @@ class SeksiDashboardController extends Controller
     public function index(): View
     {
         // Selalu tampilkan KEEMPAT grup modul terurut (Dashboard dulu), walau
-        // sebagiannya masih kosong — supaya Petugas melihat bahwa "Dashboard
+        // sebagiannya masih kosong - supaya Petugas melihat bahwa "Dashboard
         // Publik" memang bisa jadi tujuan pindah.
         $terkelompok = $this->registry->semua();
         $seksiPerHalaman = collect(SeksiDashboardRegistry::HALAMAN_MODUL)
@@ -98,7 +98,7 @@ class SeksiDashboardController extends Controller
             return;
         }
 
-        // Susun ulang lalu tulis urutan berjenjang (0,10,20,...) — tahan
+        // Susun ulang lalu tulis urutan berjenjang (0,10,20,...) - tahan
         // terhadap nilai urutan yang kebetulan sama/berantakan.
         $baru = $grup->all();
         [$baru[$idx], $baru[$lain]] = [$baru[$lain], $baru[$idx]];
@@ -111,7 +111,7 @@ class SeksiDashboardController extends Controller
     }
 
     /**
-     * Kembalikan SEMUA bagian ke tata letak AWAL — persis seperti sebelum fitur
+     * Kembalikan SEMUA bagian ke tata letak AWAL - persis seperti sebelum fitur
      * "Bagian Dashboard" ada. Kosongkan tabel lalu isi ulang dari
      * SeksiDashboardRegistry::BAWAAN (tampil semua, halaman/urutan/lebar asal).
      */

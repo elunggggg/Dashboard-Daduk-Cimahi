@@ -5,14 +5,14 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Konfigurasi Export — mengatur BAGAIMANA berkas ekspor data agregat ditulis:
+ * Konfigurasi Export - mengatur BAGAIMANA berkas ekspor data agregat ditulis:
  * kolom mana yang ikut, urutannya, label header-nya, dan format angkanya.
  *
  * Menggantikan fitur "Konfigurasi Import" lama yang salah konsep (itu mengatur
  * cara MEMBACA Excel DKB; kebutuhan sebenarnya adalah mengatur cara MENULIS
  * berkas ekspor). Mesin import DKB (tabel konfigurasi_import) tidak tersentuh.
  *
- * Kumpulan `kunci` bersifat TETAP (sumber kolom di data_agregat sudah baku) —
+ * Kumpulan `kunci` bersifat TETAP (sumber kolom di data_agregat sudah baku) -
  * Petugas mengaktifkan/menonaktifkan, mengurutkan, dan mengganti label saja,
  * bukan menambah kolom sembarang. Baris awal diisi KonfigurasiExportSeeder.
  */

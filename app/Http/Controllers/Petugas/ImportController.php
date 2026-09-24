@@ -25,19 +25,19 @@ use Throwable;
 /**
  * Dua mode import, sesuai Prinsip 7.
  *
- * MODE A ("File DKB Mentah") — jalur utama. Berkas asli dari Disdukcapil
+ * MODE A ("File DKB Mentah") - jalur utama. Berkas asli dari Disdukcapil
  * diunggah apa adanya, lalu diparse memakai profil di konfigurasi_import.
  * Alurnya tiga langkah: unggah → pratinjau → konfirmasi. Tidak ada satu angka
  * pun yang masuk database sebelum Petugas menekan konfirmasi.
  *
- * MODE B ("Template Sederhana") — jalur cadangan sekali jalan untuk berkas flat
+ * MODE B ("Template Sederhana") - jalur cadangan sekali jalan untuk berkas flat
  * yang sudah Petugas rapikan manual. Sengaja tidak diberi pratinjau: formatnya
  * sudah baku dan bersifat all-or-nothing, jadi tidak ada yang perlu diputuskan
  * di tengah jalan.
  */
 class ImportController extends Controller
 {
-    /** Berkas unggahan disimpan di disk privat — bukan di public/. */
+    /** Berkas unggahan disimpan di disk privat - bukan di public/. */
     private const FOLDER_BERKAS = 'import-dkb';
 
     public function __construct(
@@ -171,7 +171,7 @@ class ImportController extends Controller
         // Diperiksa ulang di sini, bukan hanya di halaman pratinjau: berkas atau
         // konfigurasinya bisa saja berubah di antara dua langkah tersebut.
         if ($hasil->adaGalat()) {
-            return back()->with('error', 'Unggahan dibatalkan — masih ada galat struktur pada berkas.');
+            return back()->with('error', 'Unggahan dibatalkan - masih ada galat struktur pada berkas.');
         }
 
         try {
@@ -187,7 +187,7 @@ class ImportController extends Controller
 
         return redirect()->route('petugas.import.index')->with(
             'success',
-            "Unggahan berhasil — {$ringkas['baru']} baris baru, {$ringkas['diperbarui']} diperbarui, "
+            "Unggahan berhasil - {$ringkas['baru']} baris baru, {$ringkas['diperbarui']} diperbarui, "
             ."{$ringkas['dilewati']} dilewati (Semester {$data['semester']} Tahun {$data['tahun']})."
         );
     }
@@ -203,23 +203,23 @@ class ImportController extends Controller
      *
      * 1. Yang terhapus adalah baris yang stempel `import_id`-nya MASIH milik
      *    import ini. Baris yang sudah ditimpa import lain yang lebih baru sudah
-     *    berpindah kepemilikan, jadi tidak ikut terbawa — perilaku yang benar,
+     *    berpindah kepemilikan, jadi tidak ikut terbawa - perilaku yang benar,
      *    karena angka yang berlaku sekarang bukan lagi hasil import ini.
      * 2. Untuk baris yang dulu MENIMPA nilai lama (mode "timpa"), nilai lamanya
-     *    tidak dikembalikan — aksi ini menghapus, bukan membatalkan. Nilai
+     *    tidak dikembalikan - aksi ini menghapus, bukan membatalkan. Nilai
      *    sebelumnya masih bisa dilihat di audit log bila perlu dipulihkan manual.
      */
     public function hapusData(Request $request, ImportExcel $import): RedirectResponse
     {
         if (! $import->bisaHapusData()) {
             return redirect()->route('petugas.import.index')
-                ->with('error', 'Unggahan ini tidak punya data yang bisa dihapus — mungkin sudah dihapus sebelumnya, atau seluruh barisnya sudah ditimpa unggahan yang lebih baru.');
+                ->with('error', 'Unggahan ini tidak punya data yang bisa dihapus - mungkin sudah dihapus sebelumnya, atau seluruh barisnya sudah ditimpa unggahan yang lebih baru.');
         }
 
         $ringkas = DB::transaction(function () use ($request, $import) {
             $jumlah = $import->dataAgregat()->count();
 
-            // Periode yang mungkin jadi kosong setelah penghapusan — dikumpulkan
+            // Periode yang mungkin jadi kosong setelah penghapusan - dikumpulkan
             // SEBELUM baris-barisnya hilang, karena sesudahnya tidak terlacak lagi.
             $periodeTerdampak = $import->dataAgregat()
                 ->distinct()
@@ -257,7 +257,7 @@ class ImportController extends Controller
             return ['jumlah' => $jumlah, 'periode_dibuang' => $periodeDibuang];
         });
 
-        // Data_agregat berubah (baris terhapus) — cache dashboard yang lama
+        // Data_agregat berubah (baris terhapus) - cache dashboard yang lama
         // harus dianggap basi, sama seperti setelah import berhasil.
         $this->cache->flush();
 
@@ -296,7 +296,7 @@ class ImportController extends Controller
     /**
      * Parse ulang berkas milik sebuah catatan import.
      *
-     * Mengembalikan null bila berkasnya sudah tidak ada di penyimpanan — bisa
+     * Mengembalikan null bila berkasnya sudah tidak ada di penyimpanan - bisa
      * terjadi kalau storage dibersihkan manual di antara dua langkah.
      */
     private function parse(ImportExcel $import, Request $request): ?\App\Services\Import\HasilPratinjau
@@ -363,7 +363,7 @@ class ImportController extends Controller
             ]);
 
             return back()
-                ->with('error', 'Unggahan dibatalkan — tidak ada data yang diubah.')
+                ->with('error', 'Unggahan dibatalkan - tidak ada data yang diubah.')
                 ->with('import_errors', $ditampilkan)
                 ->with('import_errors_sisa', max(0, $sisa));
         }
@@ -390,12 +390,12 @@ class ImportController extends Controller
         ]);
 
         // Mode B menulis data_agregat lewat DataAgregatImport::simpan(), bukan
-        // PenyimpanDataAgregat — flush cache di sini juga (sama seperti Mode A).
+        // PenyimpanDataAgregat - flush cache di sini juga (sama seperti Mode A).
         $this->cache->flush();
 
         return redirect()
             ->route('petugas.import.index')
-            ->with('success', "Unggahan selesai — {$import->jumlahBaris} baris diproses "
+            ->with('success', "Unggahan selesai - {$import->jumlahBaris} baris diproses "
                 ."({$import->jumlahBaru} baru, {$import->jumlahDiperbarui} diperbarui).");
     }
 }

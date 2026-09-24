@@ -86,7 +86,7 @@ class WilayahController extends Controller
      *
      * Inilah tombol yang dirujuk pesan galat import "…tambahkan ejaan yang
      * dipakai berkas sebagai alias". Tanpa ini, satu ejaan menyimpang di berkas
-     * Excel hanya bisa diperbaiki lewat seeder — artinya harus lewat pengembang.
+     * Excel hanya bisa diperbaiki lewat seeder - artinya harus lewat pengembang.
      */
     public function tambahAlias(Request $request, DimWilayah $wilayah): RedirectResponse
     {
@@ -97,7 +97,7 @@ class WilayahController extends Controller
         $nama = AliasWilayah::normalkan($data['nama_alias']);
 
         // Diperiksa manual, bukan lewat Rule::unique, karena yang disimpan
-        // adalah bentuk ternormalisasi — "Karang Mekar" dan "KARANG  MEKAR"
+        // adalah bentuk ternormalisasi - "Karang Mekar" dan "KARANG  MEKAR"
         // menghasilkan baris yang sama dan harus ditolak keduanya.
         $bentrok = AliasWilayah::where('nama_alias', $nama)->with('wilayah')->first();
 
@@ -145,7 +145,7 @@ class WilayahController extends Controller
     {
         abort_if($wilayah->is_kota || $wilayah->is_kecamatan, 404);
 
-        // Wilayah yang masih dirujuk data agregat tidak boleh dihapus —
+        // Wilayah yang masih dirujuk data agregat tidak boleh dihapus -
         // menghapusnya akan membuat angka pada dashboard hilang tanpa jejak.
         $jumlahData = $wilayah->dataAgregat()->count();
 

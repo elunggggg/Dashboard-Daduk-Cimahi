@@ -1,4 +1,4 @@
-{{-- Kotak abu-abu berkedip (animate-pulse) — menggantikan spinner saat data
+{{-- Kotak abu-abu berkedip (animate-pulse) - menggantikan spinner saat data
      sedang di-fetch ulang setelah filter berubah. --}}
 @props(['chart' => true, 'rows' => 3])
 <div {{ $attributes->class(['card p-5']) }}>

@@ -33,7 +33,7 @@ class ImportDkbTest extends TestCase
      * Profil khusus test, berisi hanya sheet yang ada di berkas tiruan.
      *
      * Tidak memakai profil standar karena profil itu memetakan 12 sheet,
-     * sementara berkas tiruan hanya punya 2 — sisanya akan dilaporkan sebagai
+     * sementara berkas tiruan hanya punya 2 - sisanya akan dilaporkan sebagai
      * galat "sheet tidak ditemukan" dan import diblokir. Itu perilaku yang
      * memang diinginkan untuk berkas sungguhan, jadi yang disesuaikan di sini
      * profilnya, bukan aturan validasinya.
@@ -221,7 +221,7 @@ class ImportDkbTest extends TestCase
         $wilayah = \App\Models\DimWilayah::where('nama_kelurahan', 'Cibeber')->firstOrFail();
         \App\Models\AliasWilayah::where('nama_alias', 'CIBEBER UJI')->delete();
 
-        // Ejaan sengaja berantakan — harus dibakukan saat disimpan
+        // Ejaan sengaja berantakan - harus dibakukan saat disimpan
         $this->actingAs($this->admin)
             ->post(route('petugas.wilayah.alias.tambah', $wilayah), ['nama_alias' => '  cibeber   uji  '])
             ->assertSessionHas('success');
@@ -249,7 +249,7 @@ class ImportDkbTest extends TestCase
 
     /**
      * Berkas DKB Semester II 2025 yang asli memuat #REF! di seluruh sheet Agama
-     * dan sebagian sheet KTP — tautan rumus antar-berkas yang putus saat berkas
+     * dan sebagian sheet KTP - tautan rumus antar-berkas yang putus saat berkas
      * dikirim keluar. Sel seperti itu tidak boleh memblokir import (tidak ada
      * angka salah yang bisa masuk) tapi juga tidak boleh diam-diam jadi 0.
      */
@@ -278,8 +278,8 @@ class ImportDkbTest extends TestCase
      * Nama berkas dan judul di dalam sheet menyebut tahun yang berbeda.
      *
      * Berkas DKB dirakit manual dan judul satu-dua sheet sering ketinggalan di
-     * semester sebelumnya. Yang dipakai adalah suara terbanyak — di sini dua
-     * judul sheet (2097) mengalahkan satu nama berkas (2098) — tapi hasilnya
+     * semester sebelumnya. Yang dipakai adalah suara terbanyak - di sini dua
+     * judul sheet (2097) mengalahkan satu nama berkas (2098) - tapi hasilnya
      * ditandai sebagai dugaan supaya Admin memeriksanya lagi.
      */
     public function test_periode_bentrok_memakai_suara_terbanyak(): void
@@ -317,7 +317,7 @@ class ImportDkbTest extends TestCase
      * Ini mematok perbaikan terpenting importer. Berkas DKB memakai rumus
      * seperti "=Agama_JK!F8", sementara importer hanya memuat sheet yang
      * dipetakan. Dulu Worksheet::toArray() menghitung ulang rumus itu, gagal
-     * karena sheet rujukannya tidak ada, lalu mengembalikan '#REF!' — dan
+     * karena sheet rujukannya tidak ada, lalu mengembalikan '#REF!' - dan
      * seluruh sheet Agama dilaporkan rusak padahal tidak ada satu sel pun
      * yang rusak. Sekarang yang dipakai nilai tersimpan milik selnya sendiri.
      */
@@ -351,7 +351,7 @@ class ImportDkbTest extends TestCase
             $nilai = collect($hasil->baris)->firstWhere('nama_kelurahan', 'Melong');
             $this->assertNotNull($nilai, 'Baris hasil rumus tidak terbaca sama sekali.');
             $this->assertSame(1234, $nilai['jumlah'],
-                'Nilai tersimpan milik sel rumus tidak dipakai — kemungkinan rumusnya dihitung ulang.');
+                'Nilai tersimpan milik sel rumus tidak dipakai - kemungkinan rumusnya dihitung ulang.');
         } finally {
             KonfigurasiImport::where('nama_profil', $profil)->delete();
             unlink($berkas);
@@ -379,7 +379,7 @@ class ImportDkbTest extends TestCase
         $ringkas->setCellValue('B4', 'MELONG');
         $ringkas->setCellValue('C4', '=Sumber!A1');
 
-        // preCalculateFormulas menuliskan nilai hasil hitung ke dalam berkas —
+        // preCalculateFormulas menuliskan nilai hasil hitung ke dalam berkas -
         // inilah "nilai tersimpan" yang harus dipakai importer.
         $penulis = new Xlsx($sp);
         $penulis->setPreCalculateFormulas(true);
@@ -393,7 +393,7 @@ class ImportDkbTest extends TestCase
     /**
      * Sheet KelompokUmur tersusun terbalik: nama kelurahan berjajar di baris
      * header, kelompok umur menurun ke bawah. Di bawah tabel utamanya ada
-     * salinan tabel yang sama berisi angka KUMULATIF — kalau yang terbaca
+     * salinan tabel yang sama berisi angka KUMULATIF - kalau yang terbaca
      * salinan itu, angkanya membengkak tanpa error apa pun.
      */
     public function test_sheet_bersusun_terbalik_terbaca_dari_tabel_pertama(): void
@@ -452,14 +452,14 @@ class ImportDkbTest extends TestCase
             ['JUMLAH PENDUDUK MENURUT KELOMPOK UMUR SEMESTER II TAHUN '.self::TAHUN],
             [],
             [],
-            // Blok rekap kecamatan sengaja ikut ditaruh — harus diabaikan
+            // Blok rekap kecamatan sengaja ikut ditaruh - harus diabaikan
             ['KELOMPOK UMUR', 'MELONG', null, null, 'CIBEUREUM', null, null, 'CIMAHI SELATAN', null, null],
             [null, 'L', 'P', 'TOTAL', 'L', 'P', 'TOTAL', 'L', 'P', 'TOTAL'],
             ['00-04', 10, 11, 21, 30, 31, 61, 40, 42, 82],
             ['05-09', 12, 13, 25, 32, 33, 65, 44, 46, 90],
             [null, 22, 24, 46, 62, 64, 126, 84, 88, 172],
             [],
-            // Salinan kumulatif — angkanya berbeda jauh supaya ketahuan bila terbaca
+            // Salinan kumulatif - angkanya berbeda jauh supaya ketahuan bila terbaca
             ['KELOMPOK UMUR', 'MELONG', null, null, 'CIBEUREUM', null, null],
             [null, 'L', 'P', 'TOTAL', 'L', 'P', 'TOTAL'],
             ['00-04', 999, 999, 1998, 999, 999, 1998],
@@ -483,7 +483,7 @@ class ImportDkbTest extends TestCase
      * header, subtotal kecamatan di tengah, total kota & persentase di bawah,
      * lalu tabel pivot kedua berisi angka berbeda.
      *
-     * @param  int   $tahunJudul  tahun yang ditulis di judul sheet — dibuat bisa
+     * @param  int   $tahunJudul  tahun yang ditulis di judul sheet - dibuat bisa
      *                            berbeda dari nama berkas untuk menguji periode bentrok
      * @param  bool  $lakiRusak   isi kolom Laki-laki dengan #REF! seperti berkas
      *                            DKB nyata yang tautan rumusnya putus
@@ -540,7 +540,7 @@ class ImportDkbTest extends TestCase
         $s->fromArray([['', 'PERSENTASE', '', '50,1%', '49,9%', '100%']], null, "A{$r}");
         $r += 3;
 
-        // Tabel pivot kedua — angkanya sengaja beda supaya ketahuan kalau terbaca
+        // Tabel pivot kedua - angkanya sengaja beda supaya ketahuan kalau terbaca
         $s->fromArray([['REKAP ULANG'], ['Wilayah', 'Laki-laki', 'Perempuan']], null, "A{$r}");
         $r += 2;
         foreach ($kelurahan as [$nama]) {

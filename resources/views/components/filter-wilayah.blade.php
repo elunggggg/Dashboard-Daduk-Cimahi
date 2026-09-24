@@ -10,7 +10,7 @@
     'submitLabel'    => 'Terapkan',
 ])
 
-{{-- Filter wilayah/periode — FORM GET biasa: menekan "Terapkan" memuat ulang
+{{-- Filter wilayah/periode - FORM GET biasa: menekan "Terapkan" memuat ulang
      halaman dengan query string (bukan AJAX). Alpine di sini HANYA untuk
      cascade Kecamatan → daftar Kelurahan; nilai terpilih dikirim lewat name
      select saat submit. --}}
@@ -56,7 +56,7 @@
             </select>
         </div>
 
-        {{-- Periode — hanya dirender bila ADA yang bisa dipilih. SENGAJA tanpa
+        {{-- Periode - hanya dirender bila ADA yang bisa dipilih. SENGAJA tanpa
              opsi "Semua Periode": komponen ini dipakai halaman berangka STOK
              (Demografi/Sosial/Dashboard); menjumlahkan stok antar semester
              menghitung orang yang sama berulang kali. --}}

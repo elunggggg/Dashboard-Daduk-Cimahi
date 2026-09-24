@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Satu-satunya aktor login menurut SRG adalah "Petugas" — kolom `role`
+ * Satu-satunya aktor login menurut SRG adalah "Petugas" - kolom `role`
  * disiapkan sebagai string (bukan enum) supaya peran baru bisa ditambah
  * tanpa migrasi ALTER (KNF-31: penambahan indikator/struktur baru dengan
  * perubahan kode seminimal mungkin).

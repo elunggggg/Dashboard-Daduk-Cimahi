@@ -17,7 +17,7 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
  *   kode_kemendagri | tahun | semester | jenis_indikator | label | jumlah
  *
  * Bersifat all-or-nothing: bila ada satu baris tidak valid, tidak ada yang
- * disimpan. Ini disengaja — data agregat kependudukan tidak boleh masuk
+ * disimpan. Ini disengaja - data agregat kependudukan tidak boleh masuk
  * separuh-separuh karena angkanya langsung tampil di dashboard publik.
  */
 class DataAgregatImport implements ToCollection, WithHeadingRow

@@ -21,8 +21,8 @@ Sistem dashboard berbasis web untuk menyajikan data kependudukan agregat Kota Ci
 - Deployment: Docker container
 
 ## Aktor
-1. Publik — akses dashboard tanpa login. Bisa lihat semua data, filter, bandingkan periode, ekspor Excel/PDF.
-2. Petugas — login required. Bisa import data Excel, kelola wilayah, metadata, pengguna, audit log, backup.
+1. Publik - akses dashboard tanpa login. Bisa lihat semua data, filter, bandingkan periode, ekspor Excel/PDF.
+2. Petugas - login required. Bisa import data Excel, kelola wilayah, metadata, pengguna, audit log, backup.
 
 ## Struktur Database (Star Schema)
 - data_agregat (fact table): id, id_wilayah, id_waktu, id_kategori, jumlah, id_import, created_by, updated_by
@@ -44,8 +44,8 @@ Sistem dashboard berbasis web untuk menyajikan data kependudukan agregat Kota Ci
 - Cimahi Utara (32.77.03): Pasirkaliki, Cibabat, Citeureup, Cipageran
 
 ## File Data Sumber
-- storage/app/data-sumber/*.xlsx — file Excel DKB dari Disdukcapil
-- JANGAN commit ke git — sudah di .gitignore
+- storage/app/data-sumber/*.xlsx - file Excel DKB dari Disdukcapil
+- JANGAN commit ke git - sudah di .gitignore
 - Format: 60+ sheet, header bertingkat, baris subtotal kecamatan, tabel pivot kedua di beberapa sheet
 
 ## Aturan Import Excel
@@ -60,8 +60,8 @@ Sistem dashboard berbasis web untuk menyajikan data kependudukan agregat Kota Ci
 Tampilan beranda sudah dibuat sendiri oleh tim. Jangan ubah layout yang sudah ada. Perbaiki dan lengkapi saja yang kurang. Ikuti pola dan gaya visual yang sudah ada di Blade view.
 
 ## Kebutuhan
-- 61 KF (KF-01 s.d. KF-61) — lihat dokumen SRG di docs/
-- 40 KNF (KNF-01 s.d. KNF-40) — lihat dokumen SRG di docs/
+- 61 KF (KF-01 s.d. KF-61) - lihat dokumen SRG di docs/
+- 40 KNF (KNF-01 s.d. KNF-40) - lihat dokumen SRG di docs/
 
 ## Dokumen Acuan (di folder docs/)
 - SRG, BRD, SRS
@@ -76,4 +76,4 @@ Tampilan beranda sudah dibuat sendiri oleh tim. Jangan ubah layout yang sudah ad
 - Persentase pakai 2 desimal (49.95%)
 
 ## Progress Terakhir
-(Belum ada — project baru dimulai)
+(Belum ada - project baru dimulai)

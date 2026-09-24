@@ -16,11 +16,11 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * KF Kelola Indikator — tabel CRUD sederhana atas dim_kategori.
+ * KF Kelola Indikator - tabel CRUD sederhana atas dim_kategori.
  *
  * Sengaja TIDAK ada hapus paksa untuk indikator yang masih dipakai
  * data_agregat: menonaktifkan (aktif=false) adalah cara yang diminta untuk
- * menyembunyikannya dari dashboard publik tanpa kehilangan datanya — mirip
+ * menyembunyikannya dari dashboard publik tanpa kehilangan datanya - mirip
  * pola guard FK yang sudah ada di WilayahController.
  */
 class IndikatorController extends Controller
@@ -51,7 +51,7 @@ class IndikatorController extends Controller
         $jenisList = DimKategori::query()->distinct()->orderBy('jenis_indikator')->pluck('jenis_indikator');
 
         // Dipakai menampilkan tautan "lihat/isi metadata" per baris tanpa
-        // query N+1 — metadatas hanya sekitar puluhan baris, aman diambil sekaligus.
+        // query N+1 - metadatas hanya sekitar puluhan baris, aman diambil sekaligus.
         $metadataAda = Metadata::pluck('id', 'jenis_indikator');
 
         return view('petugas.indikator.index', compact('indikator', 'jenisList', 'q', 'jenis', 'metadataAda'));
@@ -92,7 +92,7 @@ class IndikatorController extends Controller
 
         $this->audit->updated($indikator, $sebelum);
         // Toggle aktif/nonaktif mengubah apa yang muncul di seluruh agregasi
-        // dashboard (scope ->aktif() dipakai di mana-mana) — flush juga di sini.
+        // dashboard (scope ->aktif() dipakai di mana-mana) - flush juga di sini.
         $this->cache->flush();
 
         return redirect()
@@ -100,7 +100,7 @@ class IndikatorController extends Controller
             ->with('success', "Indikator '{$indikator->label}' berhasil diperbarui.");
     }
 
-    /** Toggle cepat aktif/nonaktif dari tabel daftar — 1 klik, tanpa buka form Ubah. */
+    /** Toggle cepat aktif/nonaktif dari tabel daftar - 1 klik, tanpa buka form Ubah. */
     public function toggleAktif(DimKategori $indikator): RedirectResponse
     {
         $sebelum = $indikator->getAttributes();
@@ -153,7 +153,7 @@ class IndikatorController extends Controller
         $wilayahList = DimWilayah::orderByDesc('is_kota')->orderByDesc('is_kecamatan')->orderBy('nama_kelurahan')->get(['id', 'nama_kelurahan', 'is_kota', 'is_kecamatan']);
         $waktuList   = DimWaktu::orderByDesc('tahun')->orderByDesc('semester')->get(['id', 'label']);
 
-        // Chart per kelurahan, dikelompokkan per periode (bukan digabung) —
+        // Chart per kelurahan, dikelompokkan per periode (bukan digabung) -
         // sengaja HANYA kelurahan asli (bukan baris rekap kota/kecamatan),
         // supaya satu bar konsisten mewakili satu kelurahan seperti chart
         // lain di aplikasi ini. Dikirim sebagai {periode: {kelurahan: jumlah}}
@@ -161,7 +161,7 @@ class IndikatorController extends Controller
         // tanpa reload, pola yang sama dengan "Cari periode" di Mobilitas.
         $chartPerPeriode = $data
             ->filter(fn (DataAgregat $d) => $d->wilayah && ! $d->wilayah->is_kota && ! $d->wilayah->is_kecamatan)
-            ->groupBy(fn (DataAgregat $d) => $d->waktu->label ?? '—')
+            ->groupBy(fn (DataAgregat $d) => $d->waktu->label ?? '-')
             ->map(fn ($rows) => $rows->sortByDesc('jumlah')->pluck('jumlah', 'wilayah.nama_kelurahan'));
 
         return view('petugas.indikator.data', compact('indikator', 'data', 'wilayahList', 'waktuList', 'chartPerPeriode'));

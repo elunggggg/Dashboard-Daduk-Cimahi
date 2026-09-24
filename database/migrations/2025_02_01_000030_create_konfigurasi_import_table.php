@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Peta kolom/baris berkas Excel DKB Disdukcapil ke kategori data_agregat —
+ * Peta kolom/baris berkas Excel DKB Disdukcapil ke kategori data_agregat -
  * mesin di balik import fleksibel (KF-44/45, KNF-15/16/20/21). Dikelola lewat
  * seeder (developer), bukan lewat UI Petugas.
  */

@@ -28,7 +28,7 @@ Route::get('/sosial',    SosialController::class)->name('sosial.index');
 Route::get('/mobilitas', MobilitasController::class)->name('mobilitas.index');
 Route::get('/metadata',  MetadataController::class)->name('metadata.index');
 
-// Ekspor kini bisa dipakai Petugas maupun Publik (tanpa login) — embed di Dashboard Publik.
+// Ekspor kini bisa dipakai Petugas maupun Publik (tanpa login) - embed di Dashboard Publik.
 Route::post('/ekspor', [EksporController::class, 'unduh'])->name('ekspor.unduh');
 Route::get('/ekspor/profil-kependudukan', [\App\Http\Controllers\ProfilKependudukanController::class, 'unduh'])->name('ekspor.profil');
 
@@ -49,10 +49,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/import/template',         [ImportController::class, 'template'])->name('import.template');
         Route::get('/import/template-contoh',  [ImportController::class, 'templateContoh'])->name('import.template-contoh');
 
-        // Mode B — template flat, sekali jalan
+        // Mode B - template flat, sekali jalan
         Route::post('/import',                 [ImportController::class, 'store'])->name('import.store');
 
-        // Mode A — berkas DKB mentah: unggah → pratinjau → konfirmasi.
+        // Mode A - berkas DKB mentah: unggah → pratinjau → konfirmasi.
         // Rute statis didaftarkan sebelum yang berparameter agar '/import/dkb'
         // tidak tertangkap sebagai {import}.
         Route::post('/import/dkb',                    [ImportController::class, 'storeDkb'])->name('import.dkb');
@@ -79,12 +79,12 @@ Route::middleware('auth')->group(function () {
         Route::resource('indikator', IndikatorController::class)->except(['show']);
 
         // Bagian (section) grafik/tabel di halaman publik: tampil/sembunyi,
-        // pindah halaman, geser urutan, ubah lebar — semua aksi kecil & instan.
+        // pindah halaman, geser urutan, ubah lebar - semua aksi kecil & instan.
         Route::get('/bagian-dashboard',        [\App\Http\Controllers\Petugas\SeksiDashboardController::class, 'index'])->name('seksi.index');
         Route::post('/bagian-dashboard/reset', [\App\Http\Controllers\Petugas\SeksiDashboardController::class, 'reset'])->name('seksi.reset');
         Route::patch('/bagian-dashboard/{seksi}', [\App\Http\Controllers\Petugas\SeksiDashboardController::class, 'atur'])->name('seksi.atur');
 
-        // ── Konfigurasi Export — atur kolom & format berkas ekspor ────────────
+        // ── Konfigurasi Export - atur kolom & format berkas ekspor ────────────
         // Rute statis didaftarkan sebelum yang berparameter agar 'pengaturan'
         // & 'reset' tidak tertangkap sebagai '{konfigurasi_export}'.
         Route::get('/konfigurasi-export',              [KonfigurasiExportController::class, 'index'])->name('konfigurasi-export.index');

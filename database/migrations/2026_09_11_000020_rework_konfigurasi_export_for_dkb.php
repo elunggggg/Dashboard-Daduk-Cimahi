@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Konfigurasi Export (kini "Konfigurasi Unduh") disesuaikan dengan berkas Excel
  * gaya DKB: baris konfigurasi tidak lagi 9 "kolom flat" (Kode Wilayah,
- * Kecamatan, …) melainkan ELEMEN STRUKTUR berkas DKB — No, Wilayah, sub-kolom
+ * Kecamatan, …) melainkan ELEMEN STRUKTUR berkas DKB - No, Wilayah, sub-kolom
  * L/P/Jumlah, kolom "Jumlah Seluruhnya", baris subtotal kecamatan, baris total
  * Kota. Kolom `format` (teks/angka) tak relevan lagi → di-drop.
  *

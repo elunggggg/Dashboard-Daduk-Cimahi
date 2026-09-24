@@ -1,7 +1,7 @@
 {
     "name": "disdukcapil-cimahi/daduk-dashboard",
     "type": "project",
-    "description": "Dashboard Data Agregat Penduduk Kota Cimahi — Disdukcapil",
+    "description": "Dashboard Data Agregat Penduduk Kota Cimahi - Disdukcapil",
     "keywords": [
         "laravel",
         "dashboard",

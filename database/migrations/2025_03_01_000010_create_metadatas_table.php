@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** Kamus indikator — definisi/satuan/sumber tiap indikator (Modul Metadata, KF-29..32). */
+/** Kamus indikator - definisi/satuan/sumber tiap indikator (Modul Metadata, KF-29..32). */
 return new class extends Migration
 {
     public function up(): void

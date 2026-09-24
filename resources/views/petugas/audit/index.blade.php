@@ -11,7 +11,7 @@
             'EKSPOR' => ['badge-gray',  'bi-download'],
         ];
         // Nilai tersimpan di audit_logs TETAP (IMPORT/EKSPOR) demi keutuhan
-        // riwayat — hanya tampilannya yang diindonesiakan.
+        // riwayat - hanya tampilannya yang diindonesiakan.
         $aksiLabel = ['IMPORT' => 'Unggah', 'EKSPOR' => 'Unduh'];
         $labelAksi = fn ($a) => $aksiLabel[$a] ?? $a;
     @endphp
@@ -84,7 +84,7 @@
                     <tbody x-data="{ open: false }">
                         <tr>
                             <td class="whitespace-nowrap text-gray-500">
-                                {{ $log->created_at?->translatedFormat('d M Y H:i') ?? '—' }}
+                                {{ $log->created_at?->translatedFormat('d M Y H:i') ?? '-' }}
                             </td>
                             <td>
                                 @if($log->user)
@@ -97,8 +97,8 @@
                             <td>
                                 <span class="{{ $badge }}"><i class="bi {{ $icon }} mr-1"></i>{{ $labelAksi($log->aksi) }}</span>
                             </td>
-                            <td class="text-gray-500 font-mono text-xs">{{ $log->subjek_tipe ?? '—' }}</td>
-                            <td class="text-gray-500 font-mono text-xs">{{ $log->ip_address ?? '—' }}</td>
+                            <td class="text-gray-500 font-mono text-xs">{{ $log->subjek_tipe ?? '-' }}</td>
+                            <td class="text-gray-500 font-mono text-xs">{{ $log->ip_address ?? '-' }}</td>
                             <td class="text-right">
                                 @if($adaDetail)
                                     <button type="button" @click="open = !open"
@@ -106,7 +106,7 @@
                                         <i class="bi" :class="open ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
                                     </button>
                                 @else
-                                    <span class="text-gray-300">—</span>
+                                    <span class="text-gray-300">-</span>
                                 @endif
                             </td>
                         </tr>
@@ -120,7 +120,7 @@
                                             @if($sebelum)
                                                 <pre class="text-xs bg-white border border-gray-200 rounded-lg p-3 overflow-x-auto text-gray-700">{{ json_encode($sebelum, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}</pre>
                                             @else
-                                                <p class="text-xs text-gray-400 italic">—</p>
+                                                <p class="text-xs text-gray-400 italic">-</p>
                                             @endif
                                         </div>
                                         <div>
@@ -128,7 +128,7 @@
                                             @if($sesudah)
                                                 <pre class="text-xs bg-white border border-gray-200 rounded-lg p-3 overflow-x-auto text-gray-700">{{ json_encode($sesudah, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}</pre>
                                             @else
-                                                <p class="text-xs text-gray-400 italic">—</p>
+                                                <p class="text-xs text-gray-400 italic">-</p>
                                             @endif
                                         </div>
                                     </div>

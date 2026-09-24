@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Orientasi 'kecamatan' — untuk sheet yang datanya per-KECAMATAN (3 baris),
+ * Orientasi 'kecamatan' - untuk sheet yang datanya per-KECAMATAN (3 baris),
  * bukan per-kelurahan (15 baris) atau se-Kota (1 baris). Dipakai pertama kali
  * untuk sheet Perkawinan_KU (Tabel 17): 4 blok status perkawinan bersusun
  * vertikal, tiap blok punya 3 baris kecamatan × 16 kolom kelompok umur.

@@ -1,11 +1,11 @@
 {{-- Bagian-bagian Halaman Demografi. Dirender DI DALAM .seksi-grid (flex-wrap)
-     oleh dashboard/_grid.blade.php — bersama bagian Sosial — supaya bagian bisa
+     oleh dashboard/_grid.blade.php - bersama bagian Sosial - supaya bagian bisa
      dipindah antar halaman, disembunyikan, atau diperkecil, dan sisanya
      mengalir otomatis. Tiap <x-seksi> hanya benar-benar tampil kalau halaman
      DB-nya == halaman yang sedang dibuka (lihat komponen <x-seksi>).
 
      Redraw Chart.js ditangani gambarSemuaChart() di dashboard/_skrip, dibaca
-     dari payload `charts` — BUKAN dari <script> di partial ini (konten hasil
+     dari payload `charts` - BUKAN dari <script> di partial ini (konten hasil
      fetch di-inject lewat x-html yang tidak menjalankan <script>). --}}
 
 @if (($halamanAktif ?? 'demografi') === 'demografi' && $totalPenduduk === 0)
@@ -121,7 +121,7 @@
     <div class="section-card">
         <div class="flex items-center justify-between mb-3">
             <h2 class="section-title mb-0">Piramida Penduduk</h2>
-            <span class="text-xs text-gray-400">Kelompok umur × jenis kelamin — Periode: {{ $selectedWaktu?->label ?? '-' }}</span>
+            <span class="text-xs text-gray-400">Kelompok umur × jenis kelamin - Periode: {{ $selectedWaktu?->label ?? '-' }}</span>
         </div>
         <div class="h-[500px]"><canvas id="chart-piramida"></canvas></div>
     </div>
@@ -229,7 +229,7 @@
             <p class="text-[11px] text-gray-400 flex items-start gap-1.5">
                 <i class="bi bi-info-circle-fill mt-0.5"></i>
                 <span>
-                    DKB tidak mencatat "jumlah kelahiran" secara langsung — jumlah penduduk usia 0 tahun
+                    DKB tidak mencatat "jumlah kelahiran" secara langsung - jumlah penduduk usia 0 tahun
                     dipakai sebagai proksi, sama seperti metode buku profil kependudukan resmi. Angka usia 0
                     diketahui cenderung <strong>under-registrasi</strong> (bayi yang belum sempat dilaporkan),
                     sehingga CBR/GFR pada periode yang baru berjalan bisa tampak lebih rendah dari kondisi
@@ -244,7 +244,7 @@
     <div class="card">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Angka Kelahiran Menurut Kelompok Umur (ASFR)</h2>
-            <p class="text-xs text-gray-400">Se-Kota — data ini tidak mengikuti filter kelurahan/kecamatan</p>
+            <p class="text-xs text-gray-400">Se-Kota - data ini tidak mengikuti filter kelurahan/kecamatan</p>
         </div>
         <div class="p-4">
             <div class="rounded-lg bg-brand-50 p-3 mb-3 inline-block">
@@ -269,7 +269,7 @@
     <div class="card">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Status Perkawinan per Kecamatan</h2>
-            <p class="text-xs text-gray-400">Total seluruh kelompok umur — rincian per kelompok umur tersedia di Unduh PDF Buku Profil</p>
+            <p class="text-xs text-gray-400">Total seluruh kelompok umur - rincian per kelompok umur tersedia di Unduh PDF Buku Profil</p>
         </div>
         <div class="p-4 overflow-x-auto">
             @if ($perkawinanKuData->isEmpty())
@@ -297,7 +297,7 @@
                 </table>
                 <p class="text-[11px] text-gray-400 mt-3 flex items-start gap-1.5">
                     <i class="bi bi-info-circle-fill mt-0.5"></i>
-                    <span>Angka pada tabel ini sama antara Semester I dan II 2025 di berkas sumber — kemungkinan Disdukcapil belum memperbarui tabel ini antar-semester, ditampilkan apa adanya.</span>
+                    <span>Angka pada tabel ini sama antara Semester I dan II 2025 di berkas sumber - kemungkinan Disdukcapil belum memperbarui tabel ini antar-semester, ditampilkan apa adanya.</span>
                 </p>
             @endif
         </div>
@@ -308,7 +308,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Disabilitas per Kecamatan</h2>
-            <p class="text-xs text-gray-400">Total lintas kelompok umur — rincian usia ada di Unduh PDF</p>
+            <p class="text-xs text-gray-400">Total lintas kelompok umur - rincian usia ada di Unduh PDF</p>
         </div>
         <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs [&_th]:border-r [&_td]:border-r [&_th]:border-gray-200 [&_td]:border-gray-100 [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_th]:px-2 [&_td]:px-2 [&_th]:border-b [&_th]:border-b-gray-200">
@@ -339,7 +339,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Golongan Darah per Kecamatan</h2>
-            <p class="text-xs text-gray-400">Total lintas kelompok umur — banyak penduduk belum tercatat golongan darahnya</p>
+            <p class="text-xs text-gray-400">Total lintas kelompok umur - banyak penduduk belum tercatat golongan darahnya</p>
         </div>
         <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs [&_th]:border-r [&_td]:border-r [&_th]:border-gray-200 [&_td]:border-gray-100 [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_th]:px-2 [&_td]:px-2 [&_th]:border-b [&_th]:border-b-gray-200">
@@ -370,7 +370,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Disabilitas Menurut Pekerjaan</h2>
-            <p class="text-xs text-gray-400">Se-Kota — hanya jenis pekerjaan yang ada penyandangnya</p>
+            <p class="text-xs text-gray-400">Se-Kota - hanya jenis pekerjaan yang ada penyandangnya</p>
         </div>
         <div class="p-4">
             <x-rincian-indikator :data="$disabilitasPekerjaanData" :total="$disabilitasPekerjaanData->sum()" />

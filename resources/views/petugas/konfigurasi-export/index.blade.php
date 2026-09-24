@@ -35,7 +35,7 @@
 
                         {{-- Aktif / nonaktif --}}
                         @if ($wajib)
-                            <span class="p-1.5 text-gray-300" title="Wajib ada — tidak bisa dinonaktifkan">
+                            <span class="p-1.5 text-gray-300" title="Wajib ada - tidak bisa dinonaktifkan">
                                 <i class="bi bi-eye-fill"></i>
                             </span>
                         @else

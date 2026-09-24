@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 /**
  * Phase 5: filter periode/kecamatan/kelurahan di Sosial tanpa reload halaman
- * — angka JSON harus SAMA PERSIS dengan kunjungan HTML pertama untuk filter
+ * - angka JSON harus SAMA PERSIS dengan kunjungan HTML pertama untuk filter
  * yang sama (satu method menghitung keduanya, lihat SosialController).
  */
 class SosialAjaxTest extends TestCase
@@ -51,7 +51,7 @@ class SosialAjaxTest extends TestCase
 
         $this->assertSame($waktuId, $json->json('waktu_id'));
         // pctKtp tidak dikirim sebagai field terpisah di JSON (ada di dalam
-        // konten_html yang sudah dirender) — cukup pastikan angkanya konsisten
+        // konten_html yang sudah dirender) - cukup pastikan angkanya konsisten
         // dengan mengecek total edu chart cocok dengan pendidikanData HTML.
         $pendidikanHtml = $html->viewData('pendidikanData');
         $this->assertEquals($pendidikanHtml->values()->all(), $json->json('charts.edu.values'), 'Data chart Pendidikan JSON beda dengan HTML.');

@@ -11,7 +11,7 @@
       (order + lebar dari DB).
     - `:bungkus="false"` → tetap dihormati `tampil`-nya & dicek halamannya, TAPI
       tanpa pembungkus .seksi-item. Untuk bagian yang punya tata letak sendiri
-      (mis. blok bawaan Dashboard Publik yang digerakkan Alpine sendiri) —
+      (mis. blok bawaan Dashboard Publik yang digerakkan Alpine sendiri) -
       cuma butuh tombol tampil/sembunyi di menu "Bagian Dashboard".
 --}}
 @props(['kunci', 'halaman', 'judul' => null, 'urutan' => 0, 'lebar' => 'sepertiga', 'bungkus' => true])

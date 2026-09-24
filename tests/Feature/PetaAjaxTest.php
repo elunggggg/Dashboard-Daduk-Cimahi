@@ -6,7 +6,7 @@ use App\Models\DimWilayah;
 use Tests\TestCase;
 
 /**
- * Phase 5: filter kecamatan/kelurahan di Peta tanpa reload halaman — dan
+ * Phase 5: filter kecamatan/kelurahan di Peta tanpa reload halaman - dan
  * angka JSON-nya harus sama persis dengan kunjungan HTML biasa untuk filter
  * yang sama (satu method menghitung keduanya, lihat PetaController).
  */
@@ -37,7 +37,7 @@ class PetaAjaxTest extends TestCase
         $res->assertOk();
 
         $this->assertSame($kelurahan->nama_kecamatan, $res->json('kecamatan'));
-        // kelurahan_id lolos dari $request->validate(), bukan $request->integer() —
+        // kelurahan_id lolos dari $request->validate(), bukan $request->integer() -
         // tetap string dari query param (pre-existing, bukan hasil perubahan Phase 5).
         $this->assertEquals($kelurahan->id, $res->json('kelurahan_id'));
         $this->assertStringContainsString($kelurahan->nama_kelurahan, $res->json('stats_html'));

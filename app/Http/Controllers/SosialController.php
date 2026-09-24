@@ -26,12 +26,12 @@ class SosialController extends Controller
      */
     public function hitung(?int $waktuId, ?int $wilayahId, ?string $kecamatan, $waktuList): array
     {
-        // Diurutkan dari terbanyak — sesuai spek tampilan (bar chart Agama/
+        // Diurutkan dari terbanyak - sesuai spek tampilan (bar chart Agama/
         // Pekerjaan/Pendidikan harus descending), bukan urutan seeder.
         $pendidikanData = $this->aggr('pendidikan',     $waktuId, $wilayahId, $kecamatan)->sortDesc();
         $pekerjaanData  = $this->aggr('pekerjaan',      $waktuId, $wilayahId, $kecamatan)->sortDesc();
 
-        // Rincian jenis pekerjaan (17 jenis, sheet STATUS_PEKERJAAN v1) —
+        // Rincian jenis pekerjaan (17 jenis, sheet STATUS_PEKERJAAN v1) -
         // melengkapi $pekerjaanData yang cuma 11 KELOMPOK besar.
         $jenisPekerjaanData = $this->aggr('jenis_pekerjaan', $waktuId, $wilayahId, $kecamatan);
 
@@ -39,7 +39,7 @@ class SosialController extends Controller
         $usiaSekolahData = $this->aggr('usia_sekolah', $waktuId, $wilayahId, $kecamatan);
         $agamaData      = $this->aggr('agama',          $waktuId, $wilayahId, $kecamatan)->sortDesc();
 
-        // Rincian jenis kelamin (sheet berheader L|P|Total, offset 0/1) —
+        // Rincian jenis kelamin (sheet berheader L|P|Total, offset 0/1) -
         // dipakai kolom L/P di <x-rincian-indikator>. Kunci mengikuti koleksi
         // "Total" yang bersangkutan.
         $pendidikanLakiData      = $this->aggr('pendidikan_l', $waktuId, $wilayahId, $kecamatan);
@@ -66,7 +66,7 @@ class SosialController extends Controller
         $golonganDarahData = collect(['A', 'B', 'AB', 'O', 'Tidak Tahu'])
             ->mapWithKeys(fn ($label) => [$label => $this->aggr('golongan_darah', $waktuId, $wilayahId, $kecamatan)->get($label, 0)]);
 
-        // Subset status KTP/KK dalam urutan tetap (bukan sortDesc) — "Wajib
+        // Subset status KTP/KK dalam urutan tetap (bukan sortDesc) - "Wajib
         // KTP"/"Jumlah Kepala Keluarga" adalah PENYEBUT (dipakai $pctKtp/$pctKK
         // di bawah), bukan status, jadi sengaja dikeluarkan dari bar ini.
         $ktpStatusLabels = ['Sudah Rekam KTP', 'Belum Rekam KTP', 'Sudah Cetak KTP', 'Belum Cetak KTP'];
@@ -77,7 +77,7 @@ class SosialController extends Controller
             ->mapWithKeys(fn ($label) => [$label => $kkData->get($label, 0)]);
 
         /*
-         * Stacked bar per kelurahan (Memiliki vs Belum) — SELALU seluruh 15
+         * Stacked bar per kelurahan (Memiliki vs Belum) - SELALU seluruh 15
          * kelurahan terlepas dari filter kelurahan/kecamatan aktif (begitu
          * memang gunanya: membandingkan antar kelurahan), tapi tetap ikut
          * filter periode. Pola sama dengan perKecamatan() di bawah, hanya
@@ -93,18 +93,18 @@ class SosialController extends Controller
             'Sudah Rekam KTP' => 'memiliki', 'Belum Rekam KTP' => 'belum',
         ], $waktuId);
 
-        // Rincian jenis kelamin kepala keluarga — melengkapi $kkData yang
+        // Rincian jenis kelamin kepala keluarga - melengkapi $kkData yang
         // hanya punya total. Sengaja jenis_indikator terpisah (bukan
         // ditambahkan ke kepemilikan_kk) karena sumbernya sheet lain
         // (Jumlah_KK, bukan KK) dan maknanya beda: ini rincian ORANGnya,
         // bukan status TTE kartu keluarganya.
         $kepalaKeluargaJkData = $this->aggr('kepala_keluarga_jk', $waktuId, $wilayahId, $kecamatan);
 
-        // Akta lahir per kelompok usia — melengkapi $aktaLahirData (semua usia).
+        // Akta lahir per kelompok usia - melengkapi $aktaLahirData (semua usia).
         $aktaLahir05Data  = $this->aggr('akta_lahir_0_5',  $waktuId, $wilayahId, $kecamatan);
         $aktaLahir017Data = $this->aggr('akta_lahir_0_17', $waktuId, $wilayahId, $kecamatan);
 
-        // Status hubungan dalam keluarga (sheet SHBKEL) — urutan tetap sesuai
+        // Status hubungan dalam keluarga (sheet SHBKEL) - urutan tetap sesuai
         // hierarki keluarga (bukan sortDesc), sama seperti daftar kolom di
         // KonfigurasiImportSeeder::$profil['SHBKEL'].
         $shbkelDataRaw = $this->aggr('status_hubungan_keluarga', $waktuId, $wilayahId, $kecamatan);
@@ -118,7 +118,7 @@ class SosialController extends Controller
 
         // Angkatan kerja & TPAK. TPAK di sini SENGAJA dihitung ulang dari dua
         // komponen mentahnya (bukan memakai label 'TPAK (%)' hasil impor apa
-        // adanya) — nilai impor per kelurahan per kelompok umur tidak sah
+        // adanya) - nilai impor per kelurahan per kelompok umur tidak sah
         // dijumlahkan begitu saja ketika filter kelurahan/kecamatan berubah,
         // sedangkan rasio dari dua komponen yang sudah dijumlahkan benar
         // untuk kombinasi filter manapun. Pola sama dengan $pctKtp dkk di bawah.
@@ -130,7 +130,7 @@ class SosialController extends Controller
         );
 
         /*
-         * Angkatan kerja per tingkat pendidikan (Tabel 38) — se-Kota, sama
+         * Angkatan kerja per tingkat pendidikan (Tabel 38) - se-Kota, sama
          * seperti $terbitTahunan di bawah (sheet sumbernya memang rekap kota,
          * bukan per kelurahan). Dirangkai jadi satu baris per jenjang supaya
          * gampang ditampilkan sebagai tabel.
@@ -163,12 +163,12 @@ class SosialController extends Controller
         });
 
         /*
-         * Kepala Keluarga (KK) — Tabel 26-29, melengkapi $kkData (yang cuma
+         * Kepala Keluarga (KK) - Tabel 26-29, melengkapi $kkData (yang cuma
          * status TTE kartu keluarga) dengan rincian demografi para KEPALA
          * KELUARGA itu sendiri.
          *
          * kk_pendidikan disimpan sebagai label "... (L)"/"... (P)" terpisah
-         * (lihat catatan panjang di KonfigurasiImportSeeder::$kkPendidikan —
+         * (lihat catatan panjang di KonfigurasiImportSeeder::$kkPendidikan -
          * kolom "Total" bawaan sheetnya terbukti salah untuk 4 kelurahan),
          * jadi totalnya dijumlahkan ulang di sini.
          */
@@ -184,7 +184,7 @@ class SosialController extends Controller
             $level => $kkPendidikanRaw->get("{$level} (L)", 0) + $kkPendidikanRaw->get("{$level} (P)", 0),
         ]);
 
-        // Agama menurut kelompok umur PER KECAMATAN (Tabel 33) — melengkapi $agamaData (per kelurahan, tanpa umur).
+        // Agama menurut kelompok umur PER KECAMATAN (Tabel 33) - melengkapi $agamaData (per kelurahan, tanpa umur).
         $agamaKuData = $this->perKecamatan([
             'agama_ku_islam' => 'Islam', 'agama_ku_kristen' => 'Kristen', 'agama_ku_katholik' => 'Katolik',
             'agama_ku_hindu' => 'Hindu', 'agama_ku_budha' => 'Buddha', 'agama_ku_khonghucu' => 'Konghucu',
@@ -204,7 +204,7 @@ class SosialController extends Controller
         $totalPenduduk = $this->aggr('jenis_kelamin', $waktuId, $wilayahId, $kecamatan)->sum();
 
         /*
-         * Persen kepemilikan dokumen — penyebutnya diambil dari kolom "Jumlah …"
+         * Persen kepemilikan dokumen - penyebutnya diambil dari kolom "Jumlah …"
          * milik berkas DKB itu sendiri, bukan dari total penduduk.
          *
          * Membagi semuanya dengan total penduduk (cara lama) menghasilkan angka
@@ -222,10 +222,10 @@ class SosialController extends Controller
         $pctAktaLahir017 = $this->pctMiliki($aktaLahir017Data, 'Memiliki Akta Lahir 0-17 Tahun', $aktaLahir017Data->get('Jumlah Penduduk Usia 0-17 Tahun', 0));
 
         /*
-         * Penerbitan dokumen (per bulan, se-Kota) — sengaja TIDAK ikut
+         * Penerbitan dokumen (per bulan, se-Kota) - sengaja TIDAK ikut
          * filter wilayah/kecamatan: sheet sumbernya (TerbitAktaKawin dkk)
          * memang rekap kota, bukan per kelurahan (lihat ORIENTASI_KOTA).
-         * Yang ditampilkan cuma total setahun per jenis dokumen — rincian
+         * Yang ditampilkan cuma total setahun per jenis dokumen - rincian
          * 12 bulannya ada di Ekspor PDF Buku Profil bagi yang butuh detail.
          */
         $terbitAktaKawin  = $this->aggr('terbit_akta_kawin', $waktuId, null, null);
@@ -310,7 +310,7 @@ class SosialController extends Controller
 
     /**
      * Total per kecamatan untuk sekumpulan jenis_indikator ORIENTASI_KECAMATAN
-     * (Agama_KelUmur_Kec, KK_Kawin_KelUmur, dst) — hasilnya
+     * (Agama_KelUmur_Kec, KK_Kawin_KelUmur, dst) - hasilnya
      * kecamatan => [label kategori => total].
      *
      * @param  array<string, string>  $jenisKeLabel  jenis_indikator => label tampilan
@@ -329,7 +329,7 @@ class SosialController extends Controller
     }
 
     /**
-     * Dua label (mis. Memiliki/Belum) untuk SELURUH kelurahan — dipakai
+     * Dua label (mis. Memiliki/Belum) untuk SELURUH kelurahan - dipakai
      * stacked bar per kelurahan. Selalu 15 kelurahan terlepas dari filter
      * kelurahan/kecamatan aktif (begitu memang gunanya: perbandingan antar
      * kelurahan), tapi tetap ikut filter periode.

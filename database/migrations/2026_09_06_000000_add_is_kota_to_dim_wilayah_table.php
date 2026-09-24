@@ -7,14 +7,14 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Sebagian sheet DKB (Pekerjaan, KelompokKerja, TerbitAktaKawin, dst) HANYA
- * berisi rekap se-KOTA tanpa rincian kelurahan — tidak seperti mayoritas
+ * berisi rekap se-KOTA tanpa rincian kelurahan - tidak seperti mayoritas
  * sheet lain yang selalu punya 15 baris kelurahan. Kolom ini menandai SATU
  * baris khusus "Kota Cimahi" di dim_wilayah untuk menampung data semacam
  * itu, supaya tetap bisa masuk star schema (wilayah_id tetap wajib di
  * data_agregat) tanpa mengklaim datanya per kelurahan.
  *
  * PENTING: baris ini SENGAJA tidak dikenali oleh
- * DimWilayah::kamusPencocokan() (dipakai SEMUA sheet per-kelurahan) — kalau
+ * DimWilayah::kamusPencocokan() (dipakai SEMUA sheet per-kelurahan) - kalau
  * "KOTA CIMAHI" ikut masuk kamus itu, baris total kota yang muncul di
  * BANYAK sheet per-kelurahan (sebagai baris rekap di bawah 15 kelurahan)
  * akan ikut kebaca dan mencemari total. Sheet kota-only pakai jalur

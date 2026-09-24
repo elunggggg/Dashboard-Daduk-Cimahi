@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 /**
  * Isi bawaan Konfigurasi Unduh = elemen berkas Excel gaya DKB (No, Wilayah,
  * Laki-laki, Perempuan, Jumlah, Jumlah Seluruhnya, Subtotal per Kecamatan,
- * KOTA CIMAHI) — semua aktif.
+ * KOTA CIMAHI) - semua aktif.
  *
  * Idempoten: `firstOrNew` per `kunci`. Label & status aktif hanya diisi saat
  * baris memang baru (jangan menimpa penyesuaian Petugas); `urutan` selalu

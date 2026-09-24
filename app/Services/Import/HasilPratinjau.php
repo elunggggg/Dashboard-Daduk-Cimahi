@@ -6,7 +6,7 @@ namespace App\Services\Import;
  * Wadah hasil pembacaan file SEBELUM apa pun disimpan ke database.
  *
  * Objek inilah yang jadi isi halaman pratinjau (Prinsip 6). Ia sengaja hanya
- * menampung data — tidak menyentuh database dan tidak punya efek samping —
+ * menampung data - tidak menyentuh database dan tidak punya efek samping -
  * supaya alur "parse dulu, tampilkan, baru simpan kalau Petugas setuju" tidak
  * bisa tidak sengaja menulis apa pun di tengah jalan.
  */
@@ -48,7 +48,7 @@ class HasilPratinjau
     public array $peringatan = [];
 
     /**
-     * Catatan tanpa tuntutan tindakan — mis. sel #REF! di area pivot yang
+     * Catatan tanpa tuntutan tindakan - mis. sel #REF! di area pivot yang
      * memang tidak dibaca importer. Dipisah dari peringatan supaya halaman
      * pratinjau tidak menampilkan hal biasa dengan nada bahaya.
      *
@@ -65,7 +65,7 @@ class HasilPratinjau
 
     /**
      * True bila berkas menyebut lebih dari satu periode dan yang dipakai adalah
-     * suara terbanyak. Nilainya tetap terisi — ini menandai bahwa isian itu
+     * suara terbanyak. Nilainya tetap terisi - ini menandai bahwa isian itu
      * dugaan yang perlu diperiksa, bukan kepastian.
      */
     public bool $periodeBentrok = false;
@@ -122,7 +122,7 @@ class HasilPratinjau
     /**
      * Sampel baris untuk ditampilkan di halaman pratinjau.
      *
-     * Dibatasi karena satu file DKB penuh menghasilkan ribuan baris — merender
+     * Dibatasi karena satu file DKB penuh menghasilkan ribuan baris - merender
      * semuanya membuat halaman pratinjau berat tanpa menambah informasi.
      *
      * @return array<int, array<string, mixed>>

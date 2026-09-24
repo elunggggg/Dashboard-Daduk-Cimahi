@@ -13,8 +13,8 @@ class DimKategoriSeeder extends Seeder
      * pasangan jenis_indikator + label, jadi satu huruf beda saja membuat
      * kartu di dashboard menampilkan 0 padahal angkanya ada di database.
      *
-     * Versi sebelumnya berisi label karangan era data dummy — 'Memiliki KK',
-     * 'Sudah Rekam/Cetak', 'Belum Tercatat', 'Dalam Kota' — yang tidak pernah
+     * Versi sebelumnya berisi label karangan era data dummy - 'Memiliki KK',
+     * 'Sudah Rekam/Cetak', 'Belum Tercatat', 'Dalam Kota' - yang tidak pernah
      * muncul di berkas Disdukcapil mana pun. Label-label itu sudah dibuang.
      *
      * Sumber kebenarannya sekarang berkas DKB, bukan tebakan aplikasi.
@@ -31,7 +31,7 @@ class DimKategoriSeeder extends Seeder
         ],
 
         // Sama seperti 'kelompok_umur' (yang menyimpan kolom TOTAL sheet
-        // KelompokUmur), tapi untuk kolom Laki-laki/Perempuan-nya — dipakai
+        // KelompokUmur), tapi untuk kolom Laki-laki/Perempuan-nya - dipakai
         // piramida penduduk & donut Anak/Lansia (L/P) di Demografi. Ditambahkan
         // 2026-09-06, lihat KonfigurasiImportSeeder untuk pemetaan offsetnya.
         'kelompok_umur_l' => [

@@ -57,7 +57,7 @@ class FilterPeriodeTest extends TestCase
     }
 
     /**
-     * Angka stok tidak boleh digabung antar semester — orang yang sama akan
+     * Angka stok tidak boleh digabung antar semester - orang yang sama akan
      * terhitung sekali di tiap periode. URL yang memaksa kosong harus jatuh
      * kembali ke periode terbaru, bukan menghasilkan angka tanpa arti.
      */
@@ -84,7 +84,7 @@ class FilterPeriodeTest extends TestCase
     /**
      * Sejak Mobilitas ikut mesin grid terpadu (2026-09-09, bisa saling pindah
      * bagian dengan Dashboard/Demografi/Sosial), ia memakai filter periode
-     * STANDAR — tidak ada lagi opsi "Semua Periode"/gabungan. Kunjungan biasa
+     * STANDAR - tidak ada lagi opsi "Semua Periode"/gabungan. Kunjungan biasa
      * jatuh ke periode terbaru, sama seperti modul lain.
      */
     public function test_mobilitas_pakai_filter_periode_standar(): void
@@ -98,7 +98,7 @@ class FilterPeriodeTest extends TestCase
     }
 
     /**
-     * Dashboard Petugas (2026-08-25) bukan lagi KPI+Perbandingan — sekarang
+     * Dashboard Petugas (2026-08-25) bukan lagi KPI+Perbandingan - sekarang
      * halaman menu/hub ke fitur Halaman Petugas (lihat DashboardController).
      * KPI+Perbandingan sekarang hanya ada di Dashboard Publik (/).
      */

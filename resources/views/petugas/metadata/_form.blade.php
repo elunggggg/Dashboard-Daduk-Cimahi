@@ -13,7 +13,7 @@
             @if($metadata)
                 Kode tidak dapat diubah karena dipakai sebagai kunci di seluruh modul.
             @else
-                Huruf kecil, angka, dan garis bawah saja — dipakai sistem sebagai kunci internal.
+                Huruf kecil, angka, dan garis bawah saja - dipakai sistem sebagai kunci internal.
             @endif
         </p>
         @error('jenis_indikator') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror

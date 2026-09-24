@@ -38,7 +38,7 @@
         <input type="number" step="0.01" min="0" name="luas_km2" id="luas_km2"
                value="{{ old('luas_km2', $wilayah?->luas_km2) }}"
                class="form-input @error('luas_km2') border-red-400 @enderror">
-        <p class="mt-1 text-xs text-gray-400">Opsional — dipakai untuk menghitung kepadatan penduduk.</p>
+        <p class="mt-1 text-xs text-gray-400">Opsional - dipakai untuk menghitung kepadatan penduduk.</p>
         @error('luas_km2') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
     </div>
 

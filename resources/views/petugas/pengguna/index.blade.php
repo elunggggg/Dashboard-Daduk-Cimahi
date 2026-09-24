@@ -52,7 +52,7 @@
                                 </div>
                             </td>
                             <td class="text-gray-500">{{ $u->email }}</td>
-                            <td class="text-gray-500">{{ $u->created_at?->translatedFormat('d M Y') ?? '—' }}</td>
+                            <td class="text-gray-500">{{ $u->created_at?->translatedFormat('d M Y') ?? '-' }}</td>
                             <td>
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('petugas.pengguna.edit', $u) }}"

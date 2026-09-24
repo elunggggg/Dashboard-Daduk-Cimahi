@@ -12,7 +12,7 @@ use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 /**
  * Ekspor Excel bergaya berkas DKB Disdukcapil: SATU sheet per jenis_indikator
  * (lihat DkbSheetExport untuk tata letak tiap sheet). Menggantikan ekspor
- * Excel "rata" (satu sheet, semua baris) — pilihan format PDF tetap memakai
+ * Excel "rata" (satu sheet, semua baris) - pilihan format PDF tetap memakai
  * tata letak rata + Konfigurasi Export.
  *
  * Filter yang berlaku:

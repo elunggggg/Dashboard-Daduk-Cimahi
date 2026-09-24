@@ -1,4 +1,4 @@
-{{-- Panel statistik kanan halaman Peta — partial dirender di server oleh
+{{-- Panel statistik kanan halaman Peta - partial dirender di server oleh
      peta/index.blade.php. Navigasi antar wilayah lewat tautan GET biasa
      (memuat ulang halaman). --}}
 @if($kelurahanTerpilih)
@@ -36,19 +36,19 @@
             <div class="flex items-baseline justify-between border-b border-gray-100 pb-2">
                 <span class="text-xs text-gray-500">Luas wilayah</span>
                 <span class="text-sm font-semibold text-gray-800">
-                    {{ $luas ? number_format($luas, 2, ',', '.').' km²' : '—' }}
+                    {{ $luas ? number_format($luas, 2, ',', '.').' km²' : '-' }}
                 </span>
             </div>
             <div class="flex items-baseline justify-between">
                 <span class="text-xs text-gray-500">Kepadatan</span>
                 <span class="text-sm font-semibold text-gray-800">
-                    {{ $kepadatan ? number_format($kepadatan, 0, ',', '.').' jiwa/km²' : '—' }}
+                    {{ $kepadatan ? number_format($kepadatan, 0, ',', '.').' jiwa/km²' : '-' }}
                 </span>
             </div>
         </div>
     </div>
 
-    {{-- Jalan keluar dari mode tunggal — tautan GET biasa (memuat ulang). --}}
+    {{-- Jalan keluar dari mode tunggal - tautan GET biasa (memuat ulang). --}}
     <a href="{{ route('peta.index', ['kecamatan' => $kel->nama_kecamatan]) }}"
        class="btn-secondary w-full justify-center">
         <i class="bi bi-arrow-left"></i>

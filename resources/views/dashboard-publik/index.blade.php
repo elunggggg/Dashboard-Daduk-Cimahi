@@ -1,25 +1,25 @@
 <x-layouts.public title="Dashboard Publik">
 
-    {{-- x-init="init()" SENGAJA TIDAK ditambahkan — `init` adalah nama method
+    {{-- x-init="init()" SENGAJA TIDAK ditambahkan - `init` adalah nama method
          "ajaib" di Alpine.js, otomatis dipanggil sekali saat komponen siap TANPA
          perlu x-init. Menambahkannya di sini membuat init() terpanggil DUA KALI
          (race condition), menyebabkan chart dobel di canvas yang sama ("Canvas is
          already in use") dan korupsi state Chart.js yang bikin update berikutnya
          (mis. ganti filter) gagal senyap. Ini pernah jadi bug nyata di sesi
-         2026-08-25 — JANGAN tambahkan x-init="init()" lagi di komponen manapun yang
+         2026-08-25 - JANGAN tambahkan x-init="init()" lagi di komponen manapun yang
          method-nya sudah bernama `init`. ── --}}
     <div x-data="dashboardApp()">
         {{-- ── BAGIAN 1: Header masthead ──
              Latar belakang dapat diganti Petugas lewat /petugas/pengaturan (Tampilan
              Dashboard Publik). Kotak header punya UKURAN TETAP `h-48 sm:h-64` DI
-             KEDUA KEADAAN (ada gambar MAUPUN tanpa gambar/judul teks polos) — SENGAJA
+             KEDUA KEADAAN (ada gambar MAUPUN tanpa gambar/judul teks polos) - SENGAJA
              SAMA PERSIS di kedua cabang @if/@else di bawah, supaya menambah/menghapus
              gambar TIDAK membuat kotak header melompat berubah tinggi. Gambar apa pun
              yang diunggah (potret/lanskap/persegi) MENYESUAIKAN ke ukuran kotak ini
              lewat `object-contain` (diskalakan utuh tanpa terpotong, sisa ruang kosong
              kalau rasionya beda, BUKAN kotaknya yang berubah ukuran). Judul teks
              "Dashboard Statistik Kependudukan..." SENGAJA DISEMBUNYIKAN total saat
-             ada gambar — gambarnya sendiri yang jadi identitas header (lihat contoh
+             ada gambar - gambarnya sendiri yang jadi identitas header (lihat contoh
              di docs/image.png). ── --}}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             @if ($latarBelakang)
@@ -46,7 +46,7 @@
             @if ($latarBelakangBody) style="background-image: linear-gradient(to bottom, rgba(249,250,251,.35), rgba(249,250,251,.55)), url('{{ $latarBelakangBody }}'); background-size: cover; background-position: top; background-attachment: fixed;" @endif>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
 
-                {{-- ── Ekspor Data — bisa dipakai Petugas maupun Publik tanpa login.
+                {{-- ── Ekspor Data - bisa dipakai Petugas maupun Publik tanpa login.
                      Lihat EksporController::unduh() & DashboardPublikController. ── --}}
                 <div class="card p-4">
                     @if (session('success'))
@@ -119,7 +119,7 @@
                     </form>
                 </div>
 
-                {{-- Empty state (dari api.dashboard) — KPI & Tren se-Kota kini
+                {{-- Empty state (dari api.dashboard) - KPI & Tren se-Kota kini
                      dirender server di zona grid di bawah (dashboard/_konten_kota),
                      bisa dipindah/disembunyikan lewat menu "Bagian Dashboard". --}}
                 <div x-show="!loading && data && !data.ada_data" x-cloak class="card p-16 text-center text-gray-400">
@@ -131,12 +131,12 @@
                 {{-- ── Bagian yang dipindah Petugas ke halaman "dashboard" ──
                      (menu "Bagian Dashboard"). Se-Kota, periode terbaru; tanpa
                      filter di sini. Kalau belum ada yang dipindah, tak tampil.
-                     Dirender LANGSUNG di server (BUKAN lewat x-html) — lihat
+                     Dirender LANGSUNG di server (BUKAN lewat x-html) - lihat
                      catatan 2026-09-11 di dashboard/_skrip.blade.php: x-html
                      yang menyuntikkan bagian ber-x-data ASYNC (mis. widget
                      "Perbandingan Antar Periode") bikin state-nya ke-reset
                      acak setiap kali properti reaktif APA PUN di bagian itu
-                     berubah — sebab initTree() bagian baru berjalan SINKRON di
+                     berubah - sebab initTree() bagian baru berjalan SINKRON di
                      dalam effect x-html itu sendiri, jadi pembacaan properti
                      reaktifnya salah tertaut ke effect x-html tsb. --}}
                 @if (str_contains($kontenGrid, 'seksi-item'))
@@ -158,7 +158,7 @@
                 const fmt = (n) => new Intl.NumberFormat('id-ID').format(n ?? 0);
 
                 // Total sudah dicetak besar DI LUAR chart (di atas canvas, lihat
-                // Blade) — donat di sini murni ilustrasi proporsi L/P, jadi TIDAK
+                // Blade) - donat di sini murni ilustrasi proporsi L/P, jadi TIDAK
                 // ada lagi centerText/datalabels di dalamnya (dulu ada, sengaja
                 // dihapus supaya tidak ada angka lagi "di dalam" chart).
                 return {
@@ -188,10 +188,10 @@
                         const canvas = document.getElementById(id);
                         if (!canvas) return;
                         // Instance disimpan sebagai properti PADA ELEMEN CANVAS
-                        // (`canvas._chartInstance`) — bukan closure/properti reaktif
+                        // (`canvas._chartInstance`) - bukan closure/properti reaktif
                         // Alpine, lihat catatan panjang di perbandinganBox() bagian
                         // render(). Jaga-jaga kalau donutGender terpanggil lagi untuk
-                        // canvas yang sama — hancurkan instance lama dulu, Chart.js
+                        // canvas yang sama - hancurkan instance lama dulu, Chart.js
                         // menolak 2 instance di canvas yang sama.
                         if (canvas._chartInstance) {
                             canvas._chartInstance.destroy();
@@ -228,7 +228,7 @@
                                         }
                                     },
                                     // Angka DI LUAR lingkaran (anchor+align 'end'),
-                                    // bukan menimpa warna slice di dalamnya — total
+                                    // bukan menimpa warna slice di dalamnya - total
                                     // sudah dicetak besar di ATAS chart (lihat Blade).
                                     datalabels: {
                                         display: true,
@@ -247,7 +247,7 @@
                         });
                     },
 
-                    // Line kalau >1 periode, bar kalau cuma 1 — pola sama
+                    // Line kalau >1 periode, bar kalau cuma 1 - pola sama
                     // dengan Tren Mobilitas.
                     trenChart(id, tren, kunci, satuan) {
                         const canvas = document.getElementById(id);

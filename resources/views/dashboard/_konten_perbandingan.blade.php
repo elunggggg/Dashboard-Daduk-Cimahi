@@ -1,4 +1,4 @@
-{{-- "Perbandingan Antar Periode" — kini bagian grid biasa (bisa dipindah/
+{{-- "Perbandingan Antar Periode" - kini bagian grid biasa (bisa dipindah/
      disembunyikan/diurut lewat "Bagian Dashboard"). Widget mandiri: Alpine
      `perbandinganBox()` (di dashboard/_skrip) + endpoint api.dashboard-publik.kategori.
      Butuh: $waktuListPerbandingan, $perbandinganIndikator, $pw1, $pw2. --}}
@@ -11,7 +11,7 @@
                 </div>
                 <div class="min-w-0">
                     <h2 class="text-sm font-bold text-gray-900">Perbandingan Antar Periode</h2>
-                    <p class="text-xs text-gray-500">Bandingkan satu indikator antara dua periode data — pilih indikator dan periodenya di bawah.</p>
+                    <p class="text-xs text-gray-500">Bandingkan satu indikator antara dua periode data - pilih indikator dan periodenya di bawah.</p>
                 </div>
             </div>
 

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** Pengaturan tampilan Dashboard Publik yang bisa diubah Petugas (KF-49, UC-32..34) — baris tunggal. */
+/** Pengaturan tampilan Dashboard Publik yang bisa diubah Petugas (KF-49, UC-32..34) - baris tunggal. */
 return new class extends Migration
 {
     public function up(): void

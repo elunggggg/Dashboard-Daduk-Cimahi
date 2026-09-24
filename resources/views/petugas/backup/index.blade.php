@@ -28,7 +28,7 @@
             form="form-buat-backup"
             varian="peringatan"
             judul="Buat backup database sekarang?"
-            pesan="Prosesnya berjalan sinkron — jangan tutup atau muat ulang halaman sampai selesai."
+            pesan="Prosesnya berjalan sinkron - jangan tutup atau muat ulang halaman sampai selesai."
             tombol="Ya, Buat Backup"
             pemicu="Buat Backup Sekarang"
             ikon="bi-database-add"
@@ -36,14 +36,14 @@
             <ul class="list-disc list-inside space-y-1 text-xs text-gray-600">
                 <li>Arsip berisi <strong>dump basis data saja</strong>, bukan berkas aplikasi.</li>
                 <li>Biasanya selesai dalam beberapa detik, tapi bisa lebih lama bila datanya besar.</li>
-                <li>Di Laragon, backup hanya jalan lewat Apache — bukan <code>php artisan serve</code>.</li>
+                <li>Di Laragon, backup hanya jalan lewat Apache - bukan <code>php artisan serve</code>.</li>
             </ul>
         </x-konfirmasi>
     </div>
 
     <div class="alert-warning text-xs mb-5">
         <i class="bi bi-exclamation-triangle-fill mr-1"></i>
-        Proses backup berjalan <strong>sinkron</strong> — halaman akan menunggu hingga selesai
+        Proses backup berjalan <strong>sinkron</strong> - halaman akan menunggu hingga selesai
         (biasanya beberapa detik). Arsip berisi <strong>dump basis data saja</strong>, bukan berkas aplikasi.
         Simpan salinannya di luar server ini; arsip yang hanya ada di satu mesin bukan cadangan.
     </div>

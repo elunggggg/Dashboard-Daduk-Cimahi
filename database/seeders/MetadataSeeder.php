@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 /**
  * Mengisi tabel metadatas dari kamus indikator bawaan aplikasi
  * (dulu App\Http\Controllers\MetadataController::KAMUS, sekarang dipindah
- * ke DB supaya Petugas bisa mengubahnya lewat Kelola Metadata — KF-32).
+ * ke DB supaya Petugas bisa mengubahnya lewat Kelola Metadata - KF-32).
  * Idempoten: aman dijalankan ulang, tidak menimpa perubahan Petugas yang
  * sudah tersimpan.
  */
@@ -86,12 +86,12 @@ class MetadataSeeder extends Seeder
             'modul'    => 'Sosial',
         ],
         'mobilitas_datang' => [
-            'nama'     => 'Mobilitas — Pendatang',
+            'nama'     => 'Mobilitas - Pendatang',
             'definisi' => 'Jumlah penduduk yang berpindah masuk (datang) ke Kota Cimahi dalam satu semester. DKB hanya memberi satu angka total per kelurahan, tanpa rincian asal.',
             'modul'    => 'Mobilitas',
         ],
         'mobilitas_pindah' => [
-            'nama'     => 'Mobilitas — Pindah Keluar',
+            'nama'     => 'Mobilitas - Pindah Keluar',
             'definisi' => 'Jumlah penduduk yang pindah keluar dari Kota Cimahi dalam satu semester. DKB hanya memberi satu angka total per kelurahan, tanpa rincian tujuan.',
             'modul'    => 'Mobilitas',
         ],

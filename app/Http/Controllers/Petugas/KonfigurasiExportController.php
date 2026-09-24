@@ -17,14 +17,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Konfigurasi Unduh — Petugas mengatur BAGAIMANA berkas unduhan data agregat
+ * Konfigurasi Unduh - Petugas mengatur BAGAIMANA berkas unduhan data agregat
  * ditulis. Elemennya menyesuaikan berkas Excel gaya DKB: No, judul kolom
  * Wilayah, sub-kolom Laki-laki/Perempuan/Jumlah, kolom "Jumlah Seluruhnya",
  * baris subtotal per kecamatan, baris total Kota. Sebagian (label L/P/Jumlah)
  * juga dipakai unduhan PDF. Plus pengaturan format berkas (default Excel/PDF,
  * batas baris PDF, orientasi PDF, teks kop PDF).
  *
- * Kumpulan elemen TETAP (lihat KonfigurasiExport::SUMBER) — tidak ada "tambah":
+ * Kumpulan elemen TETAP (lihat KonfigurasiExport::SUMBER) - tidak ada "tambah":
  * Petugas mengaktifkan/menonaktifkan (kecuali yang WAJIB) & mengganti label.
  * Aksi instan (tanpa tombol Simpan) selain form Pengaturan Format. Tercatat di
  * Audit Log. Mesin unggah DKB (tabel konfigurasi_import + Services/Import/*)
@@ -48,7 +48,7 @@ class KonfigurasiExportController extends Controller
     }
 
     /**
-     * Aksi kecil per baris elemen — memproses field yang dikirim saja:
+     * Aksi kecil per baris elemen - memproses field yang dikirim saja:
      *  - aktif ("0"/"1") → ikutkan / hilangkan elemen
      *  - label (string)  → ganti teks label
      */
@@ -112,7 +112,7 @@ class KonfigurasiExportController extends Controller
     }
 
     /**
-     * Contoh mini berkas Excel gaya DKB memakai elemen yang SEDANG tersimpan —
+     * Contoh mini berkas Excel gaya DKB memakai elemen yang SEDANG tersimpan -
      * dipilih indikator ber-rincian jenis kelamin per-kelurahan pertama yang
      * ada datanya (kalau tidak ada, indikator apa pun yang ada datanya).
      *
@@ -141,7 +141,7 @@ class KonfigurasiExportController extends Controller
         $sheet = new DkbSheetExport($jenis, str($jenis)->headline(), collect([$waktu]), null, 'Contoh');
 
         return [
-            'pratinjauNama' => (string) str($jenis)->headline().' — '.$waktu->label,
+            'pratinjauNama' => (string) str($jenis)->headline().' - '.$waktu->label,
             'pratinjauGrid' => array_slice($sheet->array(), 0, 16),
         ];
     }

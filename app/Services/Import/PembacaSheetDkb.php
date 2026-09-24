@@ -27,7 +27,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
  */
 class PembacaSheetDkb
 {
-    /** Kota Cimahi punya 15 kelurahan — dipakai sebagai penanda berhenti membaca. */
+    /** Kota Cimahi punya 15 kelurahan - dipakai sebagai penanda berhenti membaca. */
     public const JUMLAH_KELURAHAN = 15;
 
     /** Batas baris yang disusuri setelah header, pengaman terhadap sheet bermasalah. */
@@ -66,7 +66,7 @@ class PembacaSheetDkb
     /**
      * Baca seluruh sheet yang dipetakan sebuah profil.
      *
-     * $tahun / $semester bila diisi akan MENANG atas hasil deteksi otomatis —
+     * $tahun / $semester bila diisi akan MENANG atas hasil deteksi otomatis -
      * ini "override manual" pada Prinsip 4.
      */
     public function baca(
@@ -99,7 +99,7 @@ class PembacaSheetDkb
          * Disdukcapil kadang mengganti nama sheet antar semester walau
          * isinya sama (mis. 'SHBKEL' jadi 'SHBKEL(rev)'). $sheetFisik
          * memetakan nama LOGIS (kunci $konfigurasi, dipakai di seluruh
-         * kode lain) ke nama FISIK yang benar-benar ada di berkas ini —
+         * kode lain) ke nama FISIK yang benar-benar ada di berkas ini -
          * nama sendiri bila ketemu, kalau tidak baru dicoba alias_sheet.
          *
          * @var array<string, string> nama logis => nama fisik di berkas
@@ -122,7 +122,7 @@ class PembacaSheetDkb
                 continue;
             }
 
-            // Baik nama utama maupun alias tidak ada — sheet ini benar-benar hilang.
+            // Baik nama utama maupun alias tidak ada - sheet ini benar-benar hilang.
             $this->validator->sheetTidakDitemukan($namaLogis, $sheetTersedia);
         }
 
@@ -132,11 +132,11 @@ class PembacaSheetDkb
 
         // Hanya sheet yang benar-benar ada yang dimuat. Meminta PhpSpreadsheet
         // memuat sheet yang tidak ada akan melempar exception dan mematikan
-        // seluruh proses — padahal sheet lain masih bisa dibaca.
+        // seluruh proses - padahal sheet lain masih bisa dibaca.
         $sheetDimuat = array_values(array_unique($sheetFisik));
 
         $kamusWilayah = DimWilayah::kamusPencocokan();
-        // kelurahan() — "Kota Cimahi" sengaja tidak ikut di sini. Peta nama
+        // kelurahan() - "Kota Cimahi" sengaja tidak ikut di sini. Peta nama
         // ini dipakai pelaporan "kelurahan tidak lengkap" untuk sheet
         // per-kelurahan biasa; sheet rekap kota (ORIENTASI_KOTA) punya jalur
         // pelaporan sendiri lewat DimWilayah::idKota(), tidak lewat sini.
@@ -184,7 +184,7 @@ class PembacaSheetDkb
     }
 
     /**
-     * Baca satu sheet tanpa menyimpan apa pun — mesin di balik "Uji Coba Pemetaan".
+     * Baca satu sheet tanpa menyimpan apa pun - mesin di balik "Uji Coba Pemetaan".
      *
      * Mengembalikan posisi tiap kolom yang terdeteksi supaya Petugas bisa melihat
      * sendiri apakah offset-nya sudah mendarat di kolom yang benar.
@@ -224,7 +224,7 @@ class PembacaSheetDkb
                 'aktif'        => $k->aktif,
                 'indeks'       => $indeks,
                 'huruf'        => $indeks !== null ? PemetaKolom::hurufKolom($indeks) : null,
-                // Isi sel di baris header pada kolom hasil hitung — inilah bukti
+                // Isi sel di baris header pada kolom hasil hitung - inilah bukti
                 // visual bahwa offset-nya mendarat di tempat yang benar.
                 'isi_header'   => $indeks !== null && $selWil !== null
                     ? PemetaKolom::normalkan($baris[$selWil['baris']][$indeks] ?? null)
@@ -345,7 +345,7 @@ class PembacaSheetDkb
         for ($b = $mulai; $b < $batas; $b++) {
             // PRINSIP 3: begitu 15 kelurahan didapat, berhenti. Di bawah tabel
             // utama beberapa sheet punya tabel pivot kedua dengan susunan kolom
-            // berbeda — kalau terus dibaca, angkanya akan diambil dari kolom
+            // berbeda - kalau terus dibaca, angkanya akan diambil dari kolom
             // yang salah tanpa ada error apa pun yang muncul.
             if (count($sudahTerbaca) >= self::JUMLAH_KELURAHAN) {
                 break;
@@ -374,7 +374,7 @@ class PembacaSheetDkb
                 $label  = $kt['konfigurasi']->label;
 
                 // Galat rumus Excel diperiksa lebih dulu supaya tidak tersamar
-                // sebagai "bukan angka" biasa — penyebab dan perbaikannya beda.
+                // sebagai "bukan angka" biasa - penyebab dan perbaikannya beda.
                 if ($kode = $this->kodeGalatExcel($isiSel)) {
                     $galatExcel[$kode][$namaKelurahan][] = $label;
 
@@ -458,7 +458,7 @@ class PembacaSheetDkb
      *
      * Ini yang membedakan "berkasnya rusak" dari "berkasnya memang begitu".
      * Tanpa hitungan ini, satu-satunya kabar yang sampai ke Petugas adalah
-     * kesunyian — lalu ketika ia membuka berkasnya sendiri dan melihat #REF!
+     * kesunyian - lalu ketika ia membuka berkasnya sendiri dan melihat #REF!
      * bertaburan, ia tidak punya cara tahu bahwa importer tidak menyentuhnya.
      *
      * @param  array<int, array<int, mixed>>  $baris
@@ -492,7 +492,7 @@ class PembacaSheetDkb
     }
 
     /**
-     * Ringkas sel bermasalah jadi pesan validator — dipakai kedua orientasi.
+     * Ringkas sel bermasalah jadi pesan validator - dipakai kedua orientasi.
      *
      * @param  array<string, int>  $selKosong
      * @param  array<string, array<string, array<int, string>>>  $galatExcel  kode => kelurahan => label
@@ -523,7 +523,7 @@ class PembacaSheetDkb
     /**
      * Baca sheet yang tersusun terbalik: baris = kategori, kolom = kelurahan.
      *
-     * Sheet KelompokUmur disusun begini — 15 kelurahan dipecah jadi lima blok
+     * Sheet KelompokUmur disusun begini - 15 kelurahan dipecah jadi lima blok
      * tabel bersebelahan, tiap kelurahan memakai tiga kolom (L | P | TOTAL),
      * dan kelompok umurnya jadi baris. Semua blok memakai baris yang sama untuk
      * kelompok umur yang sama, jadi cukup sekali mencari barisnya lalu membaca
@@ -531,7 +531,7 @@ class PembacaSheetDkb
      *
      * Blok rekap kecamatan dan kota ikut terbaca sebagai kolom, tapi rontok
      * sendiri karena judulnya ("CIMAHI SELATAN", "KOTA CIMAHI") tidak cocok
-     * dengan nama kelurahan mana pun — mekanisme yang sama dengan Prinsip 2.
+     * dengan nama kelurahan mana pun - mekanisme yang sama dengan Prinsip 2.
      *
      * @param  \Illuminate\Support\Collection<int, \App\Models\KonfigurasiImport>  $konfigurasi
      * @param  array<string, int>  $kamusWilayah
@@ -574,14 +574,14 @@ class PembacaSheetDkb
 
         /*
          * Label berupa angka bulat polos (mis. umur tunggal "50") TIDAK
-         * dicari lewat cariBaris() biasa — dengan puluhan kolom data per
+         * dicari lewat cariBaris() biasa - dengan puluhan kolom data per
          * baris (satu per kelurahan), sangat mungkin ADA kelurahan lain yang
          * jumlah penduduknya di baris umur yang SALAH kebetulan sama persis
          * dengan angka umur yang sedang dicari (mis. baris umur 3 tahun
          * kebetulan punya sel bernilai "80" di suatu kelurahan → tertukar
          * dengan baris umur 80 tahun). Sebagai gantinya: baris "0" dicari
          * SEKALI sebagai jangkar, baris untuk umur N lainnya dihitung lewat
-         * POSISI (jangkar + N) — aman karena umur tunggal selalu berurutan
+         * POSISI (jangkar + N) - aman karena umur tunggal selalu berurutan
          * tanpa celah, tidak bergantung pada pencarian teks sama sekali.
          */
         if ($pertama->kolomUrut()) {
@@ -694,14 +694,14 @@ class PembacaSheetDkb
      * Baca sheet yang tersusun sebagai BLOK: nama wilayah cuma ada di baris
      * PERTAMA tiap kelompok baris, sisanya kosong pada kolom wilayah.
      *
-     * Sheet AngkatanKerja begini — tiap kelurahan memakai 10 baris (satu per
+     * Sheet AngkatanKerja begini - tiap kelurahan memakai 10 baris (satu per
      * kelompok umur 15-19 s.d. 60-64), nama kelurahannya cuma ditulis di
      * baris pertama. Blok kota/kecamatan (KOTA CIMAHI, CIMAHI SELATAN, dst)
      * ikut berbentuk sama tapi rontok sendiri karena namanya tidak ada di
-     * kamus kelurahan — mekanisme yang sama dengan Prinsip 2 di orientasi baris.
+     * kamus kelurahan - mekanisme yang sama dengan Prinsip 2 di orientasi baris.
      *
      * Setiap label dijumlahkan (SUM) di seluruh baris satu blok, bukan
-     * dibaca dari satu baris saja — angka Angkatan Kerja per kelurahan
+     * dibaca dari satu baris saja - angka Angkatan Kerja per kelurahan
      * memang totalnya semua kelompok umur, bukan cuma kelompok umur pertama.
      *
      * TPAK dihitung SETELAH penjumlahan, bukan dibaca langsung dari kolom
@@ -735,7 +735,7 @@ class PembacaSheetDkb
         }
 
         // Tiap label butuh DUA kolom (L dan P) yang dijumlahkan jadi satu
-        // nilai — sheet ini tidak punya kolom L+P siap pakai seperti sheet lain.
+        // nilai - sheet ini tidak punya kolom L+P siap pakai seperti sheet lain.
         $kolomTerpakai = [];
         foreach ($konfigurasi as $k) {
             $kolomL = $pemeta->kolomUntuk($k->teks_header, $k->offset_kolom, $k->baris_maks_pencarian_header, $k->baris_mulai_pencarian_header);
@@ -754,7 +754,7 @@ class PembacaSheetDkb
             return;
         }
 
-        // label => jenis_indikator — dipetakan per label (BUKAN satu $jenis
+        // label => jenis_indikator - dipetakan per label (BUKAN satu $jenis
         // bersama untuk seluruh sheet), supaya sheet 'blok' yang labelnya
         // berasal dari jenis_indikator berbeda-beda tetap benar tersimpan.
         $jenisPerLabel = [];
@@ -822,9 +822,9 @@ class PembacaSheetDkb
                 $totalAngka += $jumlah;
             }
 
-            // TPAK turunan — lihat penjelasan di atas method ini.
+            // TPAK turunan - lihat penjelasan di atas method ini.
             // data_agregat.jumlah adalah unsignedBigInteger (bilangan bulat
-            // saja, sama seperti seluruh sheet rasio lain di aplikasi ini —
+            // saja, sama seperti seluruh sheet rasio lain di aplikasi ini -
             // RasioJenisKelamin, RasioKetergantungan, dst juga kehilangan
             // desimalnya di keAngka()), jadi dibulatkan ke persen bulat.
             if (isset($perLabel['Angkatan Kerja'], $perLabel['Jumlah Penduduk Usia Kerja'])
@@ -858,13 +858,13 @@ class PembacaSheetDkb
 
     /**
      * Baca sheet rekap SE-KOTA tanpa rincian kelurahan (mis. TerbitAktaKawin
-     * — 12 baris bulan, tanpa kolom wilayah sama sekali). Setiap baris
+     * - 12 baris bulan, tanpa kolom wilayah sama sekali). Setiap baris
      * konfigurasi dicari lewat cariBaris() (label = teks baris, mis. nama
      * bulan), nilainya diambil dari offset_kolom sebagai INDEKS KOLOM
-     * LANGSUNG (bukan relatif ke kolom wilayah manapun — sheet ini memang
+     * LANGSUNG (bukan relatif ke kolom wilayah manapun - sheet ini memang
      * tidak punya dimensi wilayah, semuanya milik satu baris "Kota Cimahi").
      *
-     * Tidak ada Prinsip 3 (berhenti di 15 kelurahan) di sini — jumlah baris
+     * Tidak ada Prinsip 3 (berhenti di 15 kelurahan) di sini - jumlah baris
      * yang dibaca sama dengan jumlah label yang dikonfigurasi.
      *
      * @param  \Illuminate\Support\Collection<int, KonfigurasiImport>  $konfigurasi
@@ -904,7 +904,7 @@ class PembacaSheetDkb
 
             /*
              * Kolom bisa dicari lewat teks header (bukan offset tetap) kalau
-             * teks_header_kolom diisi — dipakai untuk sheet yang posisi
+             * teks_header_kolom diisi - dipakai untuk sheet yang posisi
              * kolomnya berbeda antar-semester (mis. AngkatanKerjaPendidikan,
              * S1 punya kolom rincian L/P tambahan yang menggeser posisi
              * kolom totalnya, S2 tidak).
@@ -918,7 +918,7 @@ class PembacaSheetDkb
                     continue;
                 }
 
-                // offset_kolom tetap berlaku DI ATAS hasil pencarian teks —
+                // offset_kolom tetap berlaku DI ATAS hasil pencarian teks -
                 // dipakai untuk header grup (mis. "Jenis Kelamin" lalu +0/+2
                 // untuk mendarat di sub-kolom L/P), sama seperti kolomUntuk().
                 $kolomIndeks = $selKolom['kolom'] + (int) $k->offset_kolom;
@@ -969,15 +969,15 @@ class PembacaSheetDkb
      * menyelipkan satu baris sub-header ("NO|KECAMATAN|KELOMPOK UMUR") dulu
      * di title+1 baru kelompok umur di title+2. Karena itu baris header
      * kelompok umur DICARI (lewat teks "00-04", direntang title+1..title+4),
-     * bukan diasumsikan tetap — baris 3 kecamatannya sendiri SELALU tepat
+     * bukan diasumsikan tetap - baris 3 kecamatannya sendiri SELALU tepat
      * di bawahnya (+1/+2/+3), pola ini konsisten di semua sheet yang sudah
      * diverifikasi.
      *
      * teks_header konfigurasi = judul blok (persis, dipakai cariBaris() untuk
-     * menemukan baris judulnya — harus UNIK per blok dalam satu sheet, mis.
+     * menemukan baris judulnya - harus UNIK per blok dalam satu sheet, mis.
      * "GOLONGAN DARAH A", bukan "KELOMPOK UMUR" yang berulang di semua blok).
      * offset_kolom = posisi kelompok umur (0 untuk "00-04", 1 untuk "05-09",
-     * dst) — kolom sesungguhnya dicari lewat teks "00-04" (mekanisme sama
+     * dst) - kolom sesungguhnya dicari lewat teks "00-04" (mekanisme sama
      * dengan ORIENTASI_KOLOM_URUT, tapi untuk KOLOM bukan baris), BUKAN
      * offset tetap, supaya tetap benar meski posisi kolomnya bergeser.
      *
@@ -1086,19 +1086,19 @@ class PembacaSheetDkb
      * toArray() menghitung ulang setiap rumus. Berkas DKB penuh rumus lintas
      * sheet ("=Agama_JK!F8"), sementara importer hanya memuat sheet yang
      * dipetakan demi hemat memori. Sheet rujukannya jadi tidak ada, dan
-     * PhpSpreadsheet mengembalikan '#REF!' — padahal berkasnya sehat dan
+     * PhpSpreadsheet mengembalikan '#REF!' - padahal berkasnya sehat dan
      * nilainya tersimpan rapi di dalam sel itu sendiri. Akibatnya seluruh
      * sheet Agama pernah dilaporkan rusak tanpa satu pun sel yang benar-benar
      * rusak.
      *
      * Yang dipakai di sini adalah nilai hasil hitung yang SUDAH DISIMPAN Excel
      * (getOldCalculatedValue). Selain kebal terhadap sheet yang tidak dimuat,
-     * cara ini juga lebih cepat karena tidak ada kalkulasi sama sekali — dan
+     * cara ini juga lebih cepat karena tidak ada kalkulasi sama sekali - dan
      * lebih setia pada berkas: yang masuk database persis angka yang dilihat
      * staf Disdukcapil di layarnya.
      *
      * Catatan: setReadDataOnly(true) TIDAK mencegah rumus dimuat di
-     * PhpSpreadsheet 1.30 — ia hanya melewatkan gaya/format. Jangan mengira
+     * PhpSpreadsheet 1.30 - ia hanya melewatkan gaya/format. Jangan mengira
      * bendera itu sudah cukup.
      *
      * @return array<int, array<int, mixed>>  indeks mulai 0 untuk baris & kolom
@@ -1156,7 +1156,7 @@ class PembacaSheetDkb
     /**
      * Kode galat rumus Excel bila selnya memang berisi galat, selain itu null.
      *
-     * Berkas DKB nyata memuat sel #REF! dalam jumlah besar — rumus antar-berkas
+     * Berkas DKB nyata memuat sel #REF! dalam jumlah besar - rumus antar-berkas
      * yang tautannya putus saat berkas dikirim keluar dari komputer pembuatnya.
      * Sel seperti ini tidak boleh diperlakukan sebagai 0: nilainya bukan nol,
      * melainkan tidak ada.
@@ -1177,7 +1177,7 @@ class PembacaSheetDkb
      *
      * Angka di file DKB bisa datang sebagai float (sel numerik asli) atau
      * sebagai teks berformat Indonesia ("1.234"). Titik dan koma dibuang
-     * sebelum diperiksa karena keduanya di sini hanyalah pemisah ribuan —
+     * sebelum diperiksa karena keduanya di sini hanyalah pemisah ribuan -
      * data kependudukan berupa cacah jiwa, tidak pernah pecahan.
      *
      * Mengembalikan null hanya bila isinya benar-benar bukan angka; sel kosong
@@ -1203,7 +1203,7 @@ class PembacaSheetDkb
     }
 
     /**
-     * PRINSIP 4 — tebak tahun & semester dari judul di baris-baris awal sheet.
+     * PRINSIP 4 - tebak tahun & semester dari judul di baris-baris awal sheet.
      *
      * @return array{semester:int, tahun:int}|null
      */
@@ -1252,7 +1252,7 @@ class PembacaSheetDkb
      * Satu berkas DKB nyata bisa memuat lebih dari satu periode: judul tabel
      * utamanya rusak jadi #REF!, sementara tabel pivot di sebelah kanan masih
      * menyimpan judul semester SEBELUMNYA. Kalau kandidat pertama langsung
-     * dipakai — seperti versi sebelumnya — pratinjau akan menampilkan periode
+     * dipakai - seperti versi sebelumnya - pratinjau akan menampilkan periode
      * lama dengan penanda hijau "terbaca otomatis", dan data satu semester
      * penuh bisa tertimpa di tempat yang salah tanpa ada tanda bahaya apa pun.
      *
@@ -1305,7 +1305,7 @@ class PembacaSheetDkb
 
         foreach ($suara as $kunci => $s) {
             $jumlah    = count($s['sumber']);
-            $rincian[] = "{$kunci} — {$jumlah} sumber (".implode(', ', $s['sumber']).')';
+            $rincian[] = "{$kunci} - {$jumlah} sumber (".implode(', ', $s['sumber']).')';
         }
 
         $this->validator->periodeBentrok($rincian, "S{$hasil->semester} {$hasil->tahun}");

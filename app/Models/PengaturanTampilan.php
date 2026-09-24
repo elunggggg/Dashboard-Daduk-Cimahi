@@ -18,7 +18,7 @@ class PengaturanTampilan extends Model
     public const NAMA_SISTEM_BAWAAN   = 'DADUK';
     public const NAMA_INSTANSI_BAWAAN = 'Disdukcapil Kota Cimahi';
 
-    /** Baris tunggal — dibuat otomatis kalau belum ada. */
+    /** Baris tunggal - dibuat otomatis kalau belum ada. */
     public static function current(): self
     {
         return self::query()->first() ?? self::create([]);

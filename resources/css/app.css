@@ -15,13 +15,13 @@
 
     /* Cards */
     .card { @apply bg-white rounded-xl border border-gray-100 shadow-sm; }
-    /* Pembungkus tiap section grafik (Demografi/Sosial/Mobilitas/Dashboard) —
+    /* Pembungkus tiap section grafik (Demografi/Sosial/Mobilitas/Dashboard) -
        beda dari .card polos (dipakai juga untuk kartu KPI kecil, baris tabel,
        dll yang paddingnya tidak selalu p-5 mb-5). */
     .section-card { @apply card p-5 mb-5; }
     .section-title { @apply text-base font-semibold text-gray-800 mb-3; }
 
-    /* Skeleton loader — kotak abu-abu berkedip, dipakai saat data sedang
+    /* Skeleton loader - kotak abu-abu berkedip, dipakai saat data sedang
        di-fetch ulang setelah filter berubah (menggantikan spinner). */
     .skeleton { @apply animate-pulse bg-gray-200 rounded-lg; }
 
@@ -41,13 +41,13 @@
     .kpi-card { @apply card p-5 flex items-start gap-4 hover:-translate-y-0.5 transition-transform; }
     .kpi-icon  { @apply flex-shrink-0 w-11 h-11 rounded-lg flex items-center justify-center; }
 
-    /* Sidebar nav links — border kiri transparan di kedua keadaan supaya
+    /* Sidebar nav links - border kiri transparan di kedua keadaan supaya
        konten tidak "melompat" 3px saat berpindah aktif/tidak aktif. */
     .sidebar-link         { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all border-l-[3px] border-transparent; }
     .sidebar-link-active  { @apply sidebar-link bg-white/15 border-teal-600 text-white; }
     .sidebar-link-inactive{ @apply sidebar-link text-slate-300 hover:bg-white/[0.08] hover:text-white; }
 
-    /* Sidebar collapse — sumber kebenarannya class `is-collapsed` di <html>, di-set
+    /* Sidebar collapse - sumber kebenarannya class `is-collapsed` di <html>, di-set
        oleh script kecil di <head> supaya tidak ada kedip layout saat halaman dimuat.
        Semua override khusus lg: agar drawer mobile tetap tampil penuh. */
     .sidebar-shell { @apply w-64 transition-[width] duration-300 ease-in-out; }
@@ -69,7 +69,7 @@
     .tw-table tbody     { @apply text-gray-700; }
     .tw-table tbody td  { @apply px-4 py-3 border-b border-gray-100 border-r border-gray-100; }
     .tw-table tbody tr:hover { @apply bg-gray-50/70; }
-    /* Baris terakhir tidak perlu garis bawah — tfoot sudah punya pemisah sendiri */
+    /* Baris terakhir tidak perlu garis bawah - tfoot sudah punya pemisah sendiri */
     .tw-table tbody tr:last-child td { @apply border-b-0; }
     /* tfoot sebelumnya tidak punya aturan sama sekali sehingga sel baris Total
        tampil tanpa padding dan tidak sejajar dengan kolom di atasnya. */

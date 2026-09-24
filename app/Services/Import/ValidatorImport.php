@@ -11,7 +11,7 @@ namespace App\Services\Import;
  *
  * Di sini validasi struktur dipanggil SEKALI per sheet, sebelum baris mana pun
  * dibaca. Setiap pesan wajib menyebut nama sheet dan label yang bermasalah,
- * plus apa yang sebenarnya dicari sistem — supaya jelas bagian pemetaan import
+ * plus apa yang sebenarnya dicari sistem - supaya jelas bagian pemetaan import
  * (KonfigurasiImportSeeder) mana yang perlu disesuaikan pengembang.
  */
 class ValidatorImport
@@ -23,7 +23,7 @@ class ValidatorImport
     private array $peringatan = [];
 
     /**
-     * Catatan yang tidak menuntut tindakan apa pun — sekadar menjelaskan apa
+     * Catatan yang tidak menuntut tindakan apa pun - sekadar menjelaskan apa
      * yang importer LEWATI dengan sengaja.
      *
      * Dipisahkan dari peringatan karena pernah terbukti menyesatkan: sel #REF!
@@ -46,8 +46,8 @@ class ValidatorImport
 
     /**
      * Sheet dibaca lewat nama alternatif (alias_sheet) karena nama utamanya
-     * tidak ada di berkas ini. Bukan masalah — Disdukcapil memang kadang
-     * mengganti nama sheet antar semester — tapi tetap dinyatakan supaya
+     * tidak ada di berkas ini. Bukan masalah - Disdukcapil memang kadang
+     * mengganti nama sheet antar semester - tapi tetap dinyatakan supaya
      * Petugas tahu berkas ini punya nama sheet yang berbeda dari biasanya.
      */
     public function sheetDibacaLewatAlias(string $namaUtama, string $namaAlias): void
@@ -108,7 +108,7 @@ class ValidatorImport
     /**
      * Dilaporkan SEKALI per label, bukan per sel.
      *
-     * Kalau satu kolom meleset, semua kelurahan di kolom itu ikut salah — 15
+     * Kalau satu kolom meleset, semua kelurahan di kolom itu ikut salah - 15
      * pesan yang isinya sama hanya menutupi masalah lain di bawahnya.
      *
      * @param  array<int, string>  $contohKelurahan
@@ -122,7 +122,7 @@ class ValidatorImport
     }
 
     /**
-     * Sel berisi galat rumus Excel (#REF!, #VALUE!, #N/A, …) — PERINGATAN, bukan galat.
+     * Sel berisi galat rumus Excel (#REF!, #VALUE!, #N/A, …) - PERINGATAN, bukan galat.
      *
      * Dibedakan dari "bukan angka" biasa karena penyebab, akibat, dan
      * perbaikannya semuanya berbeda:
@@ -138,11 +138,11 @@ class ValidatorImport
      * dan itu bukan sama dengan nilai nol.
      */
     /**
-     * Galat rumus di KOLOM DATA UTAMA — kondisi paling serius dari tiga tingkat.
+     * Galat rumus di KOLOM DATA UTAMA - kondisi paling serius dari tiga tingkat.
      *
      * Tidak memblokir import: sel yang rusak dilewati, sel lain tetap masuk,
      * dan tidak ada satu angka pun yang bisa salah tempat. Yang penting
-     * dinyatakan tegas adalah akibatnya — angka untuk kelurahan yang disebut
+     * dinyatakan tegas adalah akibatnya - angka untuk kelurahan yang disebut
      * memang TIDAK ADA di database setelah import ini.
      *
      * @param  array<string, array<int, string>>  $perKelurahan  nama kelurahan => daftar label
@@ -158,23 +158,23 @@ class ValidatorImport
         $jumlah = count($perKelurahan);
 
         $this->peringatan[] = "Sheet '{$sheet}': {$jumlah} kelurahan punya nilai galat rumus ({$kode}) "
-            .'di kolom data utama, jadi angkanya TIDAK diunggah — bukan disimpan sebagai 0. Terdampak: '
+            .'di kolom data utama, jadi angkanya TIDAK diunggah - bukan disimpan sebagai 0. Terdampak: '
             .implode('; ', $rincian).'. Perbaiki rumusnya di Excel (atau salin-tempel hasilnya sebagai '
             .'nilai) lalu unggah ulang, atau isi lewat Mode B untuk kolom yang bersangkutan.';
     }
 
     /**
-     * Galat rumus di LUAR data utama — tingkat paling ringan, cuma pemberitahuan.
+     * Galat rumus di LUAR data utama - tingkat paling ringan, cuma pemberitahuan.
      *
      * Berkas DKB nyata selalu memuat tabel pivot, baris subtotal, dan catatan
      * kaki yang rumusnya sudah putus. Importer berhenti setelah 15 kelurahan
-     * (Prinsip 3) sehingga area itu tidak pernah dibaca — dan justru itu yang
+     * (Prinsip 3) sehingga area itu tidak pernah dibaca - dan justru itu yang
      * perlu dinyatakan, supaya Petugas tidak mengira ada data yang hilang.
      */
     public function selGalatDiLuarDataUtama(string $sheet, int $jumlahSel, string $kode, int $barisAwal, int $barisAkhir): void
     {
         $this->info[] = "Sheet '{$sheet}': {$jumlahSel} sel berisi galat rumus ({$kode}) di area di luar "
-            ."tabel utama — tabel pivot, baris subtotal, atau catatan kaki. Sistem hanya membaca baris "
+            ."tabel utama - tabel pivot, baris subtotal, atau catatan kaki. Sistem hanya membaca baris "
             ."{$barisAwal}–{$barisAkhir}, jadi sel itu tidak dipakai dan data utama tidak terpengaruh.";
     }
 
@@ -190,7 +190,7 @@ class ValidatorImport
      */
     public function periodeBentrok(array $rincianSuara, string $dipakai): void
     {
-        $this->peringatan[] = 'Periode di dalam berkas tidak konsisten — '.implode(' · ', $rincianSuara).'. '
+        $this->peringatan[] = 'Periode di dalam berkas tidak konsisten - '.implode(' · ', $rincianSuara).'. '
             ."Yang dipakai: {$dipakai} (suara terbanyak). Periksa isian Tahun dan Semester di formulir, "
             .'ubah bila dugaan ini keliru.';
     }
@@ -198,7 +198,7 @@ class ValidatorImport
     public function tidakAdaKonfigurasi(string $profil): void
     {
         $this->galat[] = "Profil '{$profil}' tidak punya satu pun pemetaan aktif. "
-            .'Pemetaan import untuk profil ini belum tersedia — hubungi pengembang.';
+            .'Pemetaan import untuk profil ini belum tersedia - hubungi pengembang.';
     }
 
     public function periodeTidakTerdeteksi(): void

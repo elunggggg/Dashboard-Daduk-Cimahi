@@ -17,7 +17,7 @@
             <i class="bi bi-info-circle-fill text-brand-600 mt-0.5"></i>
             <span>
                 <strong class="text-gray-800">Kelompok Indikator</strong> menyatukan beberapa kategori sejenis ke dalam
-                satu grafik — misalnya kelompok <em>Agama</em> berisi kategori Islam, Kristen, Katolik, dan seterusnya.
+                satu grafik - misalnya kelompok <em>Agama</em> berisi kategori Islam, Kristen, Katolik, dan seterusnya.
                 <strong class="text-gray-800">Nama Kategori</strong> adalah teks yang dibaca pengunjung di legenda grafik
                 dan tabel dashboard.
             </span>
@@ -127,7 +127,7 @@
                                         :action="route('petugas.indikator.destroy', $k)"
                                         method="DELETE"
                                         judul="Hapus indikator {{ $k->label }}?"
-                                        pesan="Baris indikator ini hilang dari daftar. Bila hanya ingin menyembunyikannya dari dashboard publik, gunakan Ubah lalu matikan status Aktif — jangan hapus."
+                                        pesan="Baris indikator ini hilang dari daftar. Bila hanya ingin menyembunyikannya dari dashboard publik, gunakan Ubah lalu matikan status Aktif - jangan hapus."
                                         tombol="Ya, Hapus"
                                         ikon="bi-trash3"
                                         judul-pemicu="Hapus"

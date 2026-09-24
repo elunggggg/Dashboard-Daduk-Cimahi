@@ -5,7 +5,7 @@
 
     // Dipakai bila tombol harus mengirim form LAIN yang sudah ada di halaman
     // (mis. tombol Simpan pada form pratinjau yang punya banyak isian).
-    // Isi dengan id form tujuan — atribut form="" milik HTML yang mengerjakannya.
+    // Isi dengan id form tujuan - atribut form="" milik HTML yang mengerjakannya.
     'form'        => null,
 
     'judul',
@@ -50,7 +50,7 @@
 
     Kenapa tidak memakai confirm() bawaan browser: dialog bawaan tidak bisa
     memuat rincian (jumlah baris, periode, daftar yang terdampak), padahal
-    justru rincian itulah yang membuat Petugas bisa memutuskan dengan sadar —
+    justru rincian itulah yang membuat Petugas bisa memutuskan dengan sadar -
     bukan sekadar menekan OK karena sudah terbiasa.
 --}}
 <div x-data="{
@@ -79,7 +79,7 @@
     </button>
 
     {{-- Diteleport ke <body> karena banyak tombol ini berada di dalam tabel
-         ber-overflow-x-auto — modal yang dirender di tempat asalnya akan
+         ber-overflow-x-auto - modal yang dirender di tempat asalnya akan
          terpotong mengikuti area gulir tabel. --}}
     <template x-teleport="body">
         <div x-show="buka" x-cloak

@@ -49,7 +49,7 @@ class KonfigurasiImportSeeder extends Seeder
         /*
          * SATU-SATUNYA sheet bersusun terbalik: baris = kelompok umur,
          * kolom = kelurahan (lima blok tabel bersebelahan, tiap kelurahan
-         * memakai tiga kolom L | P | TOTAL — karena itu offsetnya tetap 2).
+         * memakai tiga kolom L | P | TOTAL - karena itu offsetnya tetap 2).
          *
          * teks_header memakai ejaan berkas ("00-04"), label memakai ejaan yang
          * dipakai urutan umur di DemografiController ("0-4 Tahun").
@@ -106,7 +106,7 @@ class KonfigurasiImportSeeder extends Seeder
          * 'Pekerjaan_v2' sebenarnya juga per kelurahan (17 jenis, offset 0) dan
          * bisa dipakai bila suatu saat butuh rincian yang lebih halus.
          *
-         * Perhatikan spasi ganjil di berkas ("Aparatur/ Pejabat Negara") —
+         * Perhatikan spasi ganjil di berkas ("Aparatur/ Pejabat Negara") -
          * teks_header wajib menirunya persis, label-nya yang dirapikan.
          */
         'KelompokPekerjaan' => [
@@ -130,7 +130,7 @@ class KonfigurasiImportSeeder extends Seeder
         /*
          * SENGAJA memakai sheet Agama_JK, BUKAN sheet 'Agama'. Sheet 'Agama'
          * seluruh isinya #REF! (rumus lintas-berkas yang putus di file DKB
-         * aslinya) — bukan bug importer, tapi sheet itu sendiri kosong.
+         * aslinya) - bukan bug importer, tapi sheet itu sendiri kosong.
          * Agama_JK berisi angka yang sama persis, hanya dengan header
          * bertingkat (per jenis kelamin) sehingga offset-nya 2 (mendarat di
          * sub-kolom L+P), sama seperti StatKawin_JK/Disabilitas/GolDar_JK.
@@ -149,7 +149,7 @@ class KonfigurasiImportSeeder extends Seeder
             ],
         ],
 
-        // Header langsung ("Rasio Jenis Kelamin"), tanpa grup — offset 0.
+        // Header langsung ("Rasio Jenis Kelamin"), tanpa grup - offset 0.
         // Laki-laki/Perempuan/Jumlah sengaja tidak diulang di sini karena
         // sudah ada di sheet PendudukJK.
         'RasioJenisKelamin' => [
@@ -161,7 +161,7 @@ class KonfigurasiImportSeeder extends Seeder
         ],
 
         // Header ada di baris 8 (bukan baris 5 seperti sheet lain) karena ada
-        // paragraf definisi di atasnya — tetap ketemu karena pencarian header
+        // paragraf definisi di atasnya - tetap ketemu karena pencarian header
         // menyusuri 12 baris pertama, bukan baris tetap.
         'KepadatanPenduduk' => [
             'jenis'  => 'kepadatan_penduduk',
@@ -173,7 +173,7 @@ class KonfigurasiImportSeeder extends Seeder
         ],
 
         // Menutup dua permintaan sekaligus: usia muda/produktif/tua DAN rasio
-        // ketergantungan. Header ber-wrap ("Usia Muda\n(0-14 Tahun)") — aman
+        // ketergantungan. Header ber-wrap ("Usia Muda\n(0-14 Tahun)") - aman
         // karena normalkan() mengubah newline jadi spasi tunggal.
         'RasioKetergantungan' => [
             'jenis'  => 'rasio_ketergantungan',
@@ -191,7 +191,7 @@ class KonfigurasiImportSeeder extends Seeder
          * kolom J sama-sama "Wilayah", isinya kembar). Aman: PemetaKolom
          * mencari kecocokan PERSIS pertama menyusuri baris lalu kolom, jadi
          * otomatis mendarat di blok pertama (kiri) tanpa konfigurasi khusus.
-         * Jumlah total kepala keluarga sudah ada di sheet KK — di sini
+         * Jumlah total kepala keluarga sudah ada di sheet KK - di sini
          * hanya rincian jenis kelamin kepala keluarga yang ditambahkan.
          */
         'Jumlah_KK' => [
@@ -240,10 +240,10 @@ class KonfigurasiImportSeeder extends Seeder
 
         /*
          * Status hubungan dalam keluarga. Header grup di baris judul (mis.
-         * "KEPALA KELUARGA"), sub-kolom L | P | L+P — offset 2 mendarat di
+         * "KEPALA KELUARGA"), sub-kolom L | P | L+P - offset 2 mendarat di
          * L+P, pola sama dengan StatKawin_JK/Disabilitas/GolDar_JK.
          *
-         * PENTING — 'mulai' => 4 WAJIB ADA. Sheet ini punya sisa tabel
+         * PENTING - 'mulai' => 4 WAJIB ADA. Sheet ini punya sisa tabel
          * rekap/pivot di baris 3-4 (KOTA CIMAHI saja, bukan per kelurahan)
          * yang kebetulan memuat teks PERSIS SAMA dengan header tabel utama
          * ("WILAYAH", "KEPALA KELUARGA", dst). Tanpa 'mulai', pencarian
@@ -257,7 +257,7 @@ class KonfigurasiImportSeeder extends Seeder
             'offset' => 2,
             'mulai'  => 4,
             // Berkas Semester I 2025 menamai sheet ini 'SHBKEL(rev)', bukan
-            // 'SHBKEL' — dicoba sebagai alias bila nama utama tidak ada.
+            // 'SHBKEL' - dicoba sebagai alias bila nama utama tidak ada.
             'alias'  => 'SHBKEL(rev)',
             'kolom'  => [
                 'Kepala Keluarga' => 'KEPALA KELUARGA',
@@ -398,9 +398,9 @@ class KonfigurasiImportSeeder extends Seeder
             ],
         ],
 
-        // Laju Pertumbuhan Penduduk — sheet ini juga punya kolom penduduk
+        // Laju Pertumbuhan Penduduk - sheet ini juga punya kolom penduduk
         // S2 2024 untuk pembanding, tapi TIDAK diimpor (kita tidak punya data
-        // S2 2024 sendiri untuk disilangkan) — cukup ambil angka LPP-nya
+        // S2 2024 sendiri untuk disilangkan) - cukup ambil angka LPP-nya
         // yang sudah dihitung Disdukcapil sendiri.
         'LPP' => [
             'jenis'  => 'lpp',
@@ -423,7 +423,7 @@ class KonfigurasiImportSeeder extends Seeder
         ],
 
         /*
-         * Rincian jenis pekerjaan per kelurahan (17 jenis) — melengkapi
+         * Rincian jenis pekerjaan per kelurahan (17 jenis) - melengkapi
          * KelompokPekerjaan yang sudah diimpor (11 KELOMPOK besar, bukan
          * jenis rinci). Sengaja jenis_indikator terpisah supaya tidak
          * tertukar dengan agregat kelompoknya.
@@ -453,20 +453,20 @@ class KonfigurasiImportSeeder extends Seeder
         ],
 
         /*
-         * Proxy kelahiran untuk CBR/GFR — SATU baris saja diambil dari sheet
+         * Proxy kelahiran untuk CBR/GFR - SATU baris saja diambil dari sheet
          * UmurTunggal (umur tunggal 0-99+ per kelurahan, bersusun terbalik
          * sama seperti KelompokUmur): baris "0" (usia 0 tahun) dipakai
          * sebagai proxy jumlah kelahiran, karena DKB tidak punya sheet
-         * "jumlah kelahiran" tersendiri — ini metode yang sama dipakai buku
+         * "jumlah kelahiran" tersendiri - ini metode yang sama dipakai buku
          * profil resmi (lihat catatan CBR/GFR di bagian bawah berkas ini).
          *
          * PENTING: sheet ini punya 4 tabel bersusun VERTIKAL (baris "UMUR"
-         * muncul lagi di baris 136, 176, 216 — rollup kecamatan/kota).
+         * muncul lagi di baris 136, 176, 216 - rollup kecamatan/kota).
          * cariBaris('0') otomatis berhenti di kecocokan PERTAMA (tabel
          * per-kelurahan paling atas), jadi aman tanpa konfigurasi tambahan.
          *
          * orientasi WAJIB 'kolom_urut' (bukan 'kolom' biasa) walau baris ini
-         * baik-baik saja dicari lewat cariBaris('0') apa adanya — semua
+         * baik-baik saja dicari lewat cariBaris('0') apa adanya - semua
          * baris konfigurasi untuk SATU sheet diproses sebagai satu grup, dan
          * hanya orientasi baris PERTAMA grup itu yang dipakai (lihat
          * PembacaSheetDkb::bacaSatuSheet()). Baris "Umur 1-99 Tahun" di
@@ -483,17 +483,17 @@ class KonfigurasiImportSeeder extends Seeder
         ],
 
         /*
-         * Angkatan Kerja & TPAK — SATU-SATUNYA sheet berorientasi 'blok'.
+         * Angkatan Kerja & TPAK - SATU-SATUNYA sheet berorientasi 'blok'.
          * Nama wilayah cuma ada di baris pertama tiap kelompok 10 baris
          * (satu per kelompok umur 15-19 s.d. 60-64); sisanya kosong. Nilai
          * label dijumlahkan (SUM) seluruh baris satu blok oleh
-         * PembacaSheetDkb::bacaSheetBlok() — offset di sini SELALU offset
+         * PembacaSheetDkb::bacaSheetBlok() - offset di sini SELALU offset
          * kolom Laki-laki; kolom Perempuan diambil otomatis di offset+1
          * lalu dijumlahkan. 'TPAK (%)' TIDAK didaftarkan di sini karena ia
          * dihitung (bukan dibaca): total Angkatan Kerja ÷ total Jumlah
          * Penduduk Usia Kerja, ditulis otomatis oleh bacaSheetBlok().
          *
-         * mulai=0 aman di sini (beda dari SHBKEL) — baris 1-4 blok
+         * mulai=0 aman di sini (beda dari SHBKEL) - baris 1-4 blok
          * per-kelurahan sheet ini kosong total, tidak ada sisa rekap yang
          * bentrok dengan header aslinya.
          */
@@ -509,11 +509,11 @@ class KonfigurasiImportSeeder extends Seeder
 
         /*
          * Kepala Keluarga (KK) menurut status perkawinan & jenis kelamin
-         * (Tabel 26) — sub-kolom Total saja, sama seperti StatKawin_JK di
+         * (Tabel 26) - sub-kolom Total saja, sama seperti StatKawin_JK di
          * atas (versi penduduk, bukan KK).
          *
          * Berkas Semester I 2025 menamai sheet ini 'KK_StatKawin_JK(rev)',
-         * bukan 'KK_StatKawin_JK' — sama seperti pola SHBKEL(rev).
+         * bukan 'KK_StatKawin_JK' - sama seperti pola SHBKEL(rev).
          */
         'KK_StatKawin_JK' => [
             'jenis'  => 'kk_status_kawin',
@@ -529,7 +529,7 @@ class KonfigurasiImportSeeder extends Seeder
 
         /*
          * Kepala Keluarga (KK) menurut kelompok pekerjaan (Tabel 27, versi
-         * kelompok besar — 11 kelompok) — sub-kolom L+P saja.
+         * kelompok besar - 11 kelompok) - sub-kolom L+P saja.
          */
         'KK_KelPekerjaan' => [
             'jenis'  => 'kk_kelompok_pekerjaan',
@@ -550,7 +550,7 @@ class KonfigurasiImportSeeder extends Seeder
             ],
         ],
 
-        // Kepala Keluarga (KK) menurut agama — sub-kolom L+P saja.
+        // Kepala Keluarga (KK) menurut agama - sub-kolom L+P saja.
         'KK_Agama' => [
             'jenis'  => 'kk_agama',
             'offset' => 2,
@@ -578,7 +578,7 @@ class KonfigurasiImportSeeder extends Seeder
     ];
 
     /**
-     * Penyebut GFR (perempuan usia subur 15-49 tahun) — ditangani terpisah
+     * Penyebut GFR (perempuan usia subur 15-49 tahun) - ditangani terpisah
      * karena sheet 'KelompokUmur' sudah dipakai $profil di atas dengan
      * offset 2 (Total); di sini yang dibutuhkan offset 1 (Perempuan) untuk
      * TUJUH kelompok umur yang sama persis. Satu kunci array tidak bisa
@@ -596,14 +596,14 @@ class KonfigurasiImportSeeder extends Seeder
     ];
 
     /**
-     * 4 sheet "penerbitan dokumen" — rekap SE-KOTA per bulan (ORIENTASI_KOTA),
+     * 4 sheet "penerbitan dokumen" - rekap SE-KOTA per bulan (ORIENTASI_KOTA),
      * BUKAN per kelurahan. Baris dicari lewat NAMA BULAN (unik per sheet,
      * aman dari duplikasi), nilainya diambil dari kolom D (offset 3) untuk
-     * "dilaporkan" dan kolom E (offset 4) untuk "diterbitkan/TTE" — indeks
+     * "dilaporkan" dan kolom E (offset 4) untuk "diterbitkan/TTE" - indeks
      * kolom LANGSUNG, bukan hasil pencarian teks header, karena header
      * kolom D/E di berkas sumbernya sendiri salah tempel (bunyinya sama
      * persis "...Akta Perkawinan..." di 3 dari 4 sheet walau sheetnya soal
-     * Pengakuan/Pengesahan Anak/Perceraian) — label yang disimpan di sini
+     * Pengakuan/Pengesahan Anak/Perceraian) - label yang disimpan di sini
      * sudah dibetulkan sesuai sheetnya masing-masing.
      */
     private array $terbitDokumen = [
@@ -619,19 +619,19 @@ class KonfigurasiImportSeeder extends Seeder
     ];
 
     /**
-     * ASFR (Age Specific Fertility Rate) — rekap SE-KOTA per kelompok umur
+     * ASFR (Age Specific Fertility Rate) - rekap SE-KOTA per kelompok umur
      * perempuan 15-49 tahun (ORIENTASI_KOTA, baris dicari lewat kelompok
      * umur, sama seperti bulan dipakai $terbitDokumen). TFR & "Jumlah
      * Penduduk" di sheet ini SENGAJA tidak diimpor: TFR cuma satu angka
      * yang muncul sekali (dapat dihitung ulang dari ASFR: TFR = 5 ×
      * ΣASFR ÷ 1000), dan kolom "Jumlah Penduduk" per kelompok umur di
      * sheet ini nilainya tidak masuk akal (mis. 240.330 untuk satu
-     * kelompok umur, jauh lebih besar dari kelompok lain) — kemungkinan
+     * kelompok umur, jauh lebih besar dari kelompok lain) - kemungkinan
      * rumus yang salah tautan di berkas sumbernya sendiri.
      */
     /*
      * Tingkat pendidikan yang jadi label baris pada sheet AngkatanKerjaPendidikan
-     * (Tabel 38 buku profil) — teks harus PERSIS sama dengan isi sel di kolom
+     * (Tabel 38 buku profil) - teks harus PERSIS sama dengan isi sel di kolom
      * "Tingkat Pendidikan" pada sheet tersebut.
      */
     private array $tingkatPendidikanAk = [
@@ -642,7 +642,7 @@ class KonfigurasiImportSeeder extends Seeder
 
     /*
      * Kelompok umur pada sheet Perkawinan_KU, urut PERSIS sesuai posisi
-     * kolomnya di berkas (offset 0 = kolom pertama "00-04", dst) — dipakai
+     * kolomnya di berkas (offset 0 = kolom pertama "00-04", dst) - dipakai
      * sebagai offset_kolom pada ORIENTASI_KECAMATAN, BUKAN teks pencarian.
      */
     private array $kelompokUmurPerkawinanKu = [
@@ -654,11 +654,11 @@ class KonfigurasiImportSeeder extends Seeder
 
     /*
      * Daftar lengkap 99 jenis pekerjaan KTP-EL pada sheet KK_Pekerjaan
-     * (Tabel 27, kolom "JUMLAH") — dicari lewat ORIENTASI_KOTA per baris.
+     * (Tabel 27, kolom "JUMLAH") - dicari lewat ORIENTASI_KOTA per baris.
      * Urutannya BERBEDA antara berkas S1 dan S2 (sudah diverifikasi set-nya
-     * SAMA persis, cuma urutan beda) — aman karena dicari lewat teks, bukan
+     * SAMA persis, cuma urutan beda) - aman karena dicari lewat teks, bukan
      * posisi. Posisi kolom "JUMLAH" sendiri JUGA berbeda antar-semester
-     * (S1 cuma 1 kolom nilai, S2 punya L/P tambahan sebelum JUMLAH) —
+     * (S1 cuma 1 kolom nilai, S2 punya L/P tambahan sebelum JUMLAH) -
      * makanya dicari lewat teks_header_kolom, bukan offset tetap (lihat
      * catatan sama di loop AngkatanKerjaPendidikan).
      */
@@ -765,14 +765,14 @@ class KonfigurasiImportSeeder extends Seeder
     ];
 
     /*
-     * Kepala Keluarga (KK) menurut tingkat pendidikan (Tabel 28) — label
+     * Kepala Keluarga (KK) menurut tingkat pendidikan (Tabel 28) - label
      * kanonik => teks_header PERSIS di sheet KK_Pendidikan.
      *
      * SENGAJA impor L dan P terpisah (offset 0/1), BUKAN kolom "Total"
-     * (offset 2) seperti sheet KK_* lain — sudah diverifikasi kolom Total
+     * (offset 2) seperti sheet KK_* lain - sudah diverifikasi kolom Total
      * untuk 4 kelurahan kecamatan Cimahi Utara (Pasirkaliki/Cibabat/
      * Citeureup/Cipageran) berisi ANGKA STATIS YANG SALAH di berkas sumber
-     * (bukan rumus =L+P seperti baris-baris lain di sheet yang sama —
+     * (bukan rumus =L+P seperti baris-baris lain di sheet yang sama -
      * kesalahan entri manual di file aslinya, dicek langsung ke rumus
      * mentah tiap sel). L+P sendiri tetap benar di seluruh baris, jadi
      * totalnya dihitung ulang saat ditampilkan, bukan diimpor apa adanya.
@@ -834,23 +834,23 @@ class KonfigurasiImportSeeder extends Seeder
     ];
 
     /*
-     * Kelompok umur SEKOLAH pada sheet Disabilitas_USklh — beda dari
+     * Kelompok umur SEKOLAH pada sheet Disabilitas_USklh - beda dari
      * kelompok umur 5-tahunan biasa ("00-04" dst) DAN punya satu baris
      * header ekstra (L|P|L+P) di bawah baris kelompok umurnya (sheet
      * kecamatan lain tidak punya ini). Makanya angkur kolomnya
      * (teks_header_kolom, dipakai lewat parameter simpan() di bawah)
      * disetel ke "L" (baris L|P|L+P itu sendiri), BUKAN "4-6" (satu baris
-     * di atasnya) — supaya 3 baris kecamatan yang dibaca (angkur+1/+2/+3)
+     * di atasnya) - supaya 3 baris kecamatan yang dibaca (angkur+1/+2/+3)
      * jatuh tepat di baris data, bukan di baris header. Tiap kelompok umur
-     * punya 3 sub-kolom (L|P|L+P) — Total-nya di offset (indeks*3 + 2).
+     * punya 3 sub-kolom (L|P|L+P) - Total-nya di offset (indeks*3 + 2).
      */
     private array $kelompokUmurSekolahDisabilitas = ['4-6', '7-12', '13-15', '16-18'];
 
     /*
-     * Jenis pekerjaan pada sheet Disabilitas_Pekerjaan (Tabel 22) — se-Kota,
+     * Jenis pekerjaan pada sheet Disabilitas_Pekerjaan (Tabel 22) - se-Kota,
      * hanya jenis yang benar-benar ADA penyandang disabilitasnya (25 dari
      * 99 kode KTP-EL). Kolom L/P dicari lewat header grup "Jenis Kelamin"
-     * (offset 0=L, 2=P) — posisi kolomnya BERGESER 1 kolom antara S1 & S2
+     * (offset 0=L, 2=P) - posisi kolomnya BERGESER 1 kolom antara S1 & S2
      * (S1 tanpa kolom "NO" di depan), makanya teks_header_kolom dipakai
      * alih-alih offset tetap.
      */
@@ -911,10 +911,10 @@ class KonfigurasiImportSeeder extends Seeder
         }
 
         /*
-         * Piramida penduduk — kolom Laki-laki (offset 0) & Perempuan (offset 1)
+         * Piramida penduduk - kolom Laki-laki (offset 0) & Perempuan (offset 1)
          * dari sheet KelompokUmur yang sama, untuk SELURUH 16 kelompok umur
          * (bukan cuma 7 kelompok usia subur di atas). Sheet ini sudah dipakai
-         * di $profil untuk kolom Total (offset 2) — ini murni TAMBAHAN dua
+         * di $profil untuk kolom Total (offset 2) - ini murni TAMBAHAN dua
          * jenis_indikator baru, tidak mengubah satu pun mapping yang sudah ada.
          */
         foreach ($this->profil['KelompokUmur']['kolom'] as $label => $teksHeader) {
@@ -925,10 +925,10 @@ class KonfigurasiImportSeeder extends Seeder
         /*
          * Rincian LAKI-LAKI / PEREMPUAN untuk indikator yang selama ini hanya
          * menyimpan kolom TOTAL. Semua sheet di daftar ini berheader grup
-         * "L | P | Total" (atau "L | P | L+P") dengan kolom Total di offset 2 —
+         * "L | P | Total" (atau "L | P | L+P") dengan kolom Total di offset 2 -
          * jadi L ada di offset 0, P di offset 1. Sudah diverifikasi ke berkas
          * DKB S1 & S2 2025 (MELONG dst: offset0 + offset1 == offset2). Murni
-         * TAMBAHAN <jenis>_l / <jenis>_p — tidak menyentuh satu pun mapping
+         * TAMBAHAN <jenis>_l / <jenis>_p - tidak menyentuh satu pun mapping
          * Total yang sudah ada, dan orientasi/mulai/alias diwarisi apa adanya
          * dari definisi $profil sheet itu supaya tetap satu grup yang konsisten.
          */
@@ -948,18 +948,18 @@ class KonfigurasiImportSeeder extends Seeder
             }
         }
 
-        // Pindah/Datang per jenis kelamin — header grup "Pindah"/"Datang", lalu
+        // Pindah/Datang per jenis kelamin - header grup "Pindah"/"Datang", lalu
         // Laki-laki (offset 0) | Perempuan (offset 1) | Jumlah (offset 2).
         foreach ($this->mobilitas as $m) {
             $this->simpan('Pindah_&_Datang', $m['jenis'].'_l', $m['label'], $m['header'], 0);
             $this->simpan('Pindah_&_Datang', $m['jenis'].'_p', $m['label'], $m['header'], 1);
         }
 
-        // Umur tunggal PENUH (1-99 tahun) per kelurahan — usia 0 sudah
+        // Umur tunggal PENUH (1-99 tahun) per kelurahan - usia 0 sudah
         // ditangani terpisah di atas sebagai 'kelahiran_proxy' (makna beda:
         // proksi kelahiran, bukan sekadar cacah umur biasa). Sheet UmurTunggal
         // berheader "L | P | TOTAL" per kelurahan (TOTAL di offset 2), jadi
-        // rincian L/P ada di offset 0/1 — ditambahkan sekalian di sini supaya
+        // rincian L/P ada di offset 0/1 - ditambahkan sekalian di sini supaya
         // piramida umur tunggal punya pecahan jenis kelamin.
         for ($umur = 1; $umur <= 99; $umur++) {
             $this->simpan('UmurTunggal', 'umur_tunggal', "Umur {$umur} Tahun", (string) $umur, 2, KonfigurasiImport::ORIENTASI_KOLOM_URUT);
@@ -967,14 +967,14 @@ class KonfigurasiImportSeeder extends Seeder
             $this->simpan('UmurTunggal', 'umur_tunggal_p', "Umur {$umur} Tahun", (string) $umur, 1, KonfigurasiImport::ORIENTASI_KOLOM_URUT);
         }
 
-        // Usia 0 tahun — melengkapi umur_tunggal (& _l/_p) supaya deret umur
+        // Usia 0 tahun - melengkapi umur_tunggal (& _l/_p) supaya deret umur
         // tunggal utuh 0-99 di TABEL maupun EKSPOR (bukan cuma disisipkan di
         // DemografiController dari 'kelahiran_proxy'). Baris "0" sheet yang sama.
         $this->simpan('UmurTunggal', 'umur_tunggal',   'Umur 0 Tahun', '0', 2, KonfigurasiImport::ORIENTASI_KOLOM_URUT);
         $this->simpan('UmurTunggal', 'umur_tunggal_l', 'Umur 0 Tahun', '0', 0, KonfigurasiImport::ORIENTASI_KOLOM_URUT);
         $this->simpan('UmurTunggal', 'umur_tunggal_p', 'Umur 0 Tahun', '0', 1, KonfigurasiImport::ORIENTASI_KOLOM_URUT);
 
-        // 4 sheet penerbitan dokumen — rekap kota per bulan.
+        // 4 sheet penerbitan dokumen - rekap kota per bulan.
         foreach ($this->terbitDokumen as $d) {
             foreach ($this->bulan as $bulan) {
                 $this->simpan($d['sheet'], $d['jenis'], "{$bulan} - {$d['label_lapor']}", $bulan, 3, KonfigurasiImport::ORIENTASI_KOTA);
@@ -982,9 +982,9 @@ class KonfigurasiImportSeeder extends Seeder
             }
         }
 
-        // ASFR — rekap kota per kelompok umur perempuan. Hanya dua komponen
+        // ASFR - rekap kota per kelompok umur perempuan. Hanya dua komponen
         // MENTAH (bilangan bulat) yang diimpor, bukan rasio ASFR itu sendiri
-        // — ASFR bernilai desimal kecil (mis. 0,595 untuk 45-49 tahun) yang
+        // - ASFR bernilai desimal kecil (mis. 0,595 untuk 45-49 tahun) yang
         // akan hilang presisinya kalau disimpan sebagai bilangan bulat
         // (data_agregat.jumlah). Rasionya dihitung ulang saat ditampilkan
         // (kelahiran ÷ perempuan × 1000), sama seperti pola TPAK/CBR/GFR.
@@ -994,13 +994,13 @@ class KonfigurasiImportSeeder extends Seeder
         }
 
         /*
-         * Angkatan kerja per tingkat pendidikan (Tabel 38) — se-Kota.
+         * Angkatan kerja per tingkat pendidikan (Tabel 38) - se-Kota.
          *
          * Posisi kolom "Jumlah Penduduk"/"Bukan Angkatan Kerja"/"Angkatan
          * Kerja"/"Tidak Bekerja"/"Bekerja" BERBEDA antara berkas S1 dan S2:
          * S1 menyisipkan kolom rincian laki-laki/perempuan (BAK_L, BAK_P,
          * AK_L, dst) sebelum kolom totalnya, S2 tidak. Karena itu kolomnya
-         * dicari lewat teks header (teks_header_kolom), BUKAN offset tetap —
+         * dicari lewat teks header (teks_header_kolom), BUKAN offset tetap -
          * teks headernya sendiri identik persis di kedua berkas. Sudah
          * diverifikasi: Jumlah Penduduk = Bukan AK + AK, dan Angkatan Kerja
          * = Tidak Bekerja + Bekerja, konsisten persis di kedua berkas
@@ -1015,14 +1015,14 @@ class KonfigurasiImportSeeder extends Seeder
         }
 
         /*
-         * Status perkawinan menurut kelompok umur, PER KECAMATAN (Tabel 17) —
+         * Status perkawinan menurut kelompok umur, PER KECAMATAN (Tabel 17) -
          * sheet Perkawinan_KU. Wilayahnya cuma 3 kecamatan (bukan 15
          * kelurahan), jadi pakai ORIENTASI_KECAMATAN + pseudo-wilayah
          * Cimahi Selatan/Tengah/Utara (lihat migrasi is_kecamatan).
          *
          * teks_header = judul blok status perkawinan (dipakai cari BARIS
          * judulnya). offset_kolom = posisi kelompok umur (dipakai cari KOLOM
-         * lewat teks "00-04" pada baris sub-header, bukan offset tetap) —
+         * lewat teks "00-04" pada baris sub-header, bukan offset tetap) -
          * lihat PembacaSheetDkb::bacaSheetKecamatan().
          */
         foreach ($this->blokPerkawinanKu as $judulBlok => $jenis) {
@@ -1072,12 +1072,12 @@ class KonfigurasiImportSeeder extends Seeder
                     KonfigurasiImport::ORIENTASI_KECAMATAN,
                     0,
                     null,
-                    'L', // angkur kolom — baris L|P|L+P, bukan "00-04"/"4-6"
+                    'L', // angkur kolom - baris L|P|L+P, bukan "00-04"/"4-6"
                 );
             }
         }
 
-        // Kepala Keluarga (KK) menurut tingkat pendidikan (Tabel 28) — L & P terpisah, lihat catatan di atas.
+        // Kepala Keluarga (KK) menurut tingkat pendidikan (Tabel 28) - L & P terpisah, lihat catatan di atas.
         foreach ($this->kkPendidikan as $label => $teksHeader) {
             $this->simpan('KK_Pendidikan', 'kk_pendidikan', "{$label} (L)", $teksHeader, 0, KonfigurasiImport::ORIENTASI_BARIS, 0, 'KK_Pendidikan(rev)');
             $this->simpan('KK_Pendidikan', 'kk_pendidikan', "{$label} (P)", $teksHeader, 1, KonfigurasiImport::ORIENTASI_BARIS, 0, 'KK_Pendidikan(rev)');
@@ -1106,7 +1106,7 @@ class KonfigurasiImportSeeder extends Seeder
             ->delete();
 
         // Baris konfigurasi lama KK_Pendidikan (label tanpa akhiran L/P, pakai
-        // kolom Total yang terbukti salah di 4 kelurahan) dibuang — diganti
+        // kolom Total yang terbukti salah di 4 kelurahan) dibuang - diganti
         // pasangan label (L)/(P) di atas. Lihat catatan di $kkPendidikan.
         KonfigurasiImport::query()
             ->where('nama_profil', KonfigurasiImport::PROFIL_BAWAAN)
@@ -1130,7 +1130,7 @@ class KonfigurasiImportSeeder extends Seeder
     ): void {
         // updateOrCreate pada kunci unik: seeder boleh dijalankan ulang, dan
         // penyetelan offset yang sudah Admin lakukan lewat UI akan ditimpa
-        // kembali ke nilai bawaan — itu memang perilaku yang diinginkan dari
+        // kembali ke nilai bawaan - itu memang perilaku yang diinginkan dari
         // sebuah "reset ke profil standar".
         KonfigurasiImport::updateOrCreate(
             [

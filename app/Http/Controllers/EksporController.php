@@ -16,7 +16,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * Ekspor Excel/PDF — bisa dipakai Petugas maupun Publik (tanpa login), form
+ * Ekspor Excel/PDF - bisa dipakai Petugas maupun Publik (tanpa login), form
  * dan riwayatnya ada di Dashboard Publik (lihat DashboardPublikController).
  */
 class EksporController extends Controller
@@ -49,10 +49,10 @@ class EksporController extends Controller
         $total = (clone $query)->count();
 
         if ($total === 0) {
-            return back()->with('error', 'Tidak ada data yang cocok dengan filter — tidak ada yang diunduh.');
+            return back()->with('error', 'Tidak ada data yang cocok dengan filter - tidak ada yang diunduh.');
         }
 
-        // Diperiksa sebelum apa pun dicatat — ekspor yang ditolak tidak boleh
+        // Diperiksa sebelum apa pun dicatat - ekspor yang ditolak tidak boleh
         // muncul di riwayat laporan seolah-olah berhasil. Batas dari Konfigurasi Export.
         if ($data['format'] === 'pdf' && $total > $pengaturan->batas_baris_pdf) {
             return back()->with('error',
@@ -111,7 +111,7 @@ class EksporController extends Controller
             $bagian[] = optional($this->filter->getWaktuList()->firstWhere('id', $waktuId))->label;
         }
 
-        return implode(' — ', array_filter($bagian));
+        return implode(' - ', array_filter($bagian));
     }
 
     private function catat(Request $request, string $judul, string $jenis, array $parameter): void

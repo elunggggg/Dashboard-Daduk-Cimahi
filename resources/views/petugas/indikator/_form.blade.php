@@ -14,7 +14,7 @@
             @endforeach
         </datalist>
         <p class="mt-1 text-xs text-gray-500">
-            Kode yang menyatukan beberapa kategori ke dalam satu grafik — mis. <code class="font-mono">agama</code>
+            Kode yang menyatukan beberapa kategori ke dalam satu grafik - mis. <code class="font-mono">agama</code>
             memuat Islam, Kristen, Katolik, dst.
         </p>
         <p class="mt-1 text-xs text-gray-400">
@@ -35,7 +35,7 @@
             Teks yang dibaca pengunjung di legenda grafik, tabel, dan tooltip dashboard.
         </p>
         <p class="mt-1 text-xs text-gray-400">
-            Tulis dengan kapitalisasi wajar dan boleh pakai spasi — mis. <em>Laki-laki</em>,
+            Tulis dengan kapitalisasi wajar dan boleh pakai spasi - mis. <em>Laki-laki</em>,
             <em>Usia 0&ndash;4 tahun</em>, <em>Belum Memiliki Akta Lahir</em>.
         </p>
         @error('label') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror

@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/** Master kecamatan/kelurahan Kota Cimahi — dimensi wilayah star schema. */
+/** Master kecamatan/kelurahan Kota Cimahi - dimensi wilayah star schema. */
 return new class extends Migration
 {
     public function up(): void
@@ -20,7 +20,7 @@ return new class extends Migration
         });
 
         // Ejaan alternatif nama kelurahan yang mungkin muncul di berkas Excel
-        // Disdukcapil (mis. "KARANG MEKAR" untuk "Karangmekar") — dipakai saat
+        // Disdukcapil (mis. "KARANG MEKAR" untuk "Karangmekar") - dipakai saat
         // import DKB supaya baris tidak terlewat hanya karena beda ejaan.
         Schema::create('alias_wilayah', function (Blueprint $table) {
             $table->id();

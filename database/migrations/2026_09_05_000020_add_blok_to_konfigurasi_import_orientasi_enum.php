@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Tambah nilai 'blok' ke enum orientasi — dipakai sheet AngkatanKerja yang
+ * Tambah nilai 'blok' ke enum orientasi - dipakai sheet AngkatanKerja yang
  * nama wilayahnya cuma ada di baris pertama tiap kelompok baris (lihat
  * KonfigurasiImport::ORIENTASI_BLOK). Laravel Schema Builder tidak punya
  * cara mengubah nilai ENUM, jadi ALTER TABLE ditulis manual.

@@ -17,7 +17,7 @@
             ikon="bi-x-lg"
             kelas="btn-secondary">
             <p class="text-xs text-gray-600">
-                Tidak ada data yang berubah — pembatalan ini aman. Untuk melanjutkan nanti,
+                Tidak ada data yang berubah - pembatalan ini aman. Untuk melanjutkan nanti,
                 berkas <strong>{{ $import->nama_file }}</strong> harus diunggah ulang.
             </p>
         </x-konfirmasi>
@@ -28,7 +28,7 @@
         <div class="alert-error mb-5">
             <p class="font-semibold mb-2 flex items-center gap-2">
                 <i class="bi bi-x-octagon-fill"></i>
-                {{ count($hasil->galat) }} masalah struktur — unggahan tidak bisa dilanjutkan
+                {{ count($hasil->galat) }} masalah struktur - unggahan tidak bisa dilanjutkan
             </p>
             <ul class="list-disc list-inside space-y-1 text-xs">
                 @foreach($hasil->galat as $g)
@@ -36,7 +36,7 @@
                 @endforeach
             </ul>
             <p class="text-xs mt-3">
-                Perbaiki pemetaan kolomnya lalu buka ulang halaman ini — berkasnya tidak perlu diunggah lagi.
+                Perbaiki pemetaan kolomnya lalu buka ulang halaman ini - berkasnya tidak perlu diunggah lagi.
             </p>
         </div>
     @endif
@@ -61,7 +61,7 @@
         <div class="alert-info mb-5">
             <p class="font-semibold mb-2 flex items-center gap-2">
                 <i class="bi bi-info-circle-fill"></i>
-                {{ count($hasil->info) }} catatan — tidak perlu ditindaklanjuti
+                {{ count($hasil->info) }} catatan - tidak perlu ditindaklanjuti
             </p>
             <ul class="list-disc list-inside space-y-1 text-xs">
                 @foreach($hasil->info as $i)
@@ -185,7 +185,7 @@
                                         <td class="text-right tabular-nums">{{ number_format($d['jumlah_lama'], 0, ',', '.') }}</td>
                                         <td class="text-right tabular-nums">{{ number_format($d['jumlah_baru'], 0, ',', '.') }}</td>
                                         <td class="text-right tabular-nums">
-                                            {{ $selisih === 0 ? '—' : ($selisih > 0 ? '+' : '').number_format($selisih, 0, ',', '.') }}
+                                            {{ $selisih === 0 ? '-' : ($selisih > 0 ? '+' : '').number_format($selisih, 0, ',', '.') }}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -266,13 +266,13 @@
                             <p class="text-[11px] text-yellow-700 flex items-start gap-1">
                                 <i class="bi bi-question-circle-fill mt-0.5"></i>
                                 Judul di berkas tidak seragam. Isian di atas diambil dari periode yang
-                                paling banyak disebut — periksa rincian suaranya di peringatan, lalu
+                                paling banyak disebut - periksa rincian suaranya di peringatan, lalu
                                 ubah bila keliru.
                             </p>
                         @else
                             <p class="text-[11px] text-yellow-700 flex items-start gap-1">
                                 <i class="bi bi-exclamation-triangle-fill mt-0.5"></i>
-                                Tidak terbaca otomatis — isi sendiri dan pastikan periodenya benar.
+                                Tidak terbaca otomatis - isi sendiri dan pastikan periodenya benar.
                             </p>
                         @endif
 
@@ -281,7 +281,7 @@
                                 Bila data sudah ada
                             </span>
                             {{-- Opsi aktif (radio terpilih) ditandai border+bg biru, supaya
-                                 jelas mana yang sedang dipilih — bukan cuma titik radio kecil. --}}
+                                 jelas mana yang sedang dipilih - bukan cuma titik radio kecil. --}}
                             <label class="flex items-start gap-2 mb-2 p-2 rounded-lg border cursor-pointer transition-colors"
                                    :class="dup === 'timpa' ? 'border-brand-400 bg-brand-50' : 'border-gray-200'">
                                 <input type="radio" name="mode_duplikat" value="timpa" class="mt-0.5" x-model="dup"
@@ -307,7 +307,7 @@
                 </form>
 
                     {{-- Tombolnya di luar <form> tapi tetap mengirimnya lewat atribut form="",
-                         karena modal ini diteleport ke <body> — tidak boleh ada form bersarang. --}}
+                         karena modal ini diteleport ke <body> - tidak boleh ada form bersarang. --}}
                     <div class="mt-5">
                         <x-konfirmasi
                             form="form-konfirmasi-import"
@@ -344,7 +344,7 @@
                                     <i class="bi bi-exclamation-triangle-fill text-amber-500 mr-1"></i>
                                     <strong>{{ number_format(count($hasil->duplikat), 0, ',', '.') }}</strong>
                                     nilai lama akan <strong>ditimpa</strong> dan tidak bisa dikembalikan lewat aplikasi
-                                    — perubahannya hanya tercatat di audit log.
+                                    - perubahannya hanya tercatat di audit log.
                                 </p>
                                 <p class="mt-2 text-xs text-gray-600" x-show="dup === 'lewati'" x-cloak>
                                     <i class="bi bi-info-circle-fill text-gray-400 mr-1"></i>
@@ -362,7 +362,7 @@
                             @unless($hasil->periodeTerdeteksiOtomatis)
                                 <p class="mt-2 text-xs text-yellow-700">
                                     <i class="bi bi-calendar-event mr-1"></i>
-                                    Periode tidak terbaca otomatis dari berkas — periksa sekali lagi
+                                    Periode tidak terbaca otomatis dari berkas - periksa sekali lagi
                                     sebelum menyimpan. Periode yang salah akan menimpa semester lain.
                                 </p>
                             @endunless
@@ -384,7 +384,7 @@
             <div class="alert-info text-xs">
                 <i class="bi bi-shield-check mr-1"></i>
                 Sampai tombol di atas ditekan, <strong>tidak ada satu angka pun</strong> yang berubah di
-                database. Penyimpanan berjalan dalam satu transaksi — bila gagal di tengah, seluruhnya
+                database. Penyimpanan berjalan dalam satu transaksi - bila gagal di tengah, seluruhnya
                 dibatalkan.
             </div>
         </div>

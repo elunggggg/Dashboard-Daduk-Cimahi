@@ -53,7 +53,7 @@ class BackupController extends Controller
 
     public function store(): RedirectResponse
     {
-        // Sinkron — memblokir request sampai selesai. Untuk basis data sebesar ini
+        // Sinkron - memblokir request sampai selesai. Untuk basis data sebesar ini
         // masih wajar; kalau nanti membengkak, pindahkan ke queue.
         @set_time_limit(300);
 
@@ -62,7 +62,7 @@ class BackupController extends Controller
             $out  = trim(Artisan::output());
         } catch (Throwable $e) {
             Backup::create([
-                'nama_file' => '—',
+                'nama_file' => '-',
                 'status'    => 'gagal',
                 'catatan'   => substr($e->getMessage(), 0, 1000),
                 'user_id'   => auth()->id(),
@@ -75,7 +75,7 @@ class BackupController extends Controller
 
         if ($kode !== 0) {
             Backup::create([
-                'nama_file' => '—',
+                'nama_file' => '-',
                 'status'    => 'gagal',
                 'catatan'   => substr($out, -1000),
                 'user_id'   => auth()->id(),
@@ -94,7 +94,7 @@ class BackupController extends Controller
             ->first();
 
         $catatan = Backup::create([
-            'nama_file'    => $terbaru ? basename($terbaru) : '—',
+            'nama_file'    => $terbaru ? basename($terbaru) : '-',
             'ukuran_bytes' => $terbaru ? $disk->size($terbaru) : 0,
             'status'       => 'sukses',
             'user_id'      => auth()->id(),

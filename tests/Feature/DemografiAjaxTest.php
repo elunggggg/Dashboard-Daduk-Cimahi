@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 /**
  * Phase 5: filter periode/kecamatan/kelurahan di Demografi tanpa reload
- * halaman — angka JSON harus SAMA PERSIS dengan kunjungan HTML pertama untuk
+ * halaman - angka JSON harus SAMA PERSIS dengan kunjungan HTML pertama untuk
  * filter yang sama (satu method menghitung keduanya, lihat DemografiController).
  */
 class DemografiAjaxTest extends TestCase

@@ -46,7 +46,7 @@ class PengaturanController extends Controller
     }
 
     /**
-     * $kolom adalah nama field FORM ('logo', 'latar_belakang' — tanpa akhiran),
+     * $kolom adalah nama field FORM ('logo', 'latar_belakang' - tanpa akhiran),
      * sedangkan kolom sungguhan di tabel `pengaturan_tampilan` berakhiran
      * `_path` (mis. `logo_path`). Keduanya sengaja dipisah di sini.
      */

@@ -10,7 +10,7 @@ namespace App\Services\Import;
  * satu kolom baru di tengah, importer tetap menemukan kolomnya sendiri karena yang
  * dicocokkan adalah tulisan di header, bukan posisinya.
  *
- * Kelas ini murni membaca — ia tidak menyentuh database dan tidak melempar
+ * Kelas ini murni membaca - ia tidak menyentuh database dan tidak melempar
  * exception. Kegagalan menemukan kolom dilaporkan sebagai nilai null supaya
  * ValidatorImport yang menyusun pesan errornya secara utuh per sheet.
  */
@@ -19,7 +19,7 @@ class PemetaKolom
     /**
      * Panjang minimum teks_header agar boleh dicocokkan secara sebagian.
      *
-     * Header golongan darah berupa "A", "B", "O" — kalau pencocokan sebagian
+     * Header golongan darah berupa "A", "B", "O" - kalau pencocokan sebagian
      * diizinkan untuk teks sependek itu, huruf "O" akan cocok dengan hampir
      * setiap kata di baris header dan kolomnya salah ambil. Ambang 4 karakter
      * menjaga fallback ini hanya berlaku untuk header yang cukup khas.
@@ -56,7 +56,7 @@ class PemetaKolom
      * Strategi dua tahap, dan urutannya penting:
      *
      * 1. Cocok PERSIS. Ini yang diharapkan terjadi pada kondisi normal.
-     * 2. Kalau tidak ada yang persis, baru cocok SEBAGIAN — menolong saat header
+     * 2. Kalau tidak ada yang persis, baru cocok SEBAGIAN - menolong saat header
      *    di file ditulis "Islam (Jiwa)" atau "Wajib KTP *". Fallback ini ditolak
      *    bila hasilnya ambigu (lebih dari satu kolom cocok), karena menebak salah
      *    satu diam-diam jauh lebih berbahaya daripada melapor tidak ketemu:

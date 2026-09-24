@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
  * isinya sama persis. Tanpa alias, Petugas harus mengganti Konfigurasi
  * Import bolak-balik tiap semester tergantung berkas mana yang diunggah.
  *
- * alias_sheet dicoba HANYA bila nama_sheet utama tidak ada di berkas —
+ * alias_sheet dicoba HANYA bila nama_sheet utama tidak ada di berkas -
  * lihat App\Services\Import\PembacaSheetDkb::baca().
  */
 return new class extends Migration

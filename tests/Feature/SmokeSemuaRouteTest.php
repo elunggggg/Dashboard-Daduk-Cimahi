@@ -73,7 +73,7 @@ class SmokeSemuaRouteTest extends TestCase
 
     /**
      * Endpoint "Perbandingan" HARUS selalu membalas JSON, baik parameter
-     * valid maupun tidak — bukan redirect 302 HTML — karena dipanggil lewat
+     * valid maupun tidak - bukan redirect 302 HTML - karena dipanggil lewat
      * fetch() polos di Alpine (lihat KategoriPublikController).
      */
     public function test_api_kategori_publik_selalu_json(): void

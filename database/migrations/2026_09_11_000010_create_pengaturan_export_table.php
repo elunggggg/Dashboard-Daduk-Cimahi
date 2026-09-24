@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Pengaturan format berkas ekspor — satu baris (pola sama dgn
+ * Pengaturan format berkas ekspor - satu baris (pola sama dgn
  * pengaturan_tampilan). Menampung nilai yang tadinya hardcoded di
  * EksporController / ekspor/pdf.blade.php.
  */

@@ -22,7 +22,7 @@ class MobilitasController extends Controller
     /**
      * Metrik Mobilitas untuk satu kombinasi filter. Bagian per-kelurahan &
      * tren SENGAJA tidak ikut filter wilayah (selalu 15 kelurahan / seluruh
-     * riwayat) — hanya periode yang berlaku. Mengembalikan ['vars'=>..., 'charts'=>...].
+     * riwayat) - hanya periode yang berlaku. Mengembalikan ['vars'=>..., 'charts'=>...].
      */
     public function hitung(?int $waktuId, ?int $wilayahId, ?string $kecamatan, $waktuList): array
     {

@@ -44,7 +44,7 @@ class KategoriPublikController extends Controller
     public function __invoke(Request $request, DashboardCacheService $cache): JsonResponse
     {
         // Validasi ditangani manual (bukan $request->validate() langsung) supaya
-        // kegagalan validasi SELALU membalas JSON 422 — endpoint ini dipanggil
+        // kegagalan validasi SELALU membalas JSON 422 - endpoint ini dipanggil
         // lewat fetch() polos tanpa header "Accept: application/json", jadi
         // Laravel->expectsJson() bisa false dan otomatis redirect 302 (HTML)
         // yang bikin res.json() di Alpine gagal parse diam-diam.
@@ -63,7 +63,7 @@ class KategoriPublikController extends Controller
         $allWaktu  = DimWaktu::query()->orderBy('tahun')->orderBy('semester')->get();
 
         // Default (kalau waktu_id_1/2 tidak dikirim): dua periode yang PALING
-        // BARU DIUPLOAD, bukan yang tahun/semesternya paling besar — lihat
+        // BARU DIUPLOAD, bukan yang tahun/semesternya paling besar - lihat
         // DimWaktu::duaTerbaruDiupload().
         $duaTerbaru = DimWaktu::duaTerbaruDiupload();
         $waktuId1  = $validated['waktu_id_1'] ?? ($duaTerbaru->get(1)?->id ?? $duaTerbaru->get(0)?->id);
@@ -73,7 +73,7 @@ class KategoriPublikController extends Controller
             return response()->json(['labels' => [], 'nilai1' => [], 'nilai2' => [], 'periode1' => null, 'periode2' => null]);
         }
 
-        // Sama pola dengan Api\DashboardDataController — key cache menyertakan
+        // Sama pola dengan Api\DashboardDataController - key cache menyertakan
         // versi dari DashboardCacheService supaya otomatis basi begitu import
         // berhasil, tanpa perlu tahu/menghapus key satu per satu.
         $cacheKey = $cache->key('api-kategori', [$validated['jenis_indikator'], $waktuId1, $waktuId2]);

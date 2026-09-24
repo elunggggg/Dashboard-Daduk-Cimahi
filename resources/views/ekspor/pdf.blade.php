@@ -6,7 +6,7 @@
 
      Kolom ($kolom) & kop ($kopJudul/$kopSubjudul) berasal dari Konfigurasi
      Export. $baris = array asosiatif [kunci_kolom => nilai] dari
-     DataAgregatExport::barisTampil() — sama persis dengan sumber Excel. --}}
+     DataAgregatExport::barisTampil() - sama persis dengan sumber Excel. --}}
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -16,7 +16,7 @@
         @page { margin: 26mm 12mm 16mm 12mm; }
         body  { font-family: DejaVu Sans, sans-serif; font-size: 9px; color: #1f2937; }
 
-        /* Kop surat — position:fixed diulang dompdf di setiap halaman. */
+        /* Kop surat - position:fixed diulang dompdf di setiap halaman. */
         .kop {
             position: fixed; top: -20mm; left: 0; right: 0; height: 16mm;
             background: #1e3a5f; color: #ffffff; padding: 6px 12px;
@@ -65,9 +65,9 @@
                     @foreach ($kolom as $k)
                         @php $nilai = $b[$k->kunci] ?? null; @endphp
                         @if ($k->angka)
-                            <td class="num">{{ $nilai === null ? '—' : number_format((int) $nilai, 0, ',', '.') }}</td>
+                            <td class="num">{{ $nilai === null ? '-' : number_format((int) $nilai, 0, ',', '.') }}</td>
                         @else
-                            <td>{{ $nilai === null || $nilai === '' ? '—' : $nilai }}</td>
+                            <td>{{ $nilai === null || $nilai === '' ? '-' : $nilai }}</td>
                         @endif
                     @endforeach
                 </tr>
@@ -76,7 +76,7 @@
     </table>
 
     <div class="foot">
-        Seluruh data bersifat agregat/rekap — tidak memuat data personal maupun NIK.
+        Seluruh data bersifat agregat/rekap - tidak memuat data personal maupun NIK.
     </div>
 
 </body>

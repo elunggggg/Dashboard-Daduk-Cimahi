@@ -8,7 +8,7 @@ window.Alpine = Alpine;
 window.Chart = Chart;
 window.axios = axios;
 
-// Terdaftar global tapi mati secara default — hanya tampil di grafik yang
+// Terdaftar global tapi mati secara default - hanya tampil di grafik yang
 // secara eksplisit mengaktifkan plugins.datalabels, supaya halaman lain yang
 // belum disiapkan untuk label angka tidak ikut berubah.
 Chart.register(ChartDataLabels);
@@ -43,7 +43,7 @@ export function tooltipPersenLabel(getTotal) {
 }
 
 // ── Plugin: angka besar di tengah donut ─────────────────────────────────────
-// Mati secara default (sama pola dengan datalabels) — aktifkan per chart lewat
+// Mati secara default (sama pola dengan datalabels) - aktifkan per chart lewat
 // options.plugins.centerText = { display: true, text, subtext }.
 export const centerTextPlugin = {
     id: 'centerText',
@@ -72,7 +72,7 @@ Chart.register(centerTextPlugin);
 Chart.defaults.set('plugins.centerText', { display: false });
 
 // Diekspos ke window supaya <script> inline per halaman (classic script,
-// bukan ES module — lihat aturan DOMContentLoaded di CLAUDE.md/memori) bisa
+// bukan ES module - lihat aturan DOMContentLoaded di CLAUDE.md/memori) bisa
 // memakai satu sumber warna & formatter yang sama, bukan menyalin sendiri.
 window.DadukColors = WARNA;
 window.DadukKategori = KATEGORI;

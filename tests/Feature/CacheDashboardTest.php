@@ -14,7 +14,7 @@ use Tests\TestCase;
  * Verifikasi cache dashboard (Phase 4/8): endpoint API dashboard di-cache,
  * TAPI harus selalu ikut berubah begitu data_agregat berubah lewat jalur mana
  * pun (koreksi manual, hapus data import). Cache basi (stale) yang tidak
- * pernah di-flush adalah bug paling berbahaya untuk fitur ini — salah-salah
+ * pernah di-flush adalah bug paling berbahaya untuk fitur ini - salah-salah
  * Petugas & publik melihat angka lama padahal data sudah dikoreksi.
  */
 class CacheDashboardTest extends TestCase
@@ -29,7 +29,7 @@ class CacheDashboardTest extends TestCase
         $baris = DataAgregat::where('kategori_id', $kategori->id)->where('waktu_id', $waktuId)->firstOrFail();
         $nilaiAsli = $baris->jumlah;
 
-        // 1) Panggil API dashboard — hasil pertama ini akan TERCACHE.
+        // 1) Panggil API dashboard - hasil pertama ini akan TERCACHE.
         $respon1 = $this->getJson('/api/dashboard?waktu_id='.$waktuId);
         $respon1->assertOk();
         $totalAwal = $respon1->json('kpi.penduduk.total');
@@ -45,7 +45,7 @@ class CacheDashboardTest extends TestCase
         ]);
         $simpan->assertRedirect();
 
-        // 3) Panggil API dashboard LAGI dengan filter yang SAMA PERSIS — kalau
+        // 3) Panggil API dashboard LAGI dengan filter yang SAMA PERSIS - kalau
         //    cache tidak di-flush, ini akan mengembalikan $totalAwal yang basi.
         $respon2 = $this->getJson('/api/dashboard?waktu_id='.$waktuId);
         $respon2->assertOk();
@@ -54,7 +54,7 @@ class CacheDashboardTest extends TestCase
         $this->assertSame(
             $totalAwal + 777,
             $totalSesudah,
-            'Cache dashboard TIDAK ter-flush setelah koreksi manual — angka yang tampil basi.'
+            'Cache dashboard TIDAK ter-flush setelah koreksi manual - angka yang tampil basi.'
         );
 
         // Bersihkan: kembalikan nilai semula supaya test lain / data riil tidak berubah permanen.

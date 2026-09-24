@@ -2,7 +2,7 @@
     // ── Semua halaman ber-grid (Demografi/Sosial/Mobilitas/Dashboard Publik) ──
     // kini merender kontennya LANGSUNG di server (Blade raw-echo), BUKAN
     // lewat x-html/x-data Alpine. Dulu ada `dashboardGridApp()` sebagai
-    // shell Alpine tipis buat itu (dan sebelumnya lagi, mesin AJAX penuh) —
+    // shell Alpine tipis buat itu (dan sebelumnya lagi, mesin AJAX penuh) -
     // keduanya DIHAPUS 2026-09-11 karena `x-html` menyuntikkan bagian yang
     // berisi widget ber-x-data ASYNC (mis. "Perbandingan Antar Periode")
     // TERBUKTI membuat state widget itu RANDOM RESET setiap kali properti
@@ -10,12 +10,12 @@
     // SINKRON di dalam effect x-html itu sendiri, sehingga setiap pembacaan
     // properti reaktif SELAMA inisialisasi widget (mis. `init()`/`muat()`
     // sebelum `await` pertama) salah tertaut sebagai dependensi effect
-    // x-html tsb — akibatnya widget itu (dan seluruh `.seksi-grid`) DIBANGUN
+    // x-html tsb - akibatnya widget itu (dan seluruh `.seksi-grid`) DIBANGUN
     // ULANG DARI STRING STATIS ASLINYA setiap kali widget itu sendiri
     // "berubah", menghapus interaksi pengguna (kelihatan seolah dropdown
     // "tidak berpengaruh"). Merender langsung sebagai HTML biasa (bagian dari
     // muatan HALAMAN AWAL, bukan disuntikkan lewat efek reaktif belakangan)
-    // menghindari seluruh kelas bug ini — lihat resources/views/dashboard-
+    // menghindari seluruh kelas bug ini - lihat resources/views/dashboard-
     // publik/index.blade.php untuk pemanggilan window.gambarSemuaChartDaduk()
     // versi halaman itu.
 
@@ -56,7 +56,7 @@
 
                 // ── Donut L/P (Jenis Kelamin, Anak, Lansia, Kepala Keluarga) ──
                 // Warna dicocokkan lewat kata "perempuan"/"laki" DI MANA SAJA di
-                // label (mis. "Kepala Keluarga Perempuan"), bukan sama-persis —
+                // label (mis. "Kepala Keluarga Perempuan"), bukan sama-persis -
                 // kalau tetap tak ketemu, jatuh ke urutan [biru, merah muda].
                 function warnaLP(l, i) {
                     if (/perempuan|wanita/i.test(l)) return W.perempuan;
@@ -286,20 +286,20 @@
                 return {
                     loading: true,
                     ada: true,
-                    // `fmt` WAJIB jadi properti data (bukan cuma const di closure) —
+                    // `fmt` WAJIB jadi properti data (bukan cuma const di closure) -
                     // template pakai `x-text="fmt(...)"` langsung (di kartu total &
                     // tabel rincian), dan Alpine cuma bisa mengakses PROPERTI objek
                     // data ini saat mengevaluasi expression di HTML, bukan variabel
                     // closure JS biasa. Tanpa ini seluruh `fmt(...)` di template
-                    // gagal senyap ("fmt is not defined") — itulah sebab kartu total,
+                    // gagal senyap ("fmt is not defined") - itulah sebab kartu total,
                     // tabel rincian, dan filter "Cari kategori" semua tampak tidak
                     // berfungsi (nilainya gagal dicetak, bukan filternya yang rusak).
                     fmt,
-                    // Default "Jenis Kelamin" — jumlahnya (L+P) = jumlah penduduk,
+                    // Default "Jenis Kelamin" - jumlahnya (L+P) = jumlah penduduk,
                     // indikator yang paling relevan ditampilkan pertama kali.
                     kategori: 'jenis_kelamin',
                     // Default: data yang PALING BARU DIUPLOAD (waktuId2) vs
-                    // sebelumnya (waktuId1) — lihat DimWaktu::duaTerbaruDiupload()
+                    // sebelumnya (waktuId1) - lihat DimWaktu::duaTerbaruDiupload()
                     // di DashboardPublikController. BUKAN sekadar tahun/semester
                     // terbesar, karena urutan upload bisa beda dari urutan periode.
                     waktuId1: cfg.w1 ?? null,
@@ -368,17 +368,17 @@
 
                     // `pilih` (dipilih lewat dropdown "Cari kategori") menyaring
                     // labels/nilai1/nilai2 SEBELUM dipakai chart maupun daftar
-                    // rincian di bawahnya — keduanya pakai array yang sama ini,
+                    // rincian di bawahnya - keduanya pakai array yang sama ini,
                     // jadi memilih kategori benar-benar menyaring chart-nya juga,
                     // bukan cuma daftar angka di bawah.
                     render() {
                         if (this.pilih === '') {
-                            // .slice() — array BARU, bukan referensi yang sama dengan
+                            // .slice() - array BARU, bukan referensi yang sama dengan
                             // labelsAsli/nilai*Asli. Chart.js akan diberi array ini
                             // langsung (chart.data.labels = this.labels); kalau ini
                             // referensi YANG SAMA dengan array reaktif Alpine, Chart.js
                             // menambahkan properti metadata internalnya ke array yang
-                            // SAMA yang juga dilacak Alpine — sumber lain risiko
+                            // SAMA yang juga dilacak Alpine - sumber lain risiko
                             // "Maximum call stack" selain masalah chart-di-reaktif di
                             // bawah. Salinan independen menghindarinya sama sekali.
                             this.labels = this.labelsAsli.slice();
@@ -394,7 +394,7 @@
                         const canvas = document.getElementById('chart-perbandingan');
                         if (!canvas) return;
 
-                        // Hancurkan & buat ulang chart dari nol tiap render() —
+                        // Hancurkan & buat ulang chart dari nol tiap render() -
                         // BUKAN cuma ganti chart.data lalu update(). Saat ganti
                         // indikator, jumlah kategori bisa melompat drastis (mis.
                         // Jenis Kelamin 2 kategori → Pekerjaan 11 kategori), dan
@@ -409,19 +409,19 @@
                         // (`canvas._chartInstance`) seperti sebelumnya. Kalau
                         // `new Chart(...)` gagal di tengah jalan (exception apa
                         // pun), Chart.js SUDAH mendaftarkan kanvas itu ke
-                        // registrinya sendiri SEBELUM konstruktor selesai —
+                        // registrinya sendiri SEBELUM konstruktor selesai -
                         // sedangkan properti kustom kita TIDAK PERNAH ke-set
                         // (baris assignment tidak tercapai). Akibatnya kanvas
                         // "nyangkut": Chart.js menolak semua percobaan
                         // berikutnya ("Canvas is already in use ... must be
                         // destroyed") padahal `canvas._chartInstance` kita
-                        // masih null — inilah sebab tersangka bug "ganti
+                        // masih null - inilah sebab tersangka bug "ganti
                         // indikator, chart-nya diam tidak berubah" (macet di
                         // gambar TERAKHIR yang berhasil, lalu semua switch
                         // berikutnya gagal senyap tanpa pernah pulih sampai
                         // halaman dimuat ulang). `Chart.getChart()` SELALU
                         // akurat karena itu sumber kebenaran Chart.js sendiri
-                        // — sama pola dengan `hancurkanJikaAda()` di atas.
+                        // - sama pola dengan `hancurkanJikaAda()` di atas.
                         const lama = window.Chart.getChart(canvas);
                         if (lama) lama.destroy();
 
@@ -512,7 +512,7 @@
                             });
                         } catch (e) {
                             // Jangan biarkan exception di sini diam-diam
-                            // "membekukan" chart selamanya — tercatat di
+                            // "membekukan" chart selamanya - tercatat di
                             // console supaya kalau muncul lagi gejalanya
                             // langsung terlihat, bukan cuma "tidak berubah".
                             console.error('Gagal menggambar chart perbandingan', e);

@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Cache;
  * memperbarui semua grafik dalam satu fetch tanpa reload halaman.
  *
  * Filter: kecamatan, kelurahan, dan periode (waktu_id). Tanpa waktu_id,
- * jatuh ke semester terbaru — angka penduduk/KK/KTP dkk adalah STOK, jadi
+ * jatuh ke semester terbaru - angka penduduk/KK/KTP dkk adalah STOK, jadi
  * "Semua Periode" tidak berarti apa-apa di sini (beda dari Mobilitas yang
  * angkanya arus).
  */
@@ -29,12 +29,12 @@ class DashboardDataController extends Controller
     /**
      * Beberapa indikator yang diminta layout (piramida umur per L/P, usia
      * wajib KTP per L/P, hubungan keluarga, lansia per L/P, anak per L/P)
-     * TIDAK ada di skema data saat ini — importer DKB hanya menyimpan kolom
+     * TIDAK ada di skema data saat ini - importer DKB hanya menyimpan kolom
      * TOTAL untuk KelompokUmur (offset 2), bukan L dan P terpisah, dan sheet
      * "hubungan dalam keluarga" tidak pernah dipetakan sama sekali.
      *
      * Untuk indikator yang punya total riil tapi tidak punya rincian L/P,
-     * rincian itu DITAKSIR memakai rasio L/P kota (atau wilayah terpilih) —
+     * rincian itu DITAKSIR memakai rasio L/P kota (atau wilayah terpilih) -
      * ditandai "estimasi" di response supaya front-end bisa memberi label
      * yang jujur. Untuk yang totalnya juga tidak ada sama sekali (hubungan
      * keluarga), responsnya `null` dan front-end menampilkan pesan
@@ -74,7 +74,7 @@ class DashboardDataController extends Controller
         }
 
         // Query dashboard yang berat (KPI, umur, sosial, status, kelompok,
-        // dokumen, tabel) di-cache per kombinasi filter — lihat
+        // dokumen, tabel) di-cache per kombinasi filter - lihat
         // DashboardCacheService untuk skema invalidasinya (versi cache
         // dinaikkan begitu import berhasil, bukan menghapus key satu-satu).
         $cacheKey = $cache->key('api-dashboard', [$kecamatan, $kelurahanId, $waktuId]);
@@ -90,7 +90,7 @@ class DashboardDataController extends Controller
         return response()->json($payload);
     }
 
-    /** Merakit seluruh payload dashboard — dipisah dari __invoke() supaya gampang dibungkus Cache::remember(). */
+    /** Merakit seluruh payload dashboard - dipisah dari __invoke() supaya gampang dibungkus Cache::remember(). */
     private function rakitPayload(int $waktuId, ?int $kelurahanId, ?string $kecamatan, ?DimWilayah $kelurahanTerpilih, DimWaktu $latestWaktu): array
     {
         $genderKota = $this->aggr('jenis_kelamin', $waktuId, null, null);
@@ -98,7 +98,7 @@ class DashboardDataController extends Controller
         $prKota     = (int) $genderKota->get('Perempuan', 0);
         // Total kota dihitung ulang dari $genderKota (bukan menerima parameter
         // dari __invoke()) supaya rakitPayload() tetap satu fungsi yang berdiri
-        // sendiri lengkap dengan seluruh query beratnya — cocok dibungkus
+        // sendiri lengkap dengan seluruh query beratnya - cocok dibungkus
         // Cache::remember() tanpa harus mengangkut variabel dari luar closure.
         $totalPendudukKota = $lakiKota + $prKota;
         $rasioKota  = $totalPendudukKota > 0 ? $lakiKota / $totalPendudukKota : 0.5;
@@ -163,7 +163,7 @@ class DashboardDataController extends Controller
                     'laki'      => collect(self::AGE_ORDER)->map(fn ($l) => round(($ageData->get($l, 0)) * $rasioLokal))->values(),
                     'perempuan' => collect(self::AGE_ORDER)->map(fn ($l) => round(($ageData->get($l, 0)) * (1 - $rasioLokal)))->values(),
                     'estimasi'  => true,
-                    'catatan'   => 'Rincian Laki-laki/Perempuan per kelompok umur belum diunggah dari DKB — nilai di sini ditaksir dari rasio L/P wilayah terpilih.',
+                    'catatan'   => 'Rincian Laki-laki/Perempuan per kelompok umur belum diunggah dari DKB - nilai di sini ditaksir dari rasio L/P wilayah terpilih.',
                 ],
                 'produktif' => $this->keSeri($produktifData),
                 'wajib_ktp_umur' => [
@@ -171,7 +171,7 @@ class DashboardDataController extends Controller
                     'laki'      => $wajibKtpUmurData->map(fn ($v) => round($v * $rasioLokal))->values(),
                     'perempuan' => $wajibKtpUmurData->map(fn ($v) => round($v * (1 - $rasioLokal)))->values(),
                     'estimasi'  => true,
-                    'catatan'   => 'DKB tidak merinci status wajib-KTP per kelompok umur — grafik ini menaksir dari populasi usia ≥15 tahun (bukan angka wajib KTP sesungguhnya per kelompok).',
+                    'catatan'   => 'DKB tidak merinci status wajib-KTP per kelompok umur - grafik ini menaksir dari populasi usia ≥15 tahun (bukan angka wajib KTP sesungguhnya per kelompok).',
                 ],
             ],
 
@@ -183,7 +183,7 @@ class DashboardDataController extends Controller
 
             'status' => [
                 'perkawinan' => $this->keSeri($this->aggr('status_kawin', $waktuId, $kelurahanId, $kecamatan)),
-                'hubungan_keluarga' => null, // tidak pernah dipetakan importer — lihat catatan kelas.
+                'hubungan_keluarga' => null, // tidak pernah dipetakan importer - lihat catatan kelas.
                 'golongan_darah' => $this->keSeri($this->aggr('golongan_darah', $waktuId, $kelurahanId, $kecamatan)),
             ],
 
@@ -200,11 +200,11 @@ class DashboardDataController extends Controller
                 'kia'        => $this->perKelurahan('kepemilikan_kia', 'Belum Memiliki KIA', $waktuId, $kelurahanId, $kecamatan),
             ],
 
-            // Tren se-Kota lintas SELURUH periode — SENGAJA tidak ikut filter
+            // Tren se-Kota lintas SELURUH periode - SENGAJA tidak ikut filter
             // kecamatan/kelurahan (tren kota, sama pola dengan Tren Mobilitas).
             'tren' => $this->trenPenduduk(),
 
-            // Dipakai tab "Data Penduduk" — rincian per kelurahan mengikuti
+            // Dipakai tab "Data Penduduk" - rincian per kelurahan mengikuti
             // filter kecamatan/kelurahan yang sedang aktif (beda dari peta.*
             // yang selalu seluruh kota).
             'tabel' => $this->tabelKelurahan($waktuId, $kelurahanId, $kecamatan),
@@ -261,7 +261,7 @@ class DashboardDataController extends Controller
         ];
     }
 
-    /** Total penduduk per kecamatan — SELALU seluruh kota (tidak ikut filter) agar gradasi warna peta tetap sebanding. */
+    /** Total penduduk per kecamatan - SELALU seluruh kota (tidak ikut filter) agar gradasi warna peta tetap sebanding. */
     private function pendudukPerKecamatan(int $waktuId): array
     {
         $pendudukKatIds = DimKategori::where('jenis_indikator', 'jenis_kelamin')->pluck('id');
@@ -274,7 +274,7 @@ class DashboardDataController extends Controller
             ->toArray();
     }
 
-    /** Total + posisi ilustratif per kelurahan — SELALU seluruh kota (tidak ikut filter). */
+    /** Total + posisi ilustratif per kelurahan - SELALU seluruh kota (tidak ikut filter). */
     private function pendudukPerKelurahan(int $waktuId): array
     {
         $pendudukKatIds = DimKategori::where('jenis_indikator', 'jenis_kelamin')->pluck('id');
@@ -298,7 +298,7 @@ class DashboardDataController extends Controller
 
     /**
      * Tidak ada batas GeoJSON per kelurahan (baru tersedia di tingkat
-     * kecamatan — lihat public/geojson/cimahi.json), jadi posisi tiap
+     * kecamatan - lihat public/geojson/cimahi.json), jadi posisi tiap
      * kelurahan ditaksir: pusat kecamatannya + jarak kecil melingkar
      * berdasarkan urutan id. ILUSTRATIF, bukan koordinat asli.
      *
@@ -331,7 +331,7 @@ class DashboardDataController extends Controller
         return $posisi;
     }
 
-    /** Rincian penduduk/KK/wajib-KTP per kelurahan — dipakai tab "Data Penduduk". */
+    /** Rincian penduduk/KK/wajib-KTP per kelurahan - dipakai tab "Data Penduduk". */
     private function tabelKelurahan(int $waktuId, ?int $wilayahId, ?string $kecamatan): array
     {
         $lakiId = DimKategori::where('jenis_indikator', 'jenis_kelamin')->where('label', 'Laki-laki')->value('id');
@@ -365,7 +365,7 @@ class DashboardDataController extends Controller
     /**
      * Tren Jumlah Penduduk & Kepadatan Penduduk se-Kota lintas seluruh periode
      * di dim_waktu. Kepadatan = total penduduk / total luas seluruh kelurahan
-     * (luas kota dianggap tetap antar periode — DKB tidak mencatat luas per
+     * (luas kota dianggap tetap antar periode - DKB tidak mencatat luas per
      * periode). Front-end menampilkan line kalau >1 periode, bar kalau cuma 1.
      */
     private function trenPenduduk(): array
@@ -386,7 +386,7 @@ class DashboardDataController extends Controller
         ];
     }
 
-    /** Breakdown satu label kategori, per kelurahan — dipakai Bagian 10 (dokumen). */
+    /** Breakdown satu label kategori, per kelurahan - dipakai Bagian 10 (dokumen). */
     private function perKelurahan(string $jenis, string $label, int $waktuId, ?int $wilayahId, ?string $kecamatan): array
     {
         $rows = DataAgregat::query()

@@ -9,12 +9,12 @@ use Tests\TestCase;
 
 /**
  * Backup manual benar-benar menjalankan mysqldump dan menghasilkan arsip .zip
- * nyata (bukan sekadar redirect "sukses" tanpa isi) — dan riwayatnya tersimpan
+ * nyata (bukan sekadar redirect "sukses" tanpa isi) - dan riwayatnya tersimpan
  * dengan status & ukuran yang benar (bug lama: keduanya selalu kosong karena
  * mismatch $fillable, lihat migrasi add_status_catatan_to_backups_table).
  *
  * CATATAN: test ini betul-betul memanggil `backup:run` terhadap database
- * pengembangan (bukan mock) — disengaja, supaya kegagalan mysqldump/konfigurasi
+ * pengembangan (bukan mock) - disengaja, supaya kegagalan mysqldump/konfigurasi
  * asli ketahuan di sini. Arsip & baris yang dibuat dibersihkan di tearDown()
  * supaya aman dijalankan berulang tanpa menumpuk sampah di storage backup.
  */
@@ -41,7 +41,7 @@ class CekBackupManualTest extends TestCase
 
         fwrite(STDERR, "\n  backup terakhir: status={$terakhir->status} file={$terakhir->nama_file} ukuran=".number_format($terakhir->ukuran_bytes ?? 0));
 
-        $this->assertSame('sukses', $terakhir->status, 'Backup gagal — cek log/mysqldump.');
+        $this->assertSame('sukses', $terakhir->status, 'Backup gagal - cek log/mysqldump.');
         $this->assertGreaterThan(0, $terakhir->ukuran_bytes ?? 0, 'Arsip backup kosong (0 byte).');
     }
 

@@ -30,7 +30,7 @@ class AuditLogService
      * PENTING: kolom asli tabel audit_logs adalah subjek_tipe/subjek_id/
      * perubahan (lihat migrasi create_audit_logs_table), BUKAN tabel/
      * data_lama/data_baru. Versi lama method ini menulis ke nama kolom yang
-     * salah — Eloquent membuang atribut yang tidak ada di $fillable secara
+     * salah - Eloquent membuang atribut yang tidak ada di $fillable secara
      * DIAM-DIAM (tanpa error), jadi setiap entri audit sejak rebuild
      * tersimpan TANPA detail perubahan sama sekali. Signature publik method
      * ini SENGAJA dipertahankan sama (dipanggil dari banyak controller)

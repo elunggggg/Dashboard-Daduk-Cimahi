@@ -7,7 +7,7 @@ use Tests\TestCase;
 
 /**
  * Mobilitas kini ikut mesin grid terpadu (DashboardHalaman) bersama
- * Dashboard/Demografi/Sosial — filter periode/wilayah tanpa reload, respons
+ * Dashboard/Demografi/Sosial - filter periode/wilayah tanpa reload, respons
  * JSON berstruktur sama (konten_html + charts). Angka JSON harus sama dengan
  * kunjungan HTML pertama untuk filter yang sama.
  */

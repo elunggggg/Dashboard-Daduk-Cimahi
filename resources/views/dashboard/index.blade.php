@@ -40,7 +40,7 @@
         {{-- ── Menu fitur ──
              `$warnaKelas` WAJIB ditulis literal (bukan string dibangun dinamis
              "bg-{$warna}-50") supaya class-nya kedeteksi content scanner Tailwind
-             saat build — kelas yang dirakit dari variabel PHP murni tidak akan
+             saat build - kelas yang dirakit dari variabel PHP murni tidak akan
              pernah muncul di CSS hasil build. ── --}}
         @php
             $warnaKelas = [

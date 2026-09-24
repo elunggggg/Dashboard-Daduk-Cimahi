@@ -23,14 +23,14 @@ class DashboardPublikController extends Controller
 
     /**
      * Dashboard Publik 2026-08-20 (v2): hanya menampilkan KPI kota (Wajib KTP, Jumlah
-     * Penduduk, Jumlah Kepala Keluarga) — bukan lagi satu halaman terpadu
+     * Penduduk, Jumlah Kepala Keluarga) - bukan lagi satu halaman terpadu
      * dengan filter wilayah/peta/seluruh grafik (versi 2026-08-15). Di bawah
      * KPI ada box "Perbandingan": pilih kategori + periode, tampilkan satu
      * bar chart rincian label kategori itu (lihat Api\KategoriPublikController).
      * Drill-down per wilayah/periode/kategori lengkap tetap ada di modul
      * masing-masing (/demografi, /sosial, dst).
      *
-     * Ekspor Laporan (2026-08-25) juga digabung ke sini — dulu halaman /ekspor
+     * Ekspor Laporan (2026-08-25) juga digabung ke sini - dulu halaman /ekspor
      * terpisah yang hanya bisa diakses Petugas, sekarang siapa pun (Petugas
      * atau Publik tanpa login) bisa mengekspor Excel/PDF dari halaman ini.
      */
@@ -39,13 +39,13 @@ class DashboardPublikController extends Controller
         $pengaturan = PengaturanTampilan::current();
 
         // Default box "Perbandingan": data yang PALING BARU DIUPLOAD vs
-        // sebelumnya (bukan sekadar tahun/semester terbesar) — lihat
+        // sebelumnya (bukan sekadar tahun/semester terbesar) - lihat
         // DimWaktu::duaTerbaruDiupload().
         $duaTerbaru      = DimWaktu::duaTerbaruDiupload();
         $defaultWaktuId1 = $duaTerbaru->get(1)?->id ?? $duaTerbaru->get(0)?->id;
         $defaultWaktuId2 = $duaTerbaru->get(0)?->id;
 
-        // Zona "Bagian Dashboard" — bagian modul apa pun yang dipindah Petugas
+        // Zona "Bagian Dashboard" - bagian modul apa pun yang dipindah Petugas
         // ke halaman "dashboard". Se-Kota, periode terbaru (tanpa filter di sini).
         $grid = $this->halaman->susun('dashboard', $request);
 
@@ -93,7 +93,7 @@ class DashboardPublikController extends Controller
 
         return $semua
             // Sembunyikan varian rincian jenis kelamin ({jenis}_l / {jenis}_p)
-            // bila indikator induknya ada — ekspor induknya kini otomatis
+            // bila indikator induknya ada - ekspor induknya kini otomatis
             // memuat kolom Laki-laki & Perempuan (lihat DataAgregatExport).
             ->reject(fn (string $j) => (str_ends_with($j, '_l') || str_ends_with($j, '_p'))
                 && $semua->contains(substr($j, 0, -2)))

@@ -2,7 +2,7 @@
     Tabel standar buku profil: No | Kecamatan | Kelurahan | kolom... | (Jumlah) | baris KOTA CIMAHI.
     $data: array wilayah_id => [label => nilai] (hasil ProfilKependudukanController::perWilayah()).
     $kolom: daftar label yang ditampilkan, berurutan.
-    $totalKolom: true untuk menambah kolom "Jumlah" (SUM antar $kolom) — hanya masuk akal
+    $totalKolom: true untuk menambah kolom "Jumlah" (SUM antar $kolom) - hanya masuk akal
                  untuk tabel jenis HITUNGAN (L/P/dst), bukan tabel RASIO/MEDIAN.
 --}}
 @props(['wilayahList', 'data', 'kolom', 'totalKolom' => false, 'satuan' => null])
@@ -32,7 +32,7 @@
                         $v = $nilai[$k] ?? null;
                         if ($v !== null) { $totalPerKolom[$k] += $v; $baris += $v; }
                     @endphp
-                    <td class="num">{{ $v !== null ? number_format($v, 0, ',', '.') : '—' }}</td>
+                    <td class="num">{{ $v !== null ? number_format($v, 0, ',', '.') : '-' }}</td>
                 @endforeach
                 @if($totalKolom)
                     @php $grandTotal += $baris; @endphp

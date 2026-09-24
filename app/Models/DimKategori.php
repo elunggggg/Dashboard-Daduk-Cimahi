@@ -16,7 +16,7 @@ class DimKategori extends Model
     protected $casts = ['aktif' => 'boolean'];
 
     /**
-     * Versi terbaca dari `jenis_indikator` untuk ditampilkan ke Petugas —
+     * Versi terbaca dari `jenis_indikator` untuk ditampilkan ke Petugas -
      * kode `ak_pendidikan_bekerja` jadi "Ak Pendidikan Bekerja". Kodenya
      * sendiri tetap dipakai sebagai kunci pengelompokan di seluruh query.
      */
@@ -30,7 +30,7 @@ class DimKategori extends Model
         return $this->hasMany(DataAgregat::class, 'kategori_id');
     }
 
-    /** Dipakai seluruh query dashboard publik — indikator nonaktif tidak boleh tampil. */
+    /** Dipakai seluruh query dashboard publik - indikator nonaktif tidak boleh tampil. */
     public function scopeAktif(Builder $query): Builder
     {
         return $query->where('aktif', true);

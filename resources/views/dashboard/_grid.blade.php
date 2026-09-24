@@ -1,6 +1,6 @@
 {{-- Wadah tunggal semua bagian Demografi + Sosial + Mobilitas. Ketiga partial
      dirender di sini; masing-masing <x-seksi> memutuskan sendiri apakah ia
-     tampil pada halaman yang sedang dibuka ($halamanAktif) — jadi bagian bisa
+     tampil pada halaman yang sedang dibuka ($halamanAktif) - jadi bagian bisa
      "pindah" antar halaman (Dashboard / Demografi / Sosial / Mobilitas) hanya
      dengan mengubah kolom `halaman` di DB.
 

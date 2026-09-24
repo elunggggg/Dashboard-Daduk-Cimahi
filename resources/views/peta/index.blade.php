@@ -14,7 +14,7 @@
             </div>
             <h1 class="text-2xl font-extrabold tracking-tight mb-1">Peta Wilayah</h1>
             <p class="text-brand-200 text-sm">
-                Distribusi penduduk per kelurahan — Periode: {{ $latestWaktu?->label ?? 'belum ada data' }}
+                Distribusi penduduk per kelurahan - Periode: {{ $latestWaktu?->label ?? 'belum ada data' }}
             </p>
         </div>
     </div>
@@ -112,7 +112,7 @@
                 <div id="leaflet-map" class="w-full h-[420px] sm:h-[520px]"></div>
             </div>
 
-            {{-- Stats panel (1/3) — HTML dirender server. --}}
+            {{-- Stats panel (1/3) - HTML dirender server. --}}
             <div class="space-y-4">
                 <div>
                     @include('peta._stats', [
@@ -140,7 +140,7 @@
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
         <script>
         // Peta Leaflet (GeoJSON, choropleth) dibangun sekali saat halaman dimuat.
-        // Filter kecamatan/kelurahan kini FORM GET biasa (muat ulang halaman) —
+        // Filter kecamatan/kelurahan kini FORM GET biasa (muat ulang halaman) -
         // fokus peta ditentukan $kecamatan / $kelurahanTerpilih dari server.
         document.addEventListener('DOMContentLoaded', function () {
             const map = L.map('leaflet-map').setView([-6.875, 107.541], 12);
@@ -150,10 +150,10 @@
                 maxZoom: 18,
             }).addTo(map);
 
-            // Choropleth berbasis wilayah_id (kelurahan) — kunci ke id, bukan
+            // Choropleth berbasis wilayah_id (kelurahan) - kunci ke id, bukan
             // nama, supaya tidak rusak oleh ejaan berbeda antar sumber data.
             // TIDAK berubah oleh filter kecamatan/kelurahan (selalu periode
-            // terbaru, seluruh kota) — jadi aman dimuat sekali saja di sini.
+            // terbaru, seluruh kota) - jadi aman dimuat sekali saja di sini.
             const pendudukPerWilayah = @json($pendudukPerWilayah);
             const pendudukPerKecamatan = @json($kecamatanPenuh);
             let fokusKec       = @js($kecamatan);
@@ -162,7 +162,7 @@
             const maxPop = Math.max(...Object.values(pendudukPerWilayah), 1);
             const fmt    = (n) => new Intl.NumberFormat('id-ID').format(n ?? 0);
 
-            // Gradasi kontinu kuning muda (sedikit) → merah tua (banyak) —
+            // Gradasi kontinu kuning muda (sedikit) → merah tua (banyak) -
             // interpolasi RGB linear, tanpa library tambahan.
             const GRADASI_MUDA = [254, 249, 195]; // #FEF9C3
             const GRADASI_TUA  = [153, 27, 27];    // #991B1B
@@ -179,7 +179,7 @@
                 return true;
             }
 
-            // Isi peta saat DISOROT (di-hover atau lolos filter) — warna
+            // Isi peta saat DISOROT (di-hover atau lolos filter) - warna
             // choropleth-nya tetap, hanya lebih pekat, sama seperti efek hover.
             const OPASITAS_SOROT = 0.9;
 
@@ -298,7 +298,7 @@
                         );
                     },
                 });
-                // RW sengaja TIDAK auto-tampil (312 poligon bisa memenuhi peta) —
+                // RW sengaja TIDAK auto-tampil (312 poligon bisa memenuhi peta) -
                 // tersedia lewat kontrol lapisan di pojok kanan atas.
 
                 layerControl.addOverlay(lapisanKecamatan, 'Batas Kecamatan');

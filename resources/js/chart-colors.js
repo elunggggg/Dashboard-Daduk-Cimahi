@@ -1,4 +1,4 @@
-// Satu-satunya sumber warna untuk Chart.js — HARUS sinkron dengan
+// Satu-satunya sumber warna untuk Chart.js - HARUS sinkron dengan
 // config/dashboard-colors.php (dua file terpisah karena Blade/PHP dan
 // Chart.js/JS tidak bisa berbagi satu file konfigurasi langsung).
 export const WARNA = {
@@ -14,7 +14,7 @@ export const WARNA = {
     teksSekunder: '#64748B',
 };
 
-// 10 warna kategori — dipakai bergiliran (modulo panjang array) untuk chart
+// 10 warna kategori - dipakai bergiliran (modulo panjang array) untuk chart
 // dengan banyak kategori (agama, pekerjaan, pendidikan, golongan darah, dll).
 export const KATEGORI = [
     '#3B82F6', '#EC4899', '#F59E0B', '#10B981', '#8B5CF6',

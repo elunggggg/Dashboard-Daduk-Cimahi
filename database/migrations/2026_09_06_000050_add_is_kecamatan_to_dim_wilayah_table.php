@@ -7,12 +7,12 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Sama seperti is_kota (lihat migrasi 2026_09_06_000000), tapi untuk sheet
- * yang datanya per-KECAMATAN (3 baris: Cimahi Selatan/Tengah/Utara) —
+ * yang datanya per-KECAMATAN (3 baris: Cimahi Selatan/Tengah/Utara) -
  * bukan per-kelurahan (15 baris) atau se-Kota (1 baris). Dipakai pertama
  * kali untuk sheet Perkawinan_KU (Tabel 17).
  *
  * PENTING: ketiga baris ini SENGAJA tidak dikenali oleh
- * DimWilayah::kamusPencocokan() — alasan yang sama persis dengan is_kota:
+ * DimWilayah::kamusPencocokan() - alasan yang sama persis dengan is_kota:
  * nama kecamatan sering muncul sebagai baris subtotal di sheet per-kelurahan
  * dan tidak boleh ikut kebaca sebagai "kelurahan ke-16/17/18".
  */

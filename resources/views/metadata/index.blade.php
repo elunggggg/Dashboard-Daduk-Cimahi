@@ -70,10 +70,10 @@
                 <div class="text-sm text-blue-800 space-y-1">
                     <p class="font-semibold">Catatan Metodologi</p>
                     <ul class="list-disc list-inside space-y-0.5 text-blue-700">
-                        <li>Seluruh data bersifat <strong>agregat</strong> — tidak ada informasi per individu/NIK.</li>
+                        <li>Seluruh data bersifat <strong>agregat</strong> - tidak ada informasi per individu/NIK.</li>
                         <li>Periode pelaporan: per semester (S1 = Januari–Juni, S2 = Juli–Desember).</li>
                         <li>Wilayah administratif mengacu pada pembagian kecamatan dan kelurahan di Kota Cimahi.</li>
-                        <li>Kode wilayah mengikuti standar Kemendagri (placeholder — perlu verifikasi).</li>
+                        <li>Kode wilayah mengikuti standar Kemendagri (placeholder - perlu verifikasi).</li>
                     </ul>
                 </div>
             </div>

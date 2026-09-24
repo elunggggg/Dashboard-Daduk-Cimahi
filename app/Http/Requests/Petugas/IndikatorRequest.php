@@ -42,12 +42,12 @@ class IndikatorRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'jenis_indikator.alpha_dash' => 'Kelompok indikator hanya boleh berisi huruf, angka, garis bawah (_), dan strip (-) — tanpa spasi. Contoh: kepemilikan_ktp.',
+            'jenis_indikator.alpha_dash' => 'Kelompok indikator hanya boleh berisi huruf, angka, garis bawah (_), dan strip (-) - tanpa spasi. Contoh: kepemilikan_ktp.',
             'label.unique' => 'Nama kategori ini sudah ada di kelompok indikator yang sama.',
         ];
     }
 
-    /** Checkbox yang tidak dicentang tidak ikut terkirim — disetel eksplisit ke false. */
+    /** Checkbox yang tidak dicentang tidak ikut terkirim - disetel eksplisit ke false. */
     protected function prepareForValidation(): void
     {
         $this->merge(['aktif' => $this->boolean('aktif')]);

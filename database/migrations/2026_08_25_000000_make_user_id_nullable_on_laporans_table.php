@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Ekspor kini bisa dipakai Publik tanpa login (lihat DashboardPublikController),
  * jadi baris riwayat ekspor Publik tidak punya user_id. Tidak pakai
- * Blueprint::change() (butuh doctrine/dbal yang tidak terpasang) — drop FK,
+ * Blueprint::change() (butuh doctrine/dbal yang tidak terpasang) - drop FK,
  * ubah kolom lewat SQL mentah, lalu pasang ulang FK dengan nullOnDelete().
  */
 return new class extends Migration

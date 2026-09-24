@@ -37,13 +37,13 @@
             <h2 class="text-lg font-bold text-gray-900 mb-1">Gambar Latar Belakang Header</h2>
             <p class="text-sm text-gray-500 mb-6">
                 Gambar ini MENGGANTIKAN judul teks "Dashboard Statistik Kependudukan..." di bagian atas Dashboard
-                Publik. Kotak header ukurannya TETAP — gambar apa pun yang diunggah (potret/lanskap/persegi)
+                Publik. Kotak header ukurannya TETAP - gambar apa pun yang diunggah (potret/lanskap/persegi)
                 akan menyesuaikan ke ukuran kotak ini (ditampilkan utuh, tidak dipotong). Kalau dihapus, kembali
                 ke judul teks polos. Maks. 4&nbsp;MB, format JPG/PNG/WEBP.
             </p>
 
             <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50 relative h-40 mb-5 flex items-center justify-center">
-                {{-- Pratinjau: gambar baru yang dipilih (jika ada), kalau tidak gambar tersimpan saat ini —
+                {{-- Pratinjau: gambar baru yang dipilih (jika ada), kalau tidak gambar tersimpan saat ini -
                      kotak berukuran TETAP (h-40) + object-contain, supaya pratinjau ini sama persis dengan
                      tampilan sungguhan di Dashboard Publik (kotaknya tidak berubah ukuran per gambar). --}}
                 <img x-show="preview" :src="preview" x-cloak class="w-full h-full object-contain p-3">
@@ -51,7 +51,7 @@
                      class="w-full h-full object-contain p-3" @if(!$pengaturan->latar_belakang_url) x-cloak @endif>
                 <div x-show="!preview && !@js((bool) $pengaturan->latar_belakang_url)"
                      class="flex items-center justify-center text-gray-400 text-sm">
-                    <i class="bi bi-image text-2xl mr-2"></i> Belum ada gambar latar — judul teks akan tampil
+                    <i class="bi bi-image text-2xl mr-2"></i> Belum ada gambar latar - judul teks akan tampil
                 </div>
             </div>
 
@@ -75,7 +75,7 @@
             <h2 class="text-lg font-bold text-gray-900 mb-1">Logo Aplikasi</h2>
             <p class="text-sm text-gray-500 mb-6">
                 Tampil di navbar (semua halaman publik) dan di kiri masthead Dashboard Publik, menggantikan lencana
-                "DC". Logo ditampilkan APA ADANYA sesuai berkas yang diunggah — tidak dipotong dan tidak dibulatkan.
+                "DC". Logo ditampilkan APA ADANYA sesuai berkas yang diunggah - tidak dipotong dan tidak dibulatkan.
                 Disarankan gambar persegi berlatar transparan, maks. 2&nbsp;MB, format JPG/PNG/WEBP.
             </p>
 

@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 /**
  * Dashboard Petugas (2026-08-25): bukan lagi KPI+Perbandingan (itu sekarang
- * hanya di Dashboard Publik, lihat DashboardPublikController) — sekarang
+ * hanya di Dashboard Publik, lihat DashboardPublikController) - sekarang
  * jadi halaman menu/hub yang menautkan ke seluruh fitur "Halaman Petugas"
  * (lihat daftar yang sama di sidebar, components/layouts/app.blade.php).
  */

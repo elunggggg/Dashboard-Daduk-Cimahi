@@ -5,7 +5,7 @@
         <div class="alert-error mb-5">
             <p class="font-semibold mb-2 flex items-center gap-2">
                 <i class="bi bi-x-octagon-fill"></i>
-                Baris bermasalah — tidak ada data yang tersimpan
+                Baris bermasalah - tidak ada data yang tersimpan
             </p>
             <ul class="list-disc list-inside space-y-0.5 text-xs">
                 @foreach (session('import_errors') as $baris)
@@ -49,7 +49,7 @@
                     <p class="text-sm text-gray-500 mb-5">
                         Unggah berkas <strong>apa adanya</strong> dari Disdukcapil. Sistem membaca kolomnya
                         berdasarkan teks header, lalu menampilkan pratinjau sebelum apa pun disimpan.
-                        Format .xlsx atau .xls — maksimal 20 MB.
+                        Format .xlsx atau .xls - maksimal 20 MB.
                     </p>
 
                     <form method="POST" action="{{ route('petugas.import.dkb') }}" enctype="multipart/form-data"
@@ -129,7 +129,7 @@
                 <div x-show="mode === 'template'" x-cloak class="p-6">
                     <p class="text-sm text-gray-500 mb-5">
                         Jalur cadangan untuk berkas yang formatnya terlalu tidak beraturan untuk diparse
-                        otomatis — rapikan dulu di Excel mengikuti template. Format .xlsx, .xls, atau .csv —
+                        otomatis - rapikan dulu di Excel mengikuti template. Format .xlsx, .xls, atau .csv -
                         maksimal 10 MB.
                     </p>
 
@@ -157,7 +157,7 @@
                                 tombol="Ya, Proses Sekarang" pemicu="Proses Unggah" ikon="bi-upload"
                                 kelas="btn-primary">
                                 <ul class="list-disc list-inside space-y-1 text-xs text-gray-600">
-                                    <li>Bersifat <strong>semua-atau-tidak sama sekali</strong> — satu baris tidak valid
+                                    <li>Bersifat <strong>semua-atau-tidak sama sekali</strong> - satu baris tidak valid
                                         membuat seluruh berkas ditolak.</li>
                                     <li>Baris yang cocok wilayah + periode + kategori akan <strong>menimpa</strong>
                                         nilai lama.</li>
@@ -226,7 +226,7 @@
                                     <td class="text-gray-500 text-xs">
                                         {{ $r->mode === \App\Models\ImportExcel::MODE_DKB ? 'DKB Mentah' : 'Template' }}
                                     </td>
-                                    <td class="text-gray-500">{{ $r->user->name ?? '—' }}</td>
+                                    <td class="text-gray-500">{{ $r->user->name ?? '-' }}</td>
                                     <td class="text-right tabular-nums">
                                         @if ($r->data_dihapus_pada)
                                             {{-- Angkanya dicoret, bukan dihapus: jumlah itu tetap
@@ -282,7 +282,7 @@
                                                 dihapus {{ $r->data_dihapus_pada->translatedFormat('d M Y H:i') }}
                                             </span>
                                             <span class="block text-[11px] text-gray-400">
-                                                oleh {{ $r->penghapus->name ?? '—' }}
+                                                oleh {{ $r->penghapus->name ?? '-' }}
                                                 @if ($r->jumlah_baris_dihapus)
                                                     · {{ number_format($r->jumlah_baris_dihapus, 0, ',', '.') }} baris
                                                 @endif
@@ -339,7 +339,7 @@
                                                         dulu
                                                         <strong>menimpa</strong> nilai yang sudah ada. Menghapus tidak
                                                         mengembalikan
-                                                        nilai lama itu — nilainya hanya tercatat di audit log.
+                                                        nilai lama itu - nilainya hanya tercatat di audit log.
                                                     </p>
                                                 @endif
 
@@ -375,24 +375,24 @@
             <div class="card p-4">
                 <h3 class="text-sm font-bold text-gray-900 mb-2">Cara Kerja Mode DKB</h3>
                 <ol class="text-xs text-gray-600 space-y-1.5 list-decimal list-inside">
-                    <li>Kolom dicari lewat <strong>teks header</strong>, bukan posisi — kolom boleh bergeser.</li>
+                    <li>Kolom dicari lewat <strong>teks header</strong>, bukan posisi - kolom boleh bergeser.</li>
                     <li>Baris dicocokkan lewat <strong>nama kelurahan</strong> beserta aliasnya.</li>
                     <li>Baris subtotal, total kota, dan persentase otomatis terlewati.</li>
                     <li>Pembacaan berhenti setelah 15 kelurahan, agar tabel pivot kedua tidak ikut terbaca.</li>
-                    <li>Semua disimpan dalam satu transaksi — gagal di tengah berarti dibatalkan penuh.</li>
+                    <li>Semua disimpan dalam satu transaksi - gagal di tengah berarti dibatalkan penuh.</li>
                 </ol>
             </div>
 
             <div class="card p-4">
                 <h3 class="text-sm font-bold text-gray-900 mb-2">Format Kolom Template</h3>
                 <ol class="text-xs text-gray-600 space-y-1 list-decimal list-inside">
-                    <li><code class="font-mono bg-gray-100 px-1 rounded">kode_kemendagri</code> — mis. 32.77.01.1001
+                    <li><code class="font-mono bg-gray-100 px-1 rounded">kode_kemendagri</code> - mis. 32.77.01.1001
                     </li>
-                    <li><code class="font-mono bg-gray-100 px-1 rounded">tahun</code> — mis. 2025</li>
-                    <li><code class="font-mono bg-gray-100 px-1 rounded">semester</code> — 1 atau 2</li>
+                    <li><code class="font-mono bg-gray-100 px-1 rounded">tahun</code> - mis. 2025</li>
+                    <li><code class="font-mono bg-gray-100 px-1 rounded">semester</code> - 1 atau 2</li>
                     <li><code class="font-mono bg-gray-100 px-1 rounded">jenis_indikator</code></li>
                     <li><code class="font-mono bg-gray-100 px-1 rounded">label</code></li>
-                    <li><code class="font-mono bg-gray-100 px-1 rounded">jumlah</code> — bilangan bulat ≥ 0</li>
+                    <li><code class="font-mono bg-gray-100 px-1 rounded">jumlah</code> - bilangan bulat ≥ 0</li>
                 </ol>
             </div>
 

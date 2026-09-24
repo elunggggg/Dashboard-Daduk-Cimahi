@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Profil Kependudukan Kota Cimahi — {{ $waktu->label }}</title>
+    <title>Profil Kependudukan Kota Cimahi - {{ $waktu->label }}</title>
     <style>
         @page { margin: 20mm 15mm 18mm 15mm; }
         body  { font-family: DejaVu Sans, sans-serif; font-size: 9px; color: #1f2937; }
@@ -43,7 +43,7 @@
     <div class="pagebreak"></div>
 
     {{-- ── BAB I: Pendahuluan ── --}}
-    <h2>BAB I — PENDAHULUAN</h2>
+    <h2>BAB I - PENDAHULUAN</h2>
     <p>
         Buku Profil Kependudukan Kota Cimahi ini disusun berdasarkan data agregat kependudukan
         yang tercatat dalam Sistem DADUK Cimahi untuk periode <strong>{{ $waktu->label }}</strong>.
@@ -55,13 +55,13 @@
         Catatan kejujuran data: laporan ini HANYA memuat periode yang benar-benar sudah diunggah
         ke sistem ({{ \App\Models\DimWaktu::orderBy('tahun')->orderBy('semester')->pluck('label')->implode(', ') }}).
         Tabel yang memerlukan data tren multi-tahun (2022-2024) atau indikator yang belum
-        dihitung sistem (SMAM) ditandai "Data tidak tersedia" — bukan dikosongkan diam-diam.
+        dihitung sistem (SMAM) ditandai "Data tidak tersedia" - bukan dikosongkan diam-diam.
     </p>
 
     <div class="pagebreak"></div>
 
     {{-- ── BAB II: Gambaran Umum Wilayah ── --}}
-    <h2>BAB II — GAMBARAN UMUM WILAYAH</h2>
+    <h2>BAB II - GAMBARAN UMUM WILAYAH</h2>
     <p>
         Kota Cimahi terdiri dari 3 kecamatan dan 15 kelurahan. Tabel berikut menyajikan luas
         wilayah masing-masing kelurahan sebagaimana tercatat dalam data agregat kependudukan.
@@ -71,7 +71,7 @@
     <div class="pagebreak"></div>
 
     {{-- ══════════════════════════════════════════════════════════ --}}
-    <h2>BAB III — GAMBARAN UMUM KEPENDUDUKAN</h2>
+    <h2>BAB III - GAMBARAN UMUM KEPENDUDUKAN</h2>
 
     <h3>3.1 Jumlah Penduduk Menurut Wilayah dan Jenis Kelamin</h3>
     <table class="kpi-row"><tr>
@@ -86,7 +86,7 @@
 
     <h3>3.3 Laju Pertumbuhan Penduduk (LPP)</h3>
     @if(collect($lpp)->isEmpty())
-        <p class="kosong">Data tidak tersedia — LPP memerlukan data penduduk periode sebelumnya (S2 tahun lalu) yang tidak diunggah ke sistem ini.</p>
+        <p class="kosong">Data tidak tersedia - LPP memerlukan data penduduk periode sebelumnya (S2 tahun lalu) yang tidak diunggah ke sistem ini.</p>
     @else
         <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$lpp" :kolom="['Laju Pertumbuhan Penduduk (%)']" satuan="%" />
     @endif
@@ -95,7 +95,7 @@
 
     <h3>3.4 Piramida Penduduk (Estimasi)</h3>
     <p class="ket">
-        KelompokUmur tersimpan sebagai total (L+P), bukan per jenis kelamin — piramida berikut
+        KelompokUmur tersimpan sebagai total (L+P), bukan per jenis kelamin - piramida berikut
         adalah ESTIMASI dengan memecah setiap kelompok umur memakai rasio jenis kelamin kota
         secara keseluruhan, BUKAN data mentah per kelompok umur per jenis kelamin.
     </p>
@@ -129,7 +129,7 @@
 
     <h3>3.6 Kelompok Usia Muda, Produktif, Usia Tua &amp; Rasio Ketergantungan</h3>
     <table class="kpi-row"><tr>
-        <td><span class="angka">{{ $dependencyRatio !== null ? number_format($dependencyRatio,1,',','.').'%' : '—' }}</span><span class="label">Rasio Ketergantungan Kota</span></td>
+        <td><span class="angka">{{ $dependencyRatio !== null ? number_format($dependencyRatio,1,',','.').'%' : '-' }}</span><span class="label">Rasio Ketergantungan Kota</span></td>
     </tr></table>
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$ketergantungan"
         :kolom="['Usia Muda (0-14 Tahun)','Usia Produktif (15-64 Tahun)','Usia Tua (65+ Tahun)']" satuan="jiwa" />
@@ -145,18 +145,18 @@
 
     <h3>3.9 Rata-Rata Umur Kawin Pertama (SMAM)</h3>
     <p class="kosong">
-        Data tidak tersedia — SMAM dihitung dengan metode Hajnal dari proporsi belum-kawin per
+        Data tidak tersedia - SMAM dihitung dengan metode Hajnal dari proporsi belum-kawin per
         kelompok umur. Sumber sheet-nya (StatPerkawinanKUfix) berformat pivot yang tidak
         konsisten sehingga belum dihitung sistem ini demi menghindari angka yang berisiko keliru.
     </p>
 
-    <h3>3.10 Kelahiran — Angka Kelahiran Kasar (CBR) &amp; Angka Kelahiran Umum (GFR)</h3>
+    <h3>3.10 Kelahiran - Angka Kelahiran Kasar (CBR) &amp; Angka Kelahiran Umum (GFR)</h3>
     <table class="kpi-row"><tr>
-        <td><span class="angka">{{ $cbr !== null ? number_format($cbr,2,',','.') : '—' }}</span><span class="label">CBR (per 1.000 penduduk)</span></td>
-        <td><span class="angka">{{ $gfr !== null ? number_format($gfr,2,',','.') : '—' }}</span><span class="label">GFR (per 1.000 perempuan 15-49 th)</span></td>
+        <td><span class="angka">{{ $cbr !== null ? number_format($cbr,2,',','.') : '-' }}</span><span class="label">CBR (per 1.000 penduduk)</span></td>
+        <td><span class="angka">{{ $gfr !== null ? number_format($gfr,2,',','.') : '-' }}</span><span class="label">GFR (per 1.000 perempuan 15-49 th)</span></td>
     </tr></table>
     <p class="ket">
-        DKB tidak mencatat jumlah kelahiran secara langsung — jumlah penduduk usia 0 tahun
+        DKB tidak mencatat jumlah kelahiran secara langsung - jumlah penduduk usia 0 tahun
         dipakai sebagai proksi (metode yang sama dipakai buku profil resmi). Angka usia 0
         diketahui cenderung under-registrasi.
     </p>
@@ -168,7 +168,7 @@
     <div class="pagebreak"></div>
 
     {{-- ══════════════════════════════════════════════════════════ --}}
-    <h2>BAB IV — KUALITAS PENDUDUK</h2>
+    <h2>BAB IV - KUALITAS PENDUDUK</h2>
 
     <h3>4.1 Pendidikan</h3>
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$pendidikan"
@@ -185,12 +185,12 @@
 
     <h3 style="font-size:9.5px;">4.2.2 Angkatan Kerja &amp; Tingkat Partisipasi Angkatan Kerja (TPAK)</h3>
     <table class="kpi-row"><tr>
-        <td><span class="angka">{{ $tpak !== null ? number_format($tpak,2,',','.').'%' : '—' }}</span><span class="label">TPAK Kota</span></td>
+        <td><span class="angka">{{ $tpak !== null ? number_format($tpak,2,',','.').'%' : '-' }}</span><span class="label">TPAK Kota</span></td>
     </tr></table>
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$angkatanKerja" :kolom="['Jumlah Penduduk Usia Kerja','Angkatan Kerja']" satuan="jiwa, usia 15-64 tahun" />
 
     <h3 style="font-size:9.5px;">4.2.3 Pengangguran / Tingkat Pengangguran</h3>
-    <p class="kosong">Data tidak tersedia secara terpisah — sheet PENGANGGURAN/STATUS_PEKERJAAN belum diunggah ke sistem ini.</p>
+    <p class="kosong">Data tidak tersedia secara terpisah - sheet PENGANGGURAN/STATUS_PEKERJAAN belum diunggah ke sistem ini.</p>
 
     <div class="pagebreak"></div>
 
@@ -223,14 +223,14 @@
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$golDarah" :kolom="['A','B','AB','O','Tidak Tahu']" :total-kolom="true" satuan="jiwa" />
 
     <p class="ket">
-        Total golongan darah tidak akan sama persis dengan total penduduk — kolom rhesus
+        Total golongan darah tidak akan sama persis dengan total penduduk - kolom rhesus
         (A+, A−, dst.) tidak dipetakan sistem, hanya golongan pokok A/B/AB/O/Tidak Tahu.
     </p>
 
     <div class="pagebreak"></div>
 
     {{-- ══════════════════════════════════════════════════════════ --}}
-    <h2>BAB V — MOBILITAS PENDUDUK</h2>
+    <h2>BAB V - MOBILITAS PENDUDUK</h2>
     <table class="kpi-row"><tr>
         <td><span class="angka">{{ number_format($datang->pluck('Datang')->sum(),0,',','.') }}</span><span class="label">Total Datang</span></td>
         <td><span class="angka">{{ number_format($pindah->pluck('Pindah')->sum(),0,',','.') }}</span><span class="label">Total Pindah</span></td>
@@ -249,7 +249,7 @@
     <div class="pagebreak"></div>
 
     {{-- ══════════════════════════════════════════════════════════ --}}
-    <h2>BAB VI — KEPEMILIKAN DOKUMEN KEPENDUDUKAN</h2>
+    <h2>BAB VI - KEPEMILIKAN DOKUMEN KEPENDUDUKAN</h2>
 
     <h3>6.1 Kartu Keluarga</h3>
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$kk" :kolom="['KK Sudah TTE','KK Belum TTE']" :total-kolom="true" satuan="KK" />
@@ -284,7 +284,7 @@
     <x-laporan.tabel-kelurahan :wilayah-list="$wilayahList" :data="$wna" :kolom="['WNA Laki-laki','WNA Perempuan','WNA Jumlah']" satuan="jiwa" />
 
     {{-- ══════════════════════════════════════════════════════════ --}}
-    <h2>BAB VII — PENUTUP</h2>
+    <h2>BAB VII - PENUTUP</h2>
     <p>
         Buku Profil Kependudukan Kota Cimahi periode {{ $waktu->label }} ini disusun secara
         otomatis dari data agregat kependudukan yang tersimpan dalam Sistem DADUK Cimahi.
@@ -293,7 +293,7 @@
     </p>
 
     <div class="footer-note">
-        Sumber: Dinas Kependudukan dan Pencatatan Sipil Kota Cimahi — Sistem DADUK Cimahi ·
+        Sumber: Dinas Kependudukan dan Pencatatan Sipil Kota Cimahi - Sistem DADUK Cimahi ·
         Dicetak {{ now()->translatedFormat('d F Y H:i') }} · Periode data: {{ $waktu->label }}
     </div>
 

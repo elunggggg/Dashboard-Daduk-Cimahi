@@ -3,11 +3,11 @@
 /*
  * Satu-satunya sumber kebenaran warna dashboard. Nilai-nilai ini SENGAJA sama
  * persis dengan token warna Tailwind bawaan (blue-500, pink-500, dst) dan
- * dengan resources/js/chart-colors.js — kalau salah satu diubah, ubah semuanya
+ * dengan resources/js/chart-colors.js - kalau salah satu diubah, ubah semuanya
  * supaya Blade (class Tailwind) dan Chart.js (butuh hex literal) tetap konsisten.
  *
  * Dipakai di Blade untuk kasus yang butuh hex literal (mis. dot warna inline,
- * bukan class Tailwind) — untuk class Tailwind biasa (bg-blue-500, dst) pakai
+ * bukan class Tailwind) - untuk class Tailwind biasa (bg-blue-500, dst) pakai
  * class-nya langsung, tidak perlu lewat config ini.
  */
 
@@ -24,7 +24,7 @@ return [
     'teks_utama' => '#1E293B',
     'teks_sekunder' => '#64748B',
 
-    // 10 warna kategori — dipakai bergiliran untuk chart dengan banyak kategori
+    // 10 warna kategori - dipakai bergiliran untuk chart dengan banyak kategori
     // (agama, pekerjaan, pendidikan, dll).
     'kategori' => [
         '#3B82F6', '#EC4899', '#F59E0B', '#10B981', '#8B5CF6',

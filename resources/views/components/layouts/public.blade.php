@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? $__namaSistem }} — {{ $__namaInstansi }}</title>
+    <title>{{ $title ?? $__namaSistem }} - {{ $__namaInstansi }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -26,7 +26,7 @@
 
     {{-- ── Navbar ──
          Latar belakang Header (Pengaturan Tampilan Petugas) SENGAJA TIDAK dipakai
-         di sini lagi — sekarang khusus tampil di masthead "Dashboard Statistik
+         di sini lagi - sekarang khusus tampil di masthead "Dashboard Statistik
          Kependudukan" pada halaman Dashboard Publik saja (lihat
          dashboard-publik/index.blade.php). Navbar selalu polos di semua halaman. ── --}}
     <header x-data="{ open: false }"
@@ -121,9 +121,9 @@
     <footer class="bg-brand-900 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/60">
-                <p>{{ $__namaSistem }} — {{ $__namaInstansi }} © {{ date('Y') }}</p>
+                <p>{{ $__namaSistem }} - {{ $__namaInstansi }} © {{ date('Y') }}</p>
                 <div class="flex items-center gap-4">
-                    <p>Seluruh data bersifat <strong class="text-white/80">agregat/rekap</strong> — bukan data personal.</p>
+                    <p>Seluruh data bersifat <strong class="text-white/80">agregat/rekap</strong> - bukan data personal.</p>
                     <a href="{{ route('metadata.index') }}" class="text-white/80 hover:text-white font-medium underline-offset-2 hover:underline">
                         Metadata
                     </a>

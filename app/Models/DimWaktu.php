@@ -19,7 +19,7 @@ class DimWaktu extends Model
 
     /**
      * Dua periode yang PALING BARU DIUPLOAD (baris `dim_waktu` dibuat otomatis
-     * saat import lewat firstOrCreate — jadi urutan `created_at`/`id` = urutan
+     * saat import lewat firstOrCreate - jadi urutan `created_at`/`id` = urutan
      * upload, BUKAN urutan tahun/semester). Dipakai sebagai default box
      * "Perbandingan" (bandingkan data upload terbaru vs sebelumnya), beda dari
      * `getWaktuList()` yang diurutkan tahun/semester untuk ditampilkan di dropdown.

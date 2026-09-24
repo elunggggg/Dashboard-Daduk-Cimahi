@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * BackupController::store() selalu menulis 'status' dan kadang 'catatan'
- * (pesan galat) — tapi keduanya belum pernah ada di skema, jadi terbuang diam-diam
+ * (pesan galat) - tapi keduanya belum pernah ada di skema, jadi terbuang diam-diam
  * oleh mass-assignment guard ($fillable Backup model tidak memuatnya). Akibatnya
  * "Riwayat Percobaan" di halaman Backup selalu menampilkan badge status kosong.
  */

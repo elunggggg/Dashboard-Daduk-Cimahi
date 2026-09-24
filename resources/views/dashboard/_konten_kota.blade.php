@@ -50,7 +50,7 @@
 <x-seksi halaman="dashboard" kunci="tren_kepadatan_kota" judul="Tren Kepadatan Penduduk (se-Kota)" lebar="separuh" :urutan="4">
     <div class="section-card h-full">
         <h2 class="section-title">Tren Kepadatan Penduduk</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">Jiwa per km² — se-Kota, antar periode</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">Jiwa per km² - se-Kota, antar periode</p>
         <div class="h-[300px]"><canvas id="chart-tren-kepadatan"></canvas></div>
     </div>
 </x-seksi>

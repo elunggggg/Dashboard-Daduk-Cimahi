@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * KF Kelola Indikator: Petugas bisa menonaktifkan indikator supaya tidak
- * tampil di dashboard publik (soft delete lewat flag, bukan hapus baris —
+ * tampil di dashboard publik (soft delete lewat flag, bukan hapus baris -
  * baris data_agregat yang merujuknya tetap ada) dan mengatur urutan tampil.
  */
 return new class extends Migration

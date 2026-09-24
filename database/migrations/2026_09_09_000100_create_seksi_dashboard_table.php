@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Daftar "bagian" (section grafik/tabel) di halaman publik Demografi, Sosial,
- * dan Mobilitas — supaya Petugas bisa menampilkan/menyembunyikannya satu per
+ * dan Mobilitas - supaya Petugas bisa menampilkan/menyembunyikannya satu per
  * satu tanpa menyentuh kode. Barisnya didaftarkan otomatis oleh komponen
  * <x-seksi> saat halaman pertama kali dirender (firstOrCreate), jadi tabel ini
  * mengikuti apa pun yang ada di Blade tanpa perlu seeder yang harus disamakan

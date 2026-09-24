@@ -10,7 +10,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             DimWilayahSeeder::class,
-            // Alias harus menyusul wilayah — ia mencari id berdasarkan nama kelurahan
+            // Alias harus menyusul wilayah - ia mencari id berdasarkan nama kelurahan
             AliasWilayahSeeder::class,
             DimKategoriSeeder::class,
             KonfigurasiImportSeeder::class,

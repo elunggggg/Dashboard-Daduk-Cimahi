@@ -8,18 +8,18 @@ use Illuminate\Console\Command;
 use SimpleXMLElement;
 
 /**
- * Konversi KML batas RW (docs/Batas Rukun Warga Kota Cimahi.kmz — hasil
+ * Konversi KML batas RW (docs/Batas Rukun Warga Kota Cimahi.kmz - hasil
  * export Google My Maps) jadi GeoJSON siap pakai Leaflet.
  *
  * Kenapa custom, bukan ogr2ogr: tool itu tidak terpasang di server ini.
  * Kenapa cuma satu folder ("...seamless_administrasi...") yang dibaca:
- * berkas sumbernya berantakan — berisi banyak folder draft/garis kerja
+ * berkas sumbernya berantakan - berisi banyak folder draft/garis kerja
  * yang tumpang tindih (lihat catatan panjang di bawah). Folder itu
  * SATU-SATUNYA yang lengkap (312 poligon, mencakup ke-15 kelurahan) dan
  * berformat rapi ala BIG/BPS (WADMKC/WADMKD/dst), jadi dipakai sebagai
  * satu-satunya sumber kebenaran.
  *
- * Kode wilayah (KDEPUM) di berkas sumber TIDAK bisa dipercaya — ada yang
+ * Kode wilayah (KDEPUM) di berkas sumber TIDAK bisa dipercaya - ada yang
  * kosong (Pasirkaliki), salah ketik (Cibeber tertulis prefix "33.77"
  * padahal seharusnya "32.77"), dan Leuwigajah kehilangan satu digit
  * ("32.77.01.004" seharusnya "...1004"). Karena itu pencocokan wilayah

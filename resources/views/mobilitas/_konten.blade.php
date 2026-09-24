@@ -1,7 +1,7 @@
-{{-- Bagian-bagian Mobilitas — dirender DI DALAM .seksi-grid (dashboard/_grid)
+{{-- Bagian-bagian Mobilitas - dirender DI DALAM .seksi-grid (dashboard/_grid)
      bersama Demografi/Sosial/Dashboard. Redraw Chart.js: gambarSemuaChart()
      di dashboard/_skrip (kunci `datang`, `pindah`, `trend`). Angka per-kelurahan
-     & tren SENGAJA tidak ikut filter wilayah — hanya periode. --}}
+     & tren SENGAJA tidak ikut filter wilayah - hanya periode. --}}
 
 <x-seksi halaman="mobilitas" kunci="kpi_mobilitas" judul="KPI Ringkas Mobilitas (Pendatang / Pindah / Saldo / Rasio)" lebar="penuh" :urutan="0">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -47,7 +47,7 @@
 <x-seksi halaman="mobilitas" kunci="pendatang_kelurahan" judul="Pendatang per Kelurahan" lebar="separuh" :urutan="10">
     <div class="section-card h-full">
         <h2 class="section-title">Pendatang per Kelurahan</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">{{ $periodeLabelMobilitas }} — diurutkan terbanyak</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">{{ $periodeLabelMobilitas }} - diurutkan terbanyak</p>
         <div class="h-[400px]"><canvas id="chart-datang"></canvas></div>
         <x-rincian-indikator :data="$datangData" :laki="$datangLakiData" :perempuan="$datangPerempuanData" :total="$totalDatang" chart-id="chart-datang" />
     </div>
@@ -56,7 +56,7 @@
 <x-seksi halaman="mobilitas" kunci="pindah_kelurahan" judul="Pindah Keluar per Kelurahan" lebar="separuh" :urutan="20">
     <div class="section-card h-full">
         <h2 class="section-title">Pindah Keluar per Kelurahan</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">{{ $periodeLabelMobilitas }} — diurutkan terbanyak</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">{{ $periodeLabelMobilitas }} - diurutkan terbanyak</p>
         <div class="h-[400px]"><canvas id="chart-pindah"></canvas></div>
         <x-rincian-indikator :data="$pindahData" :laki="$pindahLakiData" :perempuan="$pindahPerempuanData" :total="$totalPindah" chart-id="chart-pindah" />
     </div>

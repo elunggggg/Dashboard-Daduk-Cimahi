@@ -24,7 +24,7 @@ class PenggunaRequest extends FormRequest
                 'required', 'string', 'email', 'max:255',
                 Rule::unique('users', 'email')->ignore($pengguna?->id),
             ],
-            // Saat update, password opsional — kosongkan berarti tidak diubah
+            // Saat update, password opsional - kosongkan berarti tidak diubah
             'password' => [
                 $isUpdate ? 'nullable' : 'required',
                 'confirmed',

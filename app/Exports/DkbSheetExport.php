@@ -21,13 +21,13 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 /**
  * Satu sheet ekspor = satu jenis_indikator, ditata meniru berkas DKB
  * Disdukcapil: baris = wilayah (kelurahan + subtotal kecamatan + total Kota,
- * atau 3 kecamatan, atau 1 baris Kota — mengikuti granularitas data), kolom =
+ * atau 3 kecamatan, atau 1 baris Kota - mengikuti granularitas data), kolom =
  * kategori indikator; indikator ber-rincian jenis kelamin memakai sub-kolom
  * Laki-laki | Perempuan | Jumlah per kategori.
  *
  * ELEMEN (No, judul kolom Wilayah, sub-kolom L/P/Jumlah, kolom "Jumlah
  * Seluruhnya", baris subtotal kecamatan, baris total Kota) diambil dari
- * "Konfigurasi Unduh" (tabel konfigurasi_export) — bisa dinonaktifkan &
+ * "Konfigurasi Unduh" (tabel konfigurasi_export) - bisa dinonaktifkan &
  * di-relabel Petugas.
  *
  * Beberapa periode → tiap periode jadi BLOK tabel sendiri, ditumpuk vertikal.
@@ -166,7 +166,7 @@ class DkbSheetExport implements FromArray, WithTitle, WithEvents, ShouldAutoSize
         [$nilai, $granularitas] = $this->kumpulkanNilai($waktu->id);
 
         // ── Judul blok ──
-        $rJudul = $this->push([mb_strtoupper($this->judul).' — '.$waktu->label]);
+        $rJudul = $this->push([mb_strtoupper($this->judul).' - '.$waktu->label]);
         $this->merges[]      = 'A'.$rJudul.':'.$this->huruf($this->kolomTerakhir).$rJudul;
         $this->barisHeader[] = $rJudul;
 
@@ -192,7 +192,7 @@ class DkbSheetExport implements FromArray, WithTitle, WithEvents, ShouldAutoSize
         $this->push($h1);
         $this->barisHeader[] = $rH1;
 
-        // ── Header kolom (baris 2: sub-kolom L/P/Jumlah) — hanya bila LP ──
+        // ── Header kolom (baris 2: sub-kolom L/P/Jumlah) - hanya bila LP ──
         if ($this->lp) {
             $sub = [];
             if ($this->adaLaki) {

@@ -20,7 +20,7 @@ class AliasWilayahSeeder extends Seeder
      * dan itu baru ketahuan setelah angkanya salah.
      *
      * Kalau nanti ada ejaan baru yang belum tercakup, tambahkan lewat halaman
-     * Kelola Wilayah — tidak perlu mengubah file ini.
+     * Kelola Wilayah - tidak perlu mengubah file ini.
      */
     private array $alias = [
         'Karangmekar'    => ['KARANG MEKAR', 'KRG MEKAR', 'KARANGMEKAR'],
@@ -41,7 +41,7 @@ class AliasWilayahSeeder extends Seeder
         // "CIMAHI" sengaja TIDAK diberi alias tambahan. Nama kelurahannya sama
         // persis dengan nama kotanya, sehingga alias longgar seperti
         // "KOTA CIMAHI" justru berisiko membuat baris TOTAL KOTA ikut terbaca
-        // sebagai data satu kelurahan — angka kota akan tercatat dua kali.
+        // sebagai data satu kelurahan - angka kota akan tercatat dua kali.
     ];
 
     public function run(): void
@@ -52,7 +52,7 @@ class AliasWilayahSeeder extends Seeder
             $wilayahId = $wilayah[$namaKelurahan] ?? null;
 
             // Kelurahan belum ada berarti DimWilayahSeeder belum jalan.
-            // Dilewati saja, bukan error — seeder harus tetap idempoten.
+            // Dilewati saja, bukan error - seeder harus tetap idempoten.
             if (! $wilayahId) {
                 continue;
             }

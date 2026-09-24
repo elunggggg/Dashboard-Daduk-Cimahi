@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-/** Tambah nilai 'kota' ke enum orientasi — lihat KonfigurasiImport::ORIENTASI_KOTA. */
+/** Tambah nilai 'kota' ke enum orientasi - lihat KonfigurasiImport::ORIENTASI_KOTA. */
 return new class extends Migration
 {
     public function up(): void

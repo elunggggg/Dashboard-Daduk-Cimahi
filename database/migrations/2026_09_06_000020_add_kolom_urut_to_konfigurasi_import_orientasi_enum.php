@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-/** Tambah nilai 'kolom_urut' ke enum orientasi — lihat KonfigurasiImport::ORIENTASI_KOLOM_URUT. */
+/** Tambah nilai 'kolom_urut' ke enum orientasi - lihat KonfigurasiImport::ORIENTASI_KOLOM_URUT. */
 return new class extends Migration
 {
     public function up(): void

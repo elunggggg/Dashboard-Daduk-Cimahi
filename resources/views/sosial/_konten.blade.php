@@ -1,5 +1,5 @@
 {{-- Bagian-bagian Halaman Sosial. Dirender DI DALAM .seksi-grid (flex-wrap)
-     oleh dashboard/_grid.blade.php — bersama bagian Demografi — supaya bagian
+     oleh dashboard/_grid.blade.php - bersama bagian Demografi - supaya bagian
      bisa dipindah antar halaman, disembunyikan, atau diperkecil, dan sisanya
      mengalir otomatis. Tiap <x-seksi> hanya benar-benar tampil kalau halaman
      DB-nya == halaman yang sedang dibuka. Redraw Chart.js: gambarSemuaChart()
@@ -77,7 +77,7 @@
 <x-seksi halaman="sosial" kunci="pendidikan" judul="Pendidikan" lebar="separuh" :urutan="40">
     <div class="section-card h-full">
         <h2 class="section-title">Pendidikan</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">Jenjang tertinggi yang ditamatkan — diurutkan terbanyak</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">Jenjang tertinggi yang ditamatkan - diurutkan terbanyak</p>
         <div class="h-[350px]"><canvas id="chart-edu"></canvas></div>
         <x-rincian-indikator :data="$pendidikanData" :laki="$pendidikanLakiData" :perempuan="$pendidikanPerempuanData" :total="$pendidikanData->sum()" chart-id="chart-edu" />
     </div>
@@ -86,7 +86,7 @@
 <x-seksi halaman="sosial" kunci="pekerjaan" judul="Pekerjaan" lebar="separuh" :urutan="50">
     <div class="section-card h-full">
         <h2 class="section-title">Pekerjaan</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">Jenis pekerjaan/kegiatan utama — diurutkan terbanyak</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">Jenis pekerjaan/kegiatan utama - diurutkan terbanyak</p>
         <div class="h-[350px]"><canvas id="chart-job"></canvas></div>
         <x-rincian-indikator :data="$pekerjaanData" :laki="$pekerjaanLakiData" :perempuan="$pekerjaanPerempuanData" :total="$pekerjaanData->sum()" chart-id="chart-job" />
     </div>
@@ -120,7 +120,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Rincian Jenis Pekerjaan</h2>
-            <p class="text-xs text-gray-400">17 jenis pekerjaan rinci — melengkapi kelompok besar di atas</p>
+            <p class="text-xs text-gray-400">17 jenis pekerjaan rinci - melengkapi kelompok besar di atas</p>
         </div>
         <div class="p-4">
             <x-rincian-indikator :data="$jenisPekerjaanData" :total="$jenisPekerjaanData->sum()" />
@@ -144,7 +144,7 @@
 <x-seksi halaman="sosial" kunci="agama" judul="Agama" lebar="penuh" :urutan="110">
     <div class="section-card">
         <h2 class="section-title">Agama</h2>
-        <p class="text-xs text-gray-400 -mt-2 mb-3">Agama yang dianut penduduk — diurutkan terbanyak</p>
+        <p class="text-xs text-gray-400 -mt-2 mb-3">Agama yang dianut penduduk - diurutkan terbanyak</p>
         <div class="h-[300px]"><canvas id="chart-agama"></canvas></div>
         <x-rincian-indikator :data="$agamaData" :laki="$agamaLakiData" :perempuan="$agamaPerempuanData" :total="$agamaData->sum()" chart-id="chart-agama" />
     </div>
@@ -232,7 +232,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Status Perkawinan KK per Kecamatan</h2>
-            <p class="text-xs text-gray-400">Total lintas kelompok umur — rincian usia ada di Unduh PDF</p>
+            <p class="text-xs text-gray-400">Total lintas kelompok umur - rincian usia ada di Unduh PDF</p>
         </div>
         <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs [&_th]:border-r [&_td]:border-r [&_th]:border-gray-200 [&_td]:border-gray-100 [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_th]:px-2 [&_td]:px-2 [&_th]:border-b [&_th]:border-b-gray-200">
@@ -263,7 +263,7 @@
     <div class="card h-full">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Agama per Kecamatan</h2>
-            <p class="text-xs text-gray-400">Total lintas kelompok umur — rincian usia ada di Unduh PDF</p>
+            <p class="text-xs text-gray-400">Total lintas kelompok umur - rincian usia ada di Unduh PDF</p>
         </div>
         <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs [&_th]:border-r [&_td]:border-r [&_th]:border-gray-200 [&_td]:border-gray-100 [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_th]:px-2 [&_td]:px-2 [&_th]:border-b [&_th]:border-b-gray-200">
@@ -294,7 +294,7 @@
     <div class="card">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Angkatan Kerja Menurut Tingkat Pendidikan</h2>
-            <p class="text-xs text-gray-400">Se-Kota — data ini tidak mengikuti filter wilayah</p>
+            <p class="text-xs text-gray-400">Se-Kota - data ini tidak mengikuti filter wilayah</p>
         </div>
         <div class="p-4 overflow-x-auto">
             <table class="w-full text-xs [&_th]:border-r [&_td]:border-r [&_th]:border-gray-200 [&_td]:border-gray-100 [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_th]:px-2 [&_td]:px-2 [&_th]:border-b [&_th]:border-b-gray-200">
@@ -331,7 +331,7 @@
     <div class="card">
         <div class="p-4 border-b border-gray-100">
             <h2 class="text-sm font-bold text-gray-900">Penerbitan Dokumen Se-Kota</h2>
-            <p class="text-xs text-gray-400">Total setahun terakhir — data ini se-Kota, tidak mengikuti filter wilayah</p>
+            <p class="text-xs text-gray-400">Total setahun terakhir - data ini se-Kota, tidak mengikuti filter wilayah</p>
         </div>
         <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
             @foreach($terbitTahunan as $label => $jumlah)

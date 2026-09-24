@@ -23,7 +23,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 /**
  * Ekspor data agregat ke Excel/PDF. Kolom, urutan, label header, dan format
  * angka DIAMBIL DARI tabel konfigurasi_export (dikelola Petugas lewat halaman
- * "Konfigurasi Export") — bukan lagi hardcode di sini.
+ * "Konfigurasi Export") - bukan lagi hardcode di sini.
  *
  * Baris keluaran diseragamkan menjadi array asosiatif [kunci_kolom => nilai]
  * lewat barisTampil() supaya Excel (map()) dan PDF (blade) memakai sumber yang
@@ -45,7 +45,7 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
 
     /**
      * True bila indikator terpilih punya rincian jenis kelamin ({jenis}_l &
-     * {jenis}_p) — ekspornya lalu ikut memuat kolom "Laki-laki"/"Perempuan"
+     * {jenis}_p) - ekspornya lalu ikut memuat kolom "Laki-laki"/"Perempuan"
      * (satu baris per wilayah+periode+kategori), bukan satu baris per angka.
      */
     public static function punyaRincianJk(?string $jenis): bool
@@ -123,7 +123,7 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
     }
 
     /**
-     * Setiap baris dengan SELURUH field yang mungkin (9 kunci) terisi — proyeksi
+     * Setiap baris dengan SELURUH field yang mungkin (9 kunci) terisi - proyeksi
      * ke kolom aktif dikerjakan barisTampil().
      *
      * @return Collection<int, array<string, mixed>>
@@ -136,12 +136,12 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
 
         return static::query($this->waktuId, $this->kecamatan, $this->jenisIndikator)->get()
             ->map(fn (DataAgregat $r) => [
-                'kode_wilayah' => $r->wilayah->kode_kemendagri ?? '—',
-                'kecamatan'    => $r->wilayah->nama_kecamatan ?? '—',
-                'kelurahan'    => $r->wilayah->nama_kelurahan ?? '—',
-                'periode'      => $r->waktu->label ?? '—',
-                'indikator'    => $r->kategori->jenis_indikator ?? '—',
-                'kategori'     => $r->kategori->label ?? '—',
+                'kode_wilayah' => $r->wilayah->kode_kemendagri ?? '-',
+                'kecamatan'    => $r->wilayah->nama_kecamatan ?? '-',
+                'kelurahan'    => $r->wilayah->nama_kelurahan ?? '-',
+                'periode'      => $r->waktu->label ?? '-',
+                'indikator'    => $r->kategori->jenis_indikator ?? '-',
+                'kategori'     => $r->kategori->label ?? '-',
                 'laki'         => null,
                 'perempuan'    => null,
                 'jumlah'       => (int) $r->jumlah,
@@ -178,12 +178,12 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
             ->map(function (Collection $grup) use ($kolom) {
                 $acuan = $grup->first();
                 $baris = [
-                    'kode_wilayah' => $acuan->wilayah->kode_kemendagri ?? '—',
-                    'kecamatan'    => $acuan->wilayah->nama_kecamatan ?? '—',
-                    'kelurahan'    => $acuan->wilayah->nama_kelurahan ?? '—',
-                    'periode'      => $acuan->waktu->label ?? '—',
+                    'kode_wilayah' => $acuan->wilayah->kode_kemendagri ?? '-',
+                    'kecamatan'    => $acuan->wilayah->nama_kecamatan ?? '-',
+                    'kelurahan'    => $acuan->wilayah->nama_kelurahan ?? '-',
+                    'periode'      => $acuan->waktu->label ?? '-',
                     'indikator'    => $this->jenisIndikator,
-                    'kategori'     => $acuan->kategori->label ?? '—',
+                    'kategori'     => $acuan->kategori->label ?? '-',
                     'laki'         => 0,
                     'perempuan'    => 0,
                     'jumlah'       => 0,
@@ -205,7 +205,7 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
     }
 
     /**
-     * Query mentah (baris data_agregat) — dipakai EksporController untuk
+     * Query mentah (baris data_agregat) - dipakai EksporController untuk
      * menghitung total baris sebelum memutuskan format & batas PDF.
      */
     public static function query(?int $waktuId, ?string $kecamatan, ?string $jenisIndikator)
@@ -231,7 +231,7 @@ class DataAgregatExport implements FromCollection, WithHeadings, WithMapping, Wi
         return $this->kolomAktif()->pluck('label')->all();
     }
 
-    /** $row selalu array [kunci => nilai] hasil barisTampil() — sudah urut kolom. */
+    /** $row selalu array [kunci => nilai] hasil barisTampil() - sudah urut kolom. */
     public function map($row): array
     {
         return array_values($row);

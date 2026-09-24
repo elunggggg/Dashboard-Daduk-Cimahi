@@ -84,7 +84,7 @@
                                 </div>
 
                                 @if ($terkunci)
-                                    <span class="text-[11px] text-gray-400 italic flex-shrink-0">bawaan Dashboard — hanya tampil/sembunyi</span>
+                                    <span class="text-[11px] text-gray-400 italic flex-shrink-0">bawaan Dashboard - hanya tampil/sembunyi</span>
                                 @else
                                 {{-- Pindah halaman --}}
                                 @if ($bisaPindah)
