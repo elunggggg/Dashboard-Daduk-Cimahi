@@ -187,14 +187,20 @@
                         <p class="text-xs font-semibold text-gray-900">{{ auth()->user()?->name }}</p>
                         <p class="text-[10px] text-gray-400">Petugas</p>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}" class="px-2 py-1">
-                        @csrf
-                        <button type="submit"
-                            class="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-                            <i class="bi bi-box-arrow-left"></i>
-                            Keluar
-                        </button>
-                    </form>
+                    <div class="px-2 py-1 [&>div]:block [&_button]:w-full [&_button]:justify-start">
+                        <x-konfirmasi
+                            action="{{ route('logout') }}"
+                            method="POST"
+                            varian="peringatan"
+                            judul="Keluar dari akun?"
+                            pesan="Anda perlu login kembali untuk mengakses Panel Petugas."
+                            tombol="Keluar"
+                            batal="Batal"
+                            pemicu="Keluar"
+                            ikon="bi-box-arrow-left"
+                            kelas="flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        />
+                    </div>
                 </div>
             </div>
         </header>
