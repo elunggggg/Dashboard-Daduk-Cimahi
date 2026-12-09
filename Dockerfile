@@ -2,20 +2,22 @@
 # syntax=docker/dockerfile:1
 
 
+
 # --- Stage 1: Build frontend assets ---
-FROM node:20-alpine AS frontend
+FROM node:20-bookworm-slim AS frontend
 
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 
-RUN npm ci --include=optional
+RUN npm ci
 
 COPY resources ./resources
 COPY public ./public
 COPY vite.config.js tailwind.config.js postcss.config.js ./
 
 RUN npm run build
+
 
 
 
