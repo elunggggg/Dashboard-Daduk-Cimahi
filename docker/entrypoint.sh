@@ -33,4 +33,20 @@ php artisan view:cache
 
 echo "Laravel initialization completed."
 
+echo "========== PRODUCTION DIAGNOSTIC =========="
+
+echo "--- Laravel Version ---"
+php artisan --version
+
+echo "--- Root Route ---"
+php artisan route:list --path=/ --columns=method,uri,name,action
+
+echo "--- Public Controller ---"
+php artisan route:list --name=dashboard.publik
+
+echo "--- Public View ---"
+ls -lah resources/views/dashboard-publik/
+
+echo "========== END DIAGNOSTIC =========="
+
 exec "$@"
