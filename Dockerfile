@@ -24,12 +24,14 @@ RUN npm run build
 # --- Stage 2: Install PHP dependencies ---
 FROM php:8.3-cli AS vendor
 
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libzip-dev \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libicu-dev \
+    libonig-dev \
     unzip \
     git \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
@@ -38,7 +40,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
@@ -59,12 +60,14 @@ RUN composer dump-autoload --optimize --no-dev
 # --- Stage 3: Runtime ---
 FROM php:8.3-apache AS app
 
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libzip-dev \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libicu-dev \
+    libonig-dev \
     default-mysql-client \
     unzip \
     git \
@@ -75,7 +78,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" \
     /etc/apache2/sites-available/*.conf \
