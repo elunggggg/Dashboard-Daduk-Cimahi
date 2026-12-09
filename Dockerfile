@@ -11,7 +11,7 @@ RUN npm run build
 
 
 # --- Stage 2: install PHP dependencies ---
-FROM php:8.2-cli AS vendor
+FROM php:8.3-cli AS vendor
 
 # Install PHP extensions required by Laravel and project dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
