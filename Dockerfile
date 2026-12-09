@@ -9,13 +9,39 @@ COPY resources ./resources
 COPY vite.config.js tailwind.config.js postcss.config.js ./
 RUN npm run build
 
+
 # --- Stage 2: install PHP dependencies ---
-FROM composer:2 AS vendor
+FROM php:8.2-cli AS vendor
+
+# Install PHP extensions required by Laravel and project dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libicu-dev \
+        unzip git \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" \
+        pdo_mysql mbstring zip gd intl bcmath exif pcntl \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Copy Composer executable
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
 WORKDIR /app
+
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
+
+# Install PHP dependencies
+RUN composer install \
+    --no-dev \
+    --no-scripts \
+    --no-autoloader \
+    --prefer-dist \
+    --no-interaction
+
 COPY . .
+
+# Generate optimized autoload files
 RUN composer dump-autoload --optimize --no-dev
+
 
 # --- Stage 3: runtime image (Apache + PHP-FPM) ---
 FROM php:8.2-apache AS app
