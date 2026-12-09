@@ -1,18 +1,37 @@
+
 #!/bin/sh
 set -e
 
-# Buat .env dari .env.example bila belum ada (mis. volume kosong saat pertama kali jalan)
-if [ ! -f /var/www/html/.env ]; then
-    cp /var/www/html/.env.example /var/www/html/.env
+cd /var/www/html
+
+echo "Starting Laravel application..."
+
+# Pastikan APP_KEY tersedia dari environment production
+if [ -z "$APP_KEY" ]; then
+    echo "ERROR: APP_KEY environment variable is missing."
+    exit 1
 fi
 
-if ! grep -q '^APP_KEY=base64:' /var/www/html/.env 2>/dev/null; then
-    php artisan key:generate --force
-fi
+# Pastikan direktori Laravel dapat ditulis
+mkdir -p storage/framework/cache
+mkdir -p storage/framework/sessions
+mkdir -p storage/framework/views
+mkdir -p storage/logs
+mkdir -p bootstrap/cache
 
+chown -R www-data:www-data storage bootstrap/cache
+
+# Buat symbolic link storage
 php artisan storage:link --force || true
+
+# Bersihkan cache lama
+php artisan optimize:clear
+
+# Buat cache konfigurasi production
 php artisan config:cache
 php artisan route:cache
 php artisan view:cache
+
+echo "Laravel initialization completed."
 
 exec "$@"
