@@ -175,6 +175,5 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 3000
 
-ENTRYPOINT ["entrypoint.sh"]
-
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/entrypoint.sh"]
 CMD ["apache2-foreground"]
